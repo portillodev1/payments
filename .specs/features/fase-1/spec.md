@@ -221,7 +221,7 @@ Kafka e cada evento saindo por outbox. Fonte do desenho: `~/career-ops/projects/
 | PRC-02 | P1: Processamento | Tasks | Pending |
 | PRC-03 | P1: Processamento | Tasks | Pending |
 | PRC-04 | P1: Processamento | Tasks | Pending |
-| PRC-05 | P1: Processamento | Tasks | Pending |
+| PRC-05 | P1: Processamento | Tasks | Verified |
 | RES-01 | P1: Payments aplica o resultado | Tasks | Verified |
 | RES-02 | P1: Payments aplica o resultado | Tasks | Verified |
 | RES-03 | P1: Payments aplica o resultado | Tasks | Verified |

@@ -319,8 +319,7 @@ T15 → T16
 
 ---
 
-### T13: Persistência do Processing
-
+### T13: Persistência do Processing ✅
 **What**: `IProcessingDbContext`, `ProcessingDbContext` (schema `processing`), configuração de `PaymentAttempt`, migration `Initial` e registro no `ProcessingModule`.
 **Where**: `src/Modules/Processing/Processing.Infrastructure/Persistence/`
 **Depends on**: T11, T12
@@ -329,8 +328,8 @@ T15 → T16
 
 **Done when**:
 
-- [ ] Existem `processing.payment_attempts`, `processing.outbox_messages` e `processing.__EFMigrationsHistory`
-- [ ] Gate check passes: `scripts/verify.sh full`
+- [x] Existem `processing.payment_attempts`, `processing.outbox_messages` e `processing.__EFMigrationsHistory`
+- [x] Gate check passes: `scripts/verify.sh full`
 
 **Tests**: integration
 **Gate**: full
