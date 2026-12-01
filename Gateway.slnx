@@ -28,5 +28,6 @@
     <Project Path="tests/ArchitectureTests/ArchitectureTests.csproj" />
     <Project Path="tests/IntegrationTests/IntegrationTests.csproj" />
     <Project Path="tests/Payments.Domain.Tests/Payments.Domain.Tests.csproj" />
+    <Project Path="tests/Processing.Domain.Tests/Processing.Domain.Tests.csproj" />
   </Folder>
 </Solution>

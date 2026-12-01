@@ -282,8 +282,7 @@ T15 → T16
 
 ---
 
-### T11: Agregado PaymentAttempt
-
+### T11: Agregado PaymentAttempt ✅
 **What**: `PaymentAttempt` (`Start`, `Approve`, `Decline`) e projeto `tests/Processing.Domain.Tests`.
 **Where**: `src/Modules/Processing/Processing.Domain/PaymentAttempt.cs`
 **Depends on**: None
@@ -292,8 +291,8 @@ T15 → T16
 
 **Done when**:
 
-- [ ] Tentativa aprovada guarda `AcquirerTransactionId`; recusada guarda `DeclineReason`; ambas preenchem `CompletedAt`
-- [ ] Gate check passes: `scripts/verify.sh quick`
+- [x] Tentativa aprovada guarda `AcquirerTransactionId`; recusada guarda `DeclineReason`; ambas preenchem `CompletedAt`
+- [x] Gate check passes: `scripts/verify.sh quick`
 
 **Tests**: unit
 **Gate**: quick
