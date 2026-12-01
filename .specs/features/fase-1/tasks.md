@@ -377,8 +377,7 @@ T15 → T16
 
 ---
 
-### T16: Demo da fase
-
+### T16: Demo da fase ✅
 **What**: `requests.http` com os quatro cenários e seção "Como rodar" no README; execução manual com infra, Simulator e Host reais.
 **Where**: `requests.http`
 **Depends on**: T15
@@ -387,9 +386,9 @@ T15 → T16
 
 **Done when**:
 
-- [ ] Os quatro cenários existem e o aprovado chega a `Authorized` na execução manual
-- [ ] README explica subir infra, Simulator, Host, OpenAPI e Kafka UI
-- [ ] Gate check passes: `scripts/verify.sh full`
+- [x] Os quatro cenários existem e o aprovado chega a `Authorized` na execução manual
+- [x] README explica subir infra, Simulator, Host, OpenAPI e Kafka UI
+- [x] Gate check passes: `scripts/verify.sh full`
 
 **Tests**: none
 **Gate**: full
