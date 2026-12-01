@@ -337,8 +337,7 @@ T15 → T16
 
 ---
 
-### T14: PaymentRequestedHandler
-
+### T14: PaymentRequestedHandler ✅
 **What**: Handler que chama o adquirente e grava tentativa + evento de resultado na outbox; consumer `processing`.
 **Where**: `src/Modules/Processing/Processing.Application/PaymentRequestedHandler.cs`
 **Depends on**: T13
@@ -347,11 +346,11 @@ T15 → T16
 
 **Done when**:
 
-- [ ] Aprovado → tentativa `Approved` + `PaymentAuthorized` no tópico certo com chave = `paymentId` (PRC-02)
-- [ ] Recusado → tentativa `Declined` + `PaymentDeclined` com o `reason` (PRC-03)
-- [ ] Fake chamado com `paymentId`, valor e token do evento (PRC-01)
-- [ ] Fake que lança → nada gravado (PRC-04)
-- [ ] Gate check passes: `scripts/verify.sh full`
+- [x] Aprovado → tentativa `Approved` + `PaymentAuthorized` no tópico certo com chave = `paymentId` (PRC-02)
+- [x] Recusado → tentativa `Declined` + `PaymentDeclined` com o `reason` (PRC-03)
+- [x] Fake chamado com `paymentId`, valor e token do evento (PRC-01)
+- [x] Fake que lança → nada gravado (PRC-04)
+- [x] Gate check passes: `scripts/verify.sh full`
 
 **Tests**: integration
 **Gate**: full
