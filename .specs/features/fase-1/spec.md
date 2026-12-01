@@ -222,9 +222,9 @@ Kafka e cada evento saindo por outbox. Fonte do desenho: `~/career-ops/projects/
 | PRC-03 | P1: Processamento | Tasks | Pending |
 | PRC-04 | P1: Processamento | Tasks | Pending |
 | PRC-05 | P1: Processamento | Tasks | Pending |
-| RES-01 | P1: Payments aplica o resultado | Tasks | Pending |
-| RES-02 | P1: Payments aplica o resultado | Tasks | Pending |
-| RES-03 | P1: Payments aplica o resultado | Tasks | Pending |
+| RES-01 | P1: Payments aplica o resultado | Tasks | Verified |
+| RES-02 | P1: Payments aplica o resultado | Tasks | Verified |
+| RES-03 | P1: Payments aplica o resultado | Tasks | Verified |
 | E2E-01 | P1: Fluxo ponta a ponta | Tasks | Pending |
 | E2E-02 | P1: Fluxo ponta a ponta | Tasks | Pending |
 | DEMO-01 | P1: Fluxo ponta a ponta | Tasks | Pending |

@@ -242,7 +242,7 @@ T15 → T16
 
 ---
 
-### T9: Payments consome o resultado
+### T9: Payments consome o resultado ✅
 
 **What**: `PaymentAuthorizedHandler`, `PaymentDeclinedHandler` e consumer `payments` nos tópicos de resultado.
 **Where**: `src/Modules/Payments/Payments.Application/Results/`
@@ -252,10 +252,10 @@ T15 → T16
 
 **Done when**:
 
-- [ ] `PaymentAuthorized` publicado no Kafka deixa o pagamento `Authorized` com o `acquirerTransactionId` (RES-01)
-- [ ] `PaymentDeclined` deixa `Declined` com o `declineReason` (RES-02)
-- [ ] O mesmo evento duas vezes mantém o status (RES-03)
-- [ ] Gate check passes: `scripts/verify.sh full`
+- [x] `PaymentAuthorized` publicado no Kafka deixa o pagamento `Authorized` com o `acquirerTransactionId` (RES-01)
+- [x] `PaymentDeclined` deixa `Declined` com o `declineReason` (RES-02)
+- [x] O mesmo evento duas vezes mantém o status (RES-03)
+- [x] Gate check passes: `scripts/verify.sh full`
 
 **Tests**: integration
 **Gate**: full

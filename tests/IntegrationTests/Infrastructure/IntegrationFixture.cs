@@ -1,5 +1,7 @@
 using Confluent.Kafka;
 using Confluent.Kafka.Admin;
+using BuildingBlocks.Abstractions;
+using BuildingBlocks.Messaging.Outbox;
 using Npgsql;
 using Payments.Contracts;
 using Processing.Contracts;
@@ -73,10 +75,27 @@ public sealed class IntegrationFixture : IAsyncLifetime
         }
     }
 
-    public async Task ProduceAsync(string topic, Message<string, string> message)
+    public async Task<DeliveryResult<string, string>> ProduceAsync(string topic, Message<string, string> message)
     {
         using var producer = new ProducerBuilder<string, string>(new ProducerConfig { BootstrapServers = KafkaBootstrapServers }).Build();
-        await producer.ProduceAsync(topic, message);
+        return await producer.ProduceAsync(topic, message);
+    }
+
+    /// <summary>Publica o evento como o OutboxPublisher faria: payload JSON e headers event-id/event-type.</summary>
+    public Task<DeliveryResult<string, string>> PublishEventAsync<T>(T evt, string topic, string key)
+        where T : IIntegrationEvent
+    {
+        var outbox = OutboxMessage.From(evt, topic, key);
+        return ProduceAsync(topic, new Message<string, string>
+        {
+            Key = outbox.Key,
+            Value = outbox.Payload,
+            Headers = new Headers
+            {
+                { "event-id", System.Text.Encoding.UTF8.GetBytes(outbox.Id.ToString()) },
+                { "event-type", System.Text.Encoding.UTF8.GetBytes(outbox.Type) },
+            },
+        });
     }
 
     /// <summary>Lê a primeira mensagem do tópico (desde o início) com um grupo descartável.</summary>
@@ -108,12 +127,12 @@ public sealed class IntegrationFixture : IAsyncLifetime
         throw new TimeoutException($"Nenhuma mensagem em '{topic}' em {timeout.TotalSeconds}s.");
     }
 
-    /// <summary>Offset confirmado pelo grupo na partição 0 do tópico, ou nulo se ainda não houve commit.</summary>
-    public async Task<long?> CommittedOffsetAsync(string groupId, string topic)
+    /// <summary>Offset confirmado pelo grupo na partição do tópico, ou nulo se ainda não houve commit.</summary>
+    public async Task<long?> CommittedOffsetAsync(string groupId, string topic, int partition = 0)
     {
         using var admin = new AdminClientBuilder(new AdminClientConfig { BootstrapServers = KafkaBootstrapServers }).Build();
         var results = await admin.ListConsumerGroupOffsetsAsync(
-            [new ConsumerGroupTopicPartitions(groupId, [new TopicPartition(topic, 0)])]);
+            [new ConsumerGroupTopicPartitions(groupId, [new TopicPartition(topic, partition)])]);
         var offset = results.Single().Partitions.Single().Offset;
         return offset == Offset.Unset ? null : offset.Value;
     }
