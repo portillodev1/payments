@@ -300,8 +300,7 @@ T15 → T16
 
 ---
 
-### T12: AcquirerClient
-
+### T12: AcquirerClient ✅
 **What**: `IAcquirerClient`/`AcquirerResult` na Application e `AcquirerClient` (ACL, timeout 5 s) na Infrastructure.
 **Where**: `src/Modules/Processing/Processing.Infrastructure/Acquirer/AcquirerClient.cs`
 **Depends on**: T10
@@ -310,9 +309,9 @@ T15 → T16
 
 **Done when**:
 
-- [ ] `approved` → resultado aprovado com `transactionId`; `declined` → recusado com `reason`; corpo enviado tem `paymentId`, `amountInCents`, `cardToken`
-- [ ] `503` → exceção (PRC-04)
-- [ ] Gate check passes: `scripts/verify.sh full`
+- [x] `approved` → resultado aprovado com `transactionId`; `declined` → recusado com `reason`; corpo enviado tem `paymentId`, `amountInCents`, `cardToken`
+- [x] `503` → exceção (PRC-04)
+- [x] Gate check passes: `scripts/verify.sh full`
 
 **Tests**: integration
 **Gate**: full
