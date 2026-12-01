@@ -118,7 +118,7 @@ T15 → T16
 
 ---
 
-### T3: OutboxPublisher e producer Kafka
+### T3: OutboxPublisher e producer Kafka ✅
 
 **What**: `AddKafkaMessaging` (producer `Acks.All`, idempotente), `OutboxPublisher<TDbContext>` e `AddOutboxPublisher<TDbContext>(schema)`; fixture de integração com Postgres + Kafka (Testcontainers) e DbContext de teste.
 **Where**: `src/BuildingBlocks/BuildingBlocks.Messaging/Outbox/OutboxPublisher.cs`
@@ -128,10 +128,10 @@ T15 → T16
 
 **Done when**:
 
-- [ ] Linha não processada aparece no tópico com chave, valor e headers `event-id`/`event-type` corretos e fica com `processed_at` preenchido (MSG-02)
-- [ ] Com o Kafka inacessível, a linha continua com `processed_at` nulo (MSG-03)
-- [ ] Gate check passes: `scripts/verify.sh full`
-- [ ] Test count: 2 novos testes de integração passam
+- [x] Linha não processada aparece no tópico com chave, valor e headers `event-id`/`event-type` corretos e fica com `processed_at` preenchido (MSG-02)
+- [x] Com o Kafka inacessível, a linha continua com `processed_at` nulo (MSG-03)
+- [x] Gate check passes: `scripts/verify.sh full`
+- [x] Test count: 2 novos testes de integração passam
 
 **Tests**: integration
 **Gate**: full
