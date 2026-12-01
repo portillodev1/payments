@@ -225,8 +225,8 @@ Kafka e cada evento saindo por outbox. Fonte do desenho: `~/career-ops/projects/
 | RES-01 | P1: Payments aplica o resultado | Tasks | Verified |
 | RES-02 | P1: Payments aplica o resultado | Tasks | Verified |
 | RES-03 | P1: Payments aplica o resultado | Tasks | Verified |
-| E2E-01 | P1: Fluxo ponta a ponta | Tasks | Pending |
-| E2E-02 | P1: Fluxo ponta a ponta | Tasks | Pending |
+| E2E-01 | P1: Fluxo ponta a ponta | Tasks | Verified |
+| E2E-02 | P1: Fluxo ponta a ponta | Tasks | Verified |
 | DEMO-01 | P1: Fluxo ponta a ponta | Tasks | Pending |
 | DEMO-02 | P1: Fluxo ponta a ponta | Tasks | Pending |
 

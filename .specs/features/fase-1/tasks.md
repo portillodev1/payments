@@ -358,8 +358,7 @@ T15 → T16
 
 ---
 
-### T15: Teste ponta a ponta
-
+### T15: Teste ponta a ponta ✅
 **What**: Testes E2E: `POST` → polling do `GET` até `Authorized`/`Declined` em ≤ 15 s, com os dois módulos ligados e adquirente fake.
 **Where**: `tests/IntegrationTests/EndToEnd/PaymentFlowTests.cs`
 **Depends on**: None
@@ -368,9 +367,9 @@ T15 → T16
 
 **Done when**:
 
-- [ ] `tok_approved` → `Authorized` (E2E-01)
-- [ ] `tok_declined` → `Declined` com `insufficient_funds` (E2E-02)
-- [ ] Gate check passes: `scripts/verify.sh full`
+- [x] `tok_approved` → `Authorized` (E2E-01)
+- [x] `tok_declined` → `Declined` com `insufficient_funds` (E2E-02)
+- [x] Gate check passes: `scripts/verify.sh full`
 
 **Tests**: integration
 **Gate**: full
