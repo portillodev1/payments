@@ -7,9 +7,9 @@ namespace BuildingBlocks.Abstractions
     public interface IModule
     {
         string Name { get; }
-        
+
         void Register(IServiceCollection services, IConfiguration configuration);
-        
+
         void MapEndpoints(IEndpointRouteBuilder endpoints);
     }
 }
