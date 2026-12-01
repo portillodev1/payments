@@ -200,7 +200,7 @@ T15 → T16
 
 ---
 
-### T7: `POST /payments`
+### T7: `POST /payments` ✅
 
 **What**: `CreatePaymentHandler` (pagamento + outbox na mesma transação), `CreatePaymentRequest` com validação, endpoint e mapeamento `DomainException → 422`.
 **Where**: `src/Modules/Payments/Payments.Module/PaymentsEndpoints.cs`
@@ -210,11 +210,11 @@ T15 → T16
 
 **Done when**:
 
-- [ ] Corpo válido → `202`, `Location` e corpo `{id, status:"Pending"}` (PAY-01)
-- [ ] Pagamento `Pending` e linha de outbox com tópico, chave e payload esperados (PAY-02)
-- [ ] Cada campo inválido → `400` com o campo no `errors`, nada gravado (PAY-03)
-- [ ] Moeda `USD` → `422`, nada gravado (PAY-04)
-- [ ] Gate check passes: `scripts/verify.sh full`
+- [x] Corpo válido → `202`, `Location` e corpo `{id, status:"Pending"}` (PAY-01)
+- [x] Pagamento `Pending` e linha de outbox com tópico, chave e payload esperados (PAY-02)
+- [x] Cada campo inválido → `400` com o campo no `errors`, nada gravado (PAY-03)
+- [x] Moeda `USD` → `422`, nada gravado (PAY-04)
+- [x] Gate check passes: `scripts/verify.sh full`
 
 **Tests**: integration
 **Gate**: full

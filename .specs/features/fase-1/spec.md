@@ -191,7 +191,7 @@ Kafka e cada evento saindo por outbox. Fonte do desenho: `~/career-ops/projects/
 
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ----- | ------ |
-| MSG-01 | P1: Publicação confiável | Tasks | In Progress |
+| MSG-01 | P1: Publicação confiável | Tasks | Verified |
 | MSG-02 | P1: Publicação confiável | Tasks | Verified |
 | MSG-03 | P1: Publicação confiável | Tasks | Verified |
 | MSG-04 | P1: Publicação confiável | Tasks | Verified |
@@ -205,10 +205,10 @@ Kafka e cada evento saindo por outbox. Fonte do desenho: `~/career-ops/projects/
 | DOM-07 | P1: Agregado Payment | Tasks | Verified |
 | DOM-08 | P1: Agregado Payment | Tasks | Verified |
 | DOM-09 | P1: Agregado Payment | Tasks | Verified |
-| PAY-01 | P1: API de pagamentos | Tasks | Pending |
-| PAY-02 | P1: API de pagamentos | Tasks | Pending |
-| PAY-03 | P1: API de pagamentos | Tasks | Pending |
-| PAY-04 | P1: API de pagamentos | Tasks | Pending |
+| PAY-01 | P1: API de pagamentos | Tasks | Verified |
+| PAY-02 | P1: API de pagamentos | Tasks | Verified |
+| PAY-03 | P1: API de pagamentos | Tasks | Verified |
+| PAY-04 | P1: API de pagamentos | Tasks | Verified |
 | PAY-05 | P1: API de pagamentos | Tasks | Pending |
 | PAY-06 | P1: API de pagamentos | Tasks | Pending |
 | PAY-07 | P1: API de pagamentos | Tasks | Verified |
