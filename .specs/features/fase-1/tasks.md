@@ -98,7 +98,7 @@ T15 → T16
 
 ---
 
-### T2: Outbox (entidade e mapeamento)
+### T2: Outbox (entidade e mapeamento) ✅
 
 **What**: `OutboxMessage` + `OutboxMessage.From(evt, topic, key)` em `BuildingBlocks.Messaging` e `ModelBuilder.ConfigureOutbox()` em `BuildingBlocks.Persistence`; pacotes EF Core/Npgsql/naming conventions no CPM.
 **Where**: `src/BuildingBlocks/BuildingBlocks.Messaging/Outbox/`
@@ -108,9 +108,9 @@ T15 → T16
 
 **Done when**:
 
-- [ ] `From` serializa o evento em JSON camelCase e usa `EventId` como `Id` e `typeof(T).Name` como `Type`
-- [ ] `ConfigureOutbox` mapeia a tabela `outbox_messages` com payload `jsonb` e índice de não processados
-- [ ] Gate check passes: `scripts/verify.sh quick`
+- [x] `From` serializa o evento em JSON camelCase e usa `EventId` como `Id` e `typeof(T).Name` como `Type`
+- [x] `ConfigureOutbox` mapeia a tabela `outbox_messages` com payload `jsonb` e índice de não processados
+- [x] Gate check passes: `scripts/verify.sh quick`
 
 **Tests**: none
 **Gate**: quick
