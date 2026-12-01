@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "promote_threshold": 2,
+  "window_days": 45,
+  "quarantine_threshold": 2,
+  "next_id": 2,
+  "lessons": [
+    {
+      "id": "L-001",
+      "key": "spec_deviation::when an entity gains an intermediate state during implementation update design md and keep the persisted column constraints matching the states that are actually stored",
+      "text": "When an entity gains an intermediate state during implementation, update design.md and keep the persisted column constraints matching the states that are actually stored",
+      "signal": "spec_deviation",
+      "scope": "domain",
+      "status": "candidate",
+      "features": [
+        "fase-1"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "src/Modules/Processing/Processing.Domain/PaymentAttempt.cs:14 SPEC_DEVIATION (domain)"
+      ],
+      "created": "2026-12-01T20:25:21Z",
+      "last_seen": "2026-12-01T20:25:21Z"
+    }
+  ]
+}

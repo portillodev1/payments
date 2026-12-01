@@ -11,8 +11,8 @@
 
 ## Handoff
 
-- **Feature:** fase-1 (núcleo)
-- **Branch:** `feat/fase-1`
-- **Fase:** spec, design e tasks aprovados; execução em 2 lotes de sub-agents (T1–T9, T10–T16)
-- **Próximo passo:** lote 1 (T1)
+- **Feature:** fase-1 (núcleo) — concluída; Verifier PASS (38/38 requisitos, 10/10 mutantes mortos)
+- **Branch:** `feat/fase-1`, PR aberto para review
+- **Próximo passo:** code review do PR; depois do merge, tag `v0.1.0` na `main` e limpeza do `tasks.md`
+- **Pendências menores (validation.md):** `processing.payment_attempts.completed_at` nullable; PRC-04 sem teste de timeout real nem de outros 5xx
 - **Bloqueios:** nenhum

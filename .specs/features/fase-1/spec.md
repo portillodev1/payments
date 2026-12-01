@@ -42,7 +42,7 @@ Kafka e cada evento saindo por outbox. Fonte do desenho: `~/career-ops/projects/
 | Atraso do `tok_slow` | Configurável (`Simulator:SlowDelay`), padrão 8 s | Teste não pode esperar 8 s | y |
 | Testes de integração | Fake de `IAcquirerClient`; Postgres e Kafka reais via Testcontainers | Guia F1-11 | y |
 
-**Dimensions sweep:** validação de entrada → PAY-03/PAY-04; falha parcial → MSG-03, PRC-04; idempotência/duplicidade → DOM-06/07, PAY-09 (no-op do agregado; inbox é fase 2); auth → N/A porque não há autenticação na fase 1; concorrência/ordem → MSG-02 (chave = PaymentId) e `FOR UPDATE SKIP LOCKED`; ciclo de vida/expiração → N/A porque não há expiração de pagamento na fase 1; observabilidade → N/A além de logs de erro do consumer (fase 4); falha de dependência externa → PRC-04; integridade de transições → DOM-04..09.
+**Dimensions sweep:** validação de entrada → PAY-03/PAY-04; falha parcial → MSG-03, PRC-04; idempotência/duplicidade → DOM-06/07, RES-03 (no-op do agregado; inbox é fase 2); auth → N/A porque não há autenticação na fase 1; concorrência/ordem → MSG-02 (chave = PaymentId) e `FOR UPDATE SKIP LOCKED`; ciclo de vida/expiração → N/A porque não há expiração de pagamento na fase 1; observabilidade → N/A além de logs de erro do consumer (fase 4); falha de dependência externa → PRC-04; integridade de transições → DOM-04..09.
 
 **Open questions:** none - all resolved or logged above.
 
