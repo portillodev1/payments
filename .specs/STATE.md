@@ -13,6 +13,6 @@
 
 - **Feature:** fase-1 (núcleo)
 - **Branch:** `feat/fase-1`
-- **Fase:** harness instalado; spec, design e tasks em elaboração
-- **Próximo passo:** aprovar spec/tasks e executar T1
+- **Fase:** spec, design e tasks aprovados; execução em 2 lotes de sub-agents (T1–T9, T10–T16)
+- **Próximo passo:** lote 1 (T1)
 - **Bloqueios:** nenhum
