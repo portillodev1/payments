@@ -212,11 +212,11 @@ Kafka e cada evento saindo por outbox. Fonte do desenho: `~/career-ops/projects/
 | PAY-05 | P1: API de pagamentos | Tasks | Verified |
 | PAY-06 | P1: API de pagamentos | Tasks | Verified |
 | PAY-07 | P1: API de pagamentos | Tasks | Verified |
-| ACQ-01 | P1: Adquirente simulado | Tasks | Pending |
-| ACQ-02 | P1: Adquirente simulado | Tasks | Pending |
-| ACQ-03 | P1: Adquirente simulado | Tasks | Pending |
-| ACQ-04 | P1: Adquirente simulado | Tasks | Pending |
-| ACQ-05 | P1: Adquirente simulado | Tasks | Pending |
+| ACQ-01 | P1: Adquirente simulado | Tasks | Verified |
+| ACQ-02 | P1: Adquirente simulado | Tasks | Verified |
+| ACQ-03 | P1: Adquirente simulado | Tasks | Verified |
+| ACQ-04 | P1: Adquirente simulado | Tasks | Verified |
+| ACQ-05 | P1: Adquirente simulado | Tasks | Verified |
 | PRC-01 | P1: Processamento | Tasks | Pending |
 | PRC-02 | P1: Processamento | Tasks | Pending |
 | PRC-03 | P1: Processamento | Tasks | Pending |

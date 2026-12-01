@@ -24,6 +24,7 @@
     <Project Path="src/Modules/Processing/Processing.Module/Processing.Module.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/Acquirer.Simulator.Tests/Acquirer.Simulator.Tests.csproj" />
     <Project Path="tests/ArchitectureTests/ArchitectureTests.csproj" />
     <Project Path="tests/IntegrationTests/IntegrationTests.csproj" />
     <Project Path="tests/Payments.Domain.Tests/Payments.Domain.Tests.csproj" />

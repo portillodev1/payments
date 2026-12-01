@@ -263,8 +263,7 @@ T15 → T16
 
 ---
 
-### T10: Acquirer.Simulator
-
+### T10: Acquirer.Simulator ✅
 **What**: `POST /authorizations` com os cinco comportamentos, `Simulator:SlowDelay`, porta 5100 e projeto `tests/Acquirer.Simulator.Tests`.
 **Where**: `src/Acquirer.Simulator/Program.cs`
 **Depends on**: None
@@ -273,9 +272,9 @@ T15 → T16
 
 **Done when**:
 
-- [ ] Um teste por token com status HTTP e corpo da spec
-- [ ] Gate check passes: `scripts/verify.sh quick`
-- [ ] Test count: 5 novos testes
+- [x] Um teste por token com status HTTP e corpo da spec
+- [x] Gate check passes: `scripts/verify.sh quick`
+- [x] Test count: 5 novos testes
 
 **Tests**: integration
 **Gate**: quick
