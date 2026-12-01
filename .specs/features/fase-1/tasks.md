@@ -222,7 +222,7 @@ T15 → T16
 
 ---
 
-### T8: `GET /payments/{id}`
+### T8: `GET /payments/{id}` ✅
 
 **What**: `PaymentResponse` e endpoint de consulta.
 **Where**: `src/Modules/Payments/Payments.Module/PaymentsEndpoints.cs`
@@ -232,9 +232,9 @@ T15 → T16
 
 **Done when**:
 
-- [ ] Id existente → `200` com todos os campos da PAY-05
-- [ ] Id inexistente → `404`
-- [ ] Gate check passes: `scripts/verify.sh full`
+- [x] Id existente → `200` com todos os campos da PAY-05
+- [x] Id inexistente → `404`
+- [x] Gate check passes: `scripts/verify.sh full`
 
 **Tests**: integration
 **Gate**: full
