@@ -180,7 +180,7 @@ T15 → T16
 
 ---
 
-### T6: Persistência do Payments
+### T6: Persistência do Payments ✅
 
 **What**: `IPaymentsDbContext`, `PaymentsDbContext` (schema `payments`, snake_case, outbox), configuração de `Payment`, migration `Initial`, registro no `PaymentsModule` e migração no startup quando `Database:MigrateOnStartup=true`.
 **Where**: `src/Modules/Payments/Payments.Infrastructure/Persistence/`
@@ -190,9 +190,9 @@ T15 → T16
 
 **Done when**:
 
-- [ ] Com o Host subindo nos testes, existem `payments.payments`, `payments.outbox_messages` e `payments.__EFMigrationsHistory`
-- [ ] Gate check passes: `scripts/verify.sh full`
-- [ ] Test count: 1 novo teste de integração
+- [x] Com o Host subindo nos testes, existem `payments.payments`, `payments.outbox_messages` e `payments.__EFMigrationsHistory`
+- [x] Gate check passes: `scripts/verify.sh full`
+- [x] Test count: 1 novo teste de integração
 
 **Tests**: integration
 **Gate**: full

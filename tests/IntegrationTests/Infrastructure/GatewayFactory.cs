@@ -1,0 +1,38 @@
+using BuildingBlocks.Messaging;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+
+namespace IntegrationTests.Infrastructure;
+
+/// <summary>
+/// Gateway.Host real apontando para os containers do <see cref="IntegrationFixture"/>, com migrations no startup.
+/// Com <c>backgroundWorkers=false</c> os outbox publishers e consumers Kafka não sobem: a API fica isolada do fluxo
+/// assíncrono (use um banco próprio para isso, senão o publisher de outra instância publica as linhas).
+/// </summary>
+public sealed class GatewayFactory(IntegrationFixture fixture, string database, bool backgroundWorkers)
+    : WebApplicationFactory<Program>
+{
+    protected override void ConfigureWebHost(IWebHostBuilder builder)
+    {
+        builder.UseSetting("ConnectionStrings:Gateway", fixture.ConnectionString(database));
+        builder.UseSetting("Kafka:BootstrapServers", fixture.KafkaBootstrapServers);
+        builder.UseSetting("Database:MigrateOnStartup", "true");
+
+        if (!backgroundWorkers)
+        {
+            builder.ConfigureTestServices(services =>
+            {
+                var messagingAssembly = typeof(KafkaOptions).Assembly;
+                var workers = services
+                    .Where(d => d.ServiceType == typeof(IHostedService)
+                        && (d.ImplementationType ?? d.ImplementationFactory?.Method.DeclaringType)?.Assembly == messagingAssembly)
+                    .ToList();
+                foreach (var descriptor in workers)
+                    services.Remove(descriptor);
+            });
+        }
+    }
+}

@@ -1,0 +1,24 @@
+using BuildingBlocks.Messaging.Outbox;
+using BuildingBlocks.Persistence;
+using Microsoft.EntityFrameworkCore;
+using Payments.Application;
+using Payments.Domain;
+
+namespace Payments.Infrastructure.Persistence;
+
+internal sealed class PaymentsDbContext(DbContextOptions<PaymentsDbContext> options)
+    : DbContext(options), IPaymentsDbContext
+{
+    public const string Schema = "payments";
+
+    public DbSet<Payment> Payments => Set<Payment>();
+
+    public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.HasDefaultSchema(Schema);
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(PaymentsDbContext).Assembly);
+        modelBuilder.ConfigureOutbox();
+    }
+}

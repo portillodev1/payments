@@ -33,6 +33,12 @@ public sealed class IntegrationFixture : IAsyncLifetime
 
     public string KafkaBootstrapServers => _kafka.GetBootstrapAddress();
 
+    /// <summary>Host completo (banco "gateway"): API, outbox publishers e consumers ligados.</summary>
+    public GatewayFactory Gateway { get; private set; } = default!;
+
+    /// <summary>Só a API (banco "gateway_api", sem publishers/consumers): estado do banco não muda por fluxo assíncrono.</summary>
+    public GatewayFactory Api { get; private set; } = default!;
+
     /// <summary>Connection string para um banco do container (criado sob demanda por EF Migrate/EnsureCreated).</summary>
     public string ConnectionString(string database = "gateway") =>
         new NpgsqlConnectionStringBuilder(_postgres.GetConnectionString()) { Database = database }.ConnectionString;
@@ -42,10 +48,15 @@ public sealed class IntegrationFixture : IAsyncLifetime
         await Task.WhenAll(_postgres.StartAsync(), _kafka.StartAsync());
         foreach (var topic in GatewayTopics)
             await CreateTopicAsync(topic, partitions: 3);
+
+        Gateway = new GatewayFactory(this, "gateway", backgroundWorkers: true);
+        Api = new GatewayFactory(this, "gateway_api", backgroundWorkers: false);
     }
 
     public async Task DisposeAsync()
     {
+        await Gateway.DisposeAsync();
+        await Api.DisposeAsync();
         await _kafka.DisposeAsync();
         await _postgres.DisposeAsync();
     }
