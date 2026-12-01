@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Sensores computacionais do repositório (eval gates).
 # Uso: scripts/verify.sh [quick|full]
-#   quick: build sem warnings + formatação + testes de domínio e de arquitetura
+#   quick: build sem warnings + formatação + todos os testes que não usam Docker
 #   full:  quick + testes de integração (Testcontainers, exige Docker)
 # Sai com 0 só se tudo passar. A primeira falha interrompe e diz o que fazer.
 set -euo pipefail
@@ -24,8 +24,9 @@ step "format"
 dotnet format Gateway.slnx --verify-no-changes --no-restore \
   || fail format "rode 'dotnet format Gateway.slnx' e confira o diff."
 
-unit_projects=(tests/*.Domain.Tests tests/ArchitectureTests)
-for p in "${unit_projects[@]}"; do
+for p in tests/*/; do
+  p="${p%/}"
+  [[ "$(basename "$p")" == "IntegrationTests" ]] && continue
   step "test $(basename "$p")"
   dotnet test "$p" --no-build -nologo -v quiet \
     || fail "test:$(basename "$p")" "um teste falhou; corrija o código, não o teste (rules/testing.md)."
