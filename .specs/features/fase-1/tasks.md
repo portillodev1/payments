@@ -160,7 +160,7 @@ T15 → T16
 
 ---
 
-### T5: Agregado Payment
+### T5: Agregado Payment ✅
 
 **What**: `Payment`, `PaymentStatus`, `DomainException`, `InvalidPaymentTransitionException` e testes unitários.
 **Where**: `src/Modules/Payments/Payments.Domain/Payment.cs`
@@ -170,9 +170,9 @@ T15 → T16
 
 **Done when**:
 
-- [ ] Um teste por critério DOM-01..09, com os valores definidos na spec
-- [ ] Gate check passes: `scripts/verify.sh quick`
-- [ ] Test count: ≥ 9 testes de domínio (o placeholder `UnitTest1` sai)
+- [x] Um teste por critério DOM-01..09, com os valores definidos na spec
+- [x] Gate check passes: `scripts/verify.sh quick`
+- [x] Test count: ≥ 9 testes de domínio (o placeholder `UnitTest1` sai)
 
 **Tests**: unit
 **Gate**: quick

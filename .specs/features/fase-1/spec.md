@@ -196,15 +196,15 @@ Kafka e cada evento saindo por outbox. Fonte do desenho: `~/career-ops/projects/
 | MSG-03 | P1: Publicação confiável | Tasks | Verified |
 | MSG-04 | P1: Publicação confiável | Tasks | Verified |
 | MSG-05 | P1: Publicação confiável | Tasks | Verified |
-| DOM-01 | P1: Agregado Payment | Tasks | Pending |
-| DOM-02 | P1: Agregado Payment | Tasks | Pending |
-| DOM-03 | P1: Agregado Payment | Tasks | Pending |
-| DOM-04 | P1: Agregado Payment | Tasks | Pending |
-| DOM-05 | P1: Agregado Payment | Tasks | Pending |
-| DOM-06 | P1: Agregado Payment | Tasks | Pending |
-| DOM-07 | P1: Agregado Payment | Tasks | Pending |
-| DOM-08 | P1: Agregado Payment | Tasks | Pending |
-| DOM-09 | P1: Agregado Payment | Tasks | Pending |
+| DOM-01 | P1: Agregado Payment | Tasks | Verified |
+| DOM-02 | P1: Agregado Payment | Tasks | Verified |
+| DOM-03 | P1: Agregado Payment | Tasks | Verified |
+| DOM-04 | P1: Agregado Payment | Tasks | Verified |
+| DOM-05 | P1: Agregado Payment | Tasks | Verified |
+| DOM-06 | P1: Agregado Payment | Tasks | Verified |
+| DOM-07 | P1: Agregado Payment | Tasks | Verified |
+| DOM-08 | P1: Agregado Payment | Tasks | Verified |
+| DOM-09 | P1: Agregado Payment | Tasks | Verified |
 | PAY-01 | P1: API de pagamentos | Tasks | Pending |
 | PAY-02 | P1: API de pagamentos | Tasks | Pending |
 | PAY-03 | P1: API de pagamentos | Tasks | Pending |
