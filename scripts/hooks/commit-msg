@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Rejeita mensagens fora de Conventional Commits e qualquer atribuição a IA.
+msg_file="$1"
+first_line=$(head -n1 "$msg_file")
+
+if ! grep -qE '^(feat|fix|refactor|docs|test|style|perf|build|ci|chore|revert)(\([a-z0-9._-]+\))?!?: [^ ].*[^.]$' <<<"$first_line"; then
+  echo "commit-msg: use Conventional Commits, ex.: 'feat(payments): add payment aggregate'" >&2
+  exit 1
+fi
+
+if grep -qiE 'co-authored-by:.*(claude|anthropic|copilot|openai|gpt)|generated with \[?claude' "$msg_file"; then
+  echo "commit-msg: atribuição a IA não é permitida neste repositório (AGENTS.md › Git)." >&2
+  exit 1
+fi

@@ -1,0 +1,48 @@
+# Demo da fase 1. Antes: scripts/infra-up.sh, Simulator (porta 5100) e Host (porta 5167) rodando.
+# Veja "Como rodar" no README.
+
+@host = http://localhost:5167
+
+### 1. Aprovado: responde 202; o GET mostra Authorized em poucos segundos
+# @name approved
+POST {{host}}/payments
+Content-Type: application/json
+
+{
+  "merchantId": "loja-123",
+  "amountInCents": 15990,
+  "currency": "BRL",
+  "cardToken": "tok_approved"
+}
+
+###
+GET {{host}}/payments/{{approved.response.body.id}}
+
+### 2. Recusado: o GET mostra Declined com declineReason = insufficient_funds
+# @name declined
+POST {{host}}/payments
+Content-Type: application/json
+
+{
+  "merchantId": "loja-123",
+  "amountInCents": 15990,
+  "currency": "BRL",
+  "cardToken": "tok_declined"
+}
+
+###
+GET {{host}}/payments/{{declined.response.body.id}}
+
+### 3. Valor inválido: 400 com ValidationProblemDetails (campo amountInCents)
+POST {{host}}/payments
+Content-Type: application/json
+
+{
+  "merchantId": "loja-123",
+  "amountInCents": 0,
+  "currency": "BRL",
+  "cardToken": "tok_approved"
+}
+
+### 4. Id inexistente: 404
+GET {{host}}/payments/0193a2b4-0000-7000-8000-000000000000
