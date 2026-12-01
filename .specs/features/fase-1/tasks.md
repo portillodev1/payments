@@ -77,7 +77,7 @@ T15 → T16
 
 ## Task Breakdown
 
-### T1: Contrato de evento e eventos de integração
+### T1: Contrato de evento e eventos de integração ✅
 
 **What**: `IIntegrationEvent` em `BuildingBlocks.Abstractions`; records `PaymentRequested`, `PaymentAuthorized`, `PaymentDeclined` e constantes de tópico nos `*.Contracts` (que passam a referenciar `BuildingBlocks.Abstractions`).
 **Where**: `src/BuildingBlocks/BuildingBlocks.Abstractions/IIntegrationEvent.cs`
@@ -87,10 +87,10 @@ T15 → T16
 
 **Done when**:
 
-- [ ] Records públicos e imutáveis com os campos da design (Data Models)
-- [ ] `Topics` com os três nomes do `docker-compose.yml`
-- [ ] Testes de arquitetura continuam verdes (Contracts só dependem de Abstractions)
-- [ ] Gate check passes: `scripts/verify.sh quick`
+- [x] Records públicos e imutáveis com os campos da design (Data Models)
+- [x] `Topics` com os três nomes do `docker-compose.yml`
+- [x] Testes de arquitetura continuam verdes (Contracts só dependem de Abstractions)
+- [x] Gate check passes: `scripts/verify.sh quick`
 
 **Tests**: none
 **Gate**: quick

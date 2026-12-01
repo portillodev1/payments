@@ -191,7 +191,7 @@ Kafka e cada evento saindo por outbox. Fonte do desenho: `~/career-ops/projects/
 
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ----- | ------ |
-| MSG-01 | P1: Publicação confiável | Tasks | Pending |
+| MSG-01 | P1: Publicação confiável | Tasks | In Progress |
 | MSG-02 | P1: Publicação confiável | Tasks | Pending |
 | MSG-03 | P1: Publicação confiável | Tasks | Pending |
 | MSG-04 | P1: Publicação confiável | Tasks | Pending |
