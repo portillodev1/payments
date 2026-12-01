@@ -139,7 +139,7 @@ T15 → T16
 
 ---
 
-### T4: Consumer Kafka e dispatcher
+### T4: Consumer Kafka e dispatcher ✅
 
 **What**: `KafkaConsumerWorker`, `IIntegrationEventHandler<T>`, dispatcher por `event-type`, `AddKafkaConsumer(groupId, topics)` e `AddIntegrationEventHandler<TEvent,THandler>()`; chamada `AddKafkaMessaging` reativada no Host.
 **Where**: `src/BuildingBlocks/BuildingBlocks.Messaging/Consumer/KafkaConsumerWorker.cs`
@@ -149,10 +149,10 @@ T15 → T16
 
 **Done when**:
 
-- [ ] Mensagem publicada chega desserializada ao handler de teste e o offset é confirmado depois (MSG-04)
-- [ ] Handler que falha na primeira vez recebe a mesma mensagem de novo e o offset só avança depois do sucesso (MSG-05)
-- [ ] Gate check passes: `scripts/verify.sh full`
-- [ ] Test count: 2 novos testes de integração passam
+- [x] Mensagem publicada chega desserializada ao handler de teste e o offset é confirmado depois (MSG-04)
+- [x] Handler que falha na primeira vez recebe a mesma mensagem de novo e o offset só avança depois do sucesso (MSG-05)
+- [x] Gate check passes: `scripts/verify.sh full`
+- [x] Test count: 2 novos testes de integração passam
 
 **Tests**: integration
 **Gate**: full

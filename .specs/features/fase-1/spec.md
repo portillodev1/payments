@@ -194,8 +194,8 @@ Kafka e cada evento saindo por outbox. Fonte do desenho: `~/career-ops/projects/
 | MSG-01 | P1: Publicação confiável | Tasks | In Progress |
 | MSG-02 | P1: Publicação confiável | Tasks | Verified |
 | MSG-03 | P1: Publicação confiável | Tasks | Verified |
-| MSG-04 | P1: Publicação confiável | Tasks | Pending |
-| MSG-05 | P1: Publicação confiável | Tasks | Pending |
+| MSG-04 | P1: Publicação confiável | Tasks | Verified |
+| MSG-05 | P1: Publicação confiável | Tasks | Verified |
 | DOM-01 | P1: Agregado Payment | Tasks | Pending |
 | DOM-02 | P1: Agregado Payment | Tasks | Pending |
 | DOM-03 | P1: Agregado Payment | Tasks | Pending |

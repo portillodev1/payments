@@ -1,4 +1,5 @@
 using BuildingBlocks.Abstractions;
+using BuildingBlocks.Messaging;
 using Payments.Module;
 using Processing.Module;
 
@@ -8,7 +9,7 @@ IModule[] all = [new PaymentsModule(), new ProcessingModule()];
 var enabled = builder.Configuration.GetSection("Modules:Enabled").Get<string[]>() ?? [];
 var modules = all.Where(m => enabled.Contains(m.Name, StringComparer.OrdinalIgnoreCase)).ToArray();
 
-// builder.Services.AddKafkaMessaging(builder.Configuration);   // BuildingBlocks.Messaging, entra na F1-04
+builder.Services.AddKafkaMessaging(builder.Configuration);
 foreach (var m in modules) m.Register(builder.Services, builder.Configuration);
 
 builder.Services.AddOpenApi();
