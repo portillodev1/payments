@@ -5,7 +5,8 @@ Gateway de pagamentos orientado a eventos
 
 Pré-requisitos: .NET SDK 10 e Docker (no macOS, `colima start`).
 
-1. **Infra** (Postgres em `localhost:5433`, Kafka em `localhost:9092`, tópicos e Kafka UI):
+1. **Infra** (Postgres em `localhost:5433`, Redis em `localhost:6379`, Kafka em `localhost:9092`, tópicos e
+   Kafka UI):
    ```bash
    scripts/infra-up.sh
    ```
@@ -18,20 +19,94 @@ Pré-requisitos: .NET SDK 10 e Docker (no macOS, `colima start`).
    dotnet run --project src/Gateway.Host
    ```
 4. **Testar o fluxo:** abra `requests.http` (VS Code REST Client ou Rider) e rode os cenários aprovado,
-   recusado, valor inválido e id inexistente. Ou pelo terminal:
+   linha do tempo, replay, chave com outro corpo, recusado, `tok_flaky`, valor inválido, id inexistente e admin
+   da DLQ. Ou pelo terminal:
    ```bash
-   curl -si http://localhost:5167/payments -H 'Content-Type: application/json' \
+   curl -si http://localhost:5167/payments -H 'Content-Type: application/json' -H 'Idempotency-Key: demo-1' \
      -d '{"merchantId":"loja-123","amountInCents":15990,"currency":"BRL","cardToken":"tok_approved"}'
-   curl -s http://localhost:5167/payments/<id>   # Pending → Authorized em poucos segundos
+   curl -s http://localhost:5167/payments/<id>          # Pending → Authorized em poucos segundos
+   curl -s http://localhost:5167/payments/<id>/events   # linha do tempo
    ```
 5. **OpenAPI:** http://localhost:5167/openapi/v1.json
 6. **Kafka UI:** http://localhost:8080 (tópicos `payments.payment-requested.v1`,
-   `processing.payment-authorized.v1` e `processing.payment-declined.v1`).
+   `payments.payment-status-check-requested.v1`, `processing.payment-authorized.v1`,
+   `processing.payment-declined.v1` e os de retry/DLQ de cada módulo).
 
 Tokens do adquirente: `tok_approved` (aprova), `tok_declined` (recusa por `insufficient_funds`),
-`tok_slow` (aprova depois de 8 s), `tok_error` (503) e qualquer outro (recusa por `invalid_card`).
+`tok_slow` (aprova depois de 8 s), `tok_error` (503 sempre), `tok_flaky` (503 nas 2 primeiras chamadas do
+pagamento, `Simulator:FlakyFailures`, e aprova na seguinte) e qualquer outro (recusa por `invalid_card`). O
+simulador é idempotente por `Idempotency-Key` (= `PaymentId`): repetir a autorização devolve o mesmo resultado, e
+`GET /authorizations/{paymentId}` devolve o resultado guardado (em memória; reiniciar o simulador o apaga).
 
 Para parar a infra: `docker compose down` (acrescente `-v` para apagar os dados).
+
+## Confiabilidade (fase 2)
+
+### `Idempotency-Key` no `POST /payments`
+
+O header é obrigatório: 1 a 64 caracteres de `[A-Za-z0-9_.:-]`, única por `merchantId`. Sem ele, ou fora do
+formato, a API responde `400`.
+
+| Situação | Resposta |
+|---|---|
+| Chave nova | `202`, cria o pagamento |
+| Mesma chave e mesmo corpo | Mesmo `202`, mesmo `id` e `Location`, header `Idempotent-Replayed: true`; nada é criado |
+| Mesma chave e corpo diferente | `422` `ProblemDetails` |
+| Mesma chave com outra requisição em andamento | `409` com `Retry-After: 1`; repita para receber o replay |
+
+O corpo é comparado pela forma canônica (`merchantId`, `amountInCents`, `currency`, `cardToken`), então
+espaçamento e ordem dos campos não contam. Erros `400`/`422` de validação não gravam a chave.
+
+**Redis:** guarda o lock da requisição (`idem:lock:<merchantId>:<chave>`, 10 s) e a resposta
+(`idem:resp:<merchantId>:<chave>`, 24 h). A fonte da verdade é a tabela `payments.idempotency_keys` no Postgres:
+com o Redis fora (`Redis:ConnectionString`, padrão `localhost:6379`), a API segue funcionando só com o Postgres e
+continua criando no máximo 1 pagamento por chave.
+
+### Retry topics e DLQ
+
+Cada módulo consome com inbox (`<schema>.inbox_messages`): um `event-id` já processado não executa o handler de
+novo. Quando o handler falha, a mensagem sai da partição e segue por tópicos do próprio módulo, sem travar as
+mensagens seguintes:
+
+```
+tópico original → <módulo>.retry.1 (5 s) → <módulo>.retry.2 (30 s) → <módulo>.retry.3 (120 s) → <módulo>.dlq
+```
+
+Os atrasos ficam em `Messaging:Retry:Delays`. Os módulos são `payments` e `processing`. Uma mensagem sem header
+`event-id` válido vai direto para a DLQ. A DLQ é gravada em `<schema>.dead_letters`. Se a publicação no retry ou na
+DLQ falhar, o consumer não confirma o offset e tenta de novo a mesma mensagem.
+
+O `AcquirerClient` também retenta sozinho (até 3 retentativas com backoff exponencial, timeout por tentativa de
+2 s e circuit breaker), configurável em `Acquirer:Resilience`.
+
+### Admin da DLQ (`X-Admin-Key`)
+
+```bash
+curl -s http://localhost:5167/admin/processing/dead-letters -H 'X-Admin-Key: dev-admin-key'
+curl -si -X POST http://localhost:5167/admin/processing/dead-letters/<id>/reprocess -H 'X-Admin-Key: dev-admin-key'
+```
+
+- `GET /admin/{module}/dead-letters`: até 100 mensagens mortas, mais recentes primeiro.
+- `POST /admin/{module}/dead-letters/{id}/reprocess`: republica em `<módulo>.retry.1` e responde `202`; `404`
+  para id ou módulo inexistente, `409` se já foi reprocessada.
+- Toda rota `/admin/*` exige o header `X-Admin-Key` igual a `Admin:ApiKey`; sem ele, ou com outro valor, `401`.
+  Sem `Admin:ApiKey` configurada, tudo responde `401`. Em Development a chave é `dev-admin-key`
+  (`appsettings.Development.json`); fora dele, configure por variável de ambiente (`Admin__ApiKey`) ou
+  user-secrets.
+
+### Linha do tempo
+
+`GET /payments/{id}/events` devolve `[{ type, occurredAt, data }]` em ordem crescente: `PaymentRequested`,
+`PaymentStatusCheckRequested`, `PaymentAuthorized` (com `acquirerTransactionId`) ou `PaymentDeclined` (com
+`reason`). Resultado repetido não grava entrada nova. Pagamento inexistente: `404`.
+
+### Reconsulta de pagamentos presos
+
+A cada `Payments:StuckCheck:Interval` (30 s), o Payments procura até `BatchSize` (100) pagamentos em `Pending` há
+mais de `Threshold` (60 s) e sem reconsulta nesse período. Para cada um, publica `PaymentStatusCheckRequested`; o
+Processing pergunta ao adquirente (`GET /authorizations/{paymentId}`) e republica o resultado guardado como
+`PaymentAuthorized`/`PaymentDeclined`. Se o adquirente não conhece o pagamento, nada é publicado (só um warning no
+log) e ele segue `Pending`.
 
 ## Verificação
 
