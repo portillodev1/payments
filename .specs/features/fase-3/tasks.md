@@ -395,7 +395,7 @@ T14 → T15 → T16 → T17 → T18
 
 ---
 
-### T13: Env — task de migrate e outputs operacionais
+### T13: Env — task de migrate e outputs operacionais ✅
 
 **What**: Task definition `gateway-migrate` (imagem do Host, comando `migrate`, mesmos segredos) e outputs para os scripts (`cluster_name`, `migrate_task_definition`, `task_subnet_ids`, `migrate_security_group_id`, `db_instance_id`, `service_names`).
 **Where**: `infra/terraform/env/migrate.tf`
@@ -410,8 +410,8 @@ T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Asserts: família `gateway-migrate`, `command = ["migrate"]`, mesma imagem do Host; outputs presentes
-- [ ] Gate check passes: `scripts/verify.sh infra`
+- [x] Asserts: família `gateway-migrate`, `command = ["migrate"]`, mesma imagem do Host; outputs presentes
+- [x] Gate check passes: `scripts/verify.sh infra`
 
 **Tests**: terraform test
 **Gate**: infra

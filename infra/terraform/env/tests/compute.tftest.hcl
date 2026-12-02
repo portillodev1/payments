@@ -291,3 +291,66 @@ run "host_com_log_group_proprio_de_7_dias" {
     error_message = "TFC-07: o Host precisa mandar logs para o próprio log group."
   }
 }
+
+run "task_de_migrate_com_a_imagem_do_host_e_comando_migrate" {
+  command = apply
+
+  assert {
+    condition     = aws_ecs_task_definition.migrate.family == "gateway-migrate"
+    error_message = "MIG-06: a task definition precisa da família gateway-migrate."
+  }
+
+  assert {
+    condition     = jsondecode(aws_ecs_task_definition.migrate.container_definitions)[0].command == ["migrate"]
+    error_message = "MIG-06: o container precisa rodar o comando migrate."
+  }
+
+  assert {
+    condition     = jsondecode(aws_ecs_task_definition.migrate.container_definitions)[0].image == jsondecode(aws_ecs_task_definition.host.container_definitions)[0].image
+    error_message = "MIG-06: o migrate precisa usar a mesma imagem do Host."
+  }
+
+  assert {
+    condition     = jsondecode(aws_ecs_task_definition.migrate.container_definitions)[0].secrets == jsondecode(aws_ecs_task_definition.host.container_definitions)[0].secrets
+    error_message = "MIG-06: o migrate precisa receber os mesmos segredos do Host."
+  }
+
+  assert {
+    condition     = aws_cloudwatch_log_group.service["migrate"].retention_in_days == 7 && jsondecode(aws_ecs_task_definition.migrate.container_definitions)[0].logConfiguration.options.awslogs-group == aws_cloudwatch_log_group.service["migrate"].name
+    error_message = "TFC-07: o migrate precisa mandar logs para o próprio log group, com 7 dias."
+  }
+}
+
+run "outputs_operacionais_para_os_scripts" {
+  command = apply
+
+  assert {
+    condition     = output.cluster_name == aws_ecs_cluster.this.name
+    error_message = "MIG-06: falta o output cluster_name."
+  }
+
+  assert {
+    condition     = output.migrate_task_definition == aws_ecs_task_definition.migrate.arn
+    error_message = "MIG-06: falta o output migrate_task_definition com o ARN da task de migrate."
+  }
+
+  assert {
+    condition     = toset(output.task_subnet_ids) == toset([for s in aws_subnet.public : s.id]) && length(output.task_subnet_ids) == 2
+    error_message = "MIG-06: o output task_subnet_ids precisa ser as 2 subnets públicas."
+  }
+
+  assert {
+    condition     = output.migrate_security_group_id == aws_security_group.this["migrate"].id
+    error_message = "MIG-06: o output migrate_security_group_id precisa ser o security group do migrate."
+  }
+
+  assert {
+    condition     = output.db_instance_id == aws_db_instance.this.identifier
+    error_message = "MIG-06: falta o output db_instance_id."
+  }
+
+  assert {
+    condition     = output.service_names == { kafka = "kafka", redis = "redis", simulator = "simulator", host = "host" }
+    error_message = "MIG-06: o output service_names precisa trazer os 4 serviços do cluster."
+  }
+}

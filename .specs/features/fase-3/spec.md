@@ -337,15 +337,15 @@ OIDC. Fonte: `~/career-ops/projects/gateway-de-pagamentos/docs/TASKS.md` (F3-01.
 | TFC-04 | P1: Terraform compute | T12 | Done |
 | TFC-05 | P1: Terraform compute | T11 | Done |
 | TFC-06 | P1: Terraform compute | T12 | Done |
-| TFC-07 | P1: Terraform compute | T10, T11, T12 | Done |
-| TFC-08 | P1: Terraform compute | T11 | Done |
+| TFC-07 | P1: Terraform compute | T10, T11, T12, T13 | Done |
+| TFC-08 | P1: Terraform compute | T11, T12 | Done |
 | TFC-09 | P1: Terraform compute | T12 | Done |
 | MIG-01 | P1: Migrations | T3 | Done |
 | MIG-02 | P1: Migrations | T2 | Done |
 | MIG-03 | P1: Migrations | T2, T3 | Done |
 | MIG-04 | P1: Migrations | T3 | Done |
 | MIG-05 | P1: Migrations | T3 | Done |
-| MIG-06 | P1: Migrations | - | Pending |
+| MIG-06 | P1: Migrations | T13 | Done |
 | CI-01 | P1: CI | - | Pending |
 | CI-02 | P1: CI | - | Pending |
 | CI-03 | P1: CI | - | Pending |
