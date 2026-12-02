@@ -3,7 +3,7 @@
 # Uso: scripts/verify.sh [quick|full|infra]
 #   quick: build sem warnings + formatação + todos os testes que não usam Docker
 #   full:  quick + testes de integração (Testcontainers, exige Docker)
-#   infra: lint e checagens de infraestrutura via imagens Docker com tag fixa (Dockerfiles e imagens)
+#   infra: lint e checagens de infraestrutura via imagens Docker com tag fixa (Terraform, Dockerfiles e imagens)
 # Sai com 0 só se tudo passar. A primeira falha interrompe e diz o que fazer.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -23,6 +23,9 @@ require_docker() {
 
 if [[ "$mode" == "infra" ]]; then
   HADOLINT_IMAGE=hadolint/hadolint:v2.15.1
+  TERRAFORM_IMAGE=hashicorp/terraform:1.17.3
+  TFLINT_IMAGE=ghcr.io/terraform-linters/tflint:v0.66.0
+  TF_PLUGIN_CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/gateway-terraform-plugins"
   MAX_IMAGE_BYTES=$((250 * 1000 * 1000))   # IMG-03: 250 MB descomprimida
   images=("gateway-host:src/Gateway.Host/Dockerfile" "acquirer-simulator:src/Acquirer.Simulator/Dockerfile")
   smoke_containers=(verify-smoke-simulator verify-smoke-host)
@@ -43,7 +46,35 @@ if [[ "$mode" == "infra" ]]; then
     return 1
   }
 
+  # Terraform com o usuário do host (arquivos em .terraform/ continuam dele) e cache de providers entre execuções.
+  terraform_in() {
+    local dir="$1"; shift
+    docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp \
+      -v "$PWD:/repo" -v "$TF_PLUGIN_CACHE:/plugin-cache" -e TF_PLUGIN_CACHE_DIR=/plugin-cache \
+      -w "/repo/$dir" "$TERRAFORM_IMAGE" "$@"
+  }
+
   require_docker
+
+  step "terraform fmt"
+  terraform_in infra/terraform fmt -check -recursive \
+    || fail infra:terraform-fmt "rode 'terraform fmt -recursive infra/terraform' (ou a imagem $TERRAFORM_IMAGE) e confira o diff."
+
+  mkdir -p "$TF_PLUGIN_CACHE"
+  for root in infra/terraform/*/; do
+    root="${root%/}"
+    step "terraform init/validate/test $root"
+    terraform_in "$root" init -backend=false -input=false >/dev/null \
+      || fail infra:terraform-init "terraform init falhou em $root; confira providers e o .terraform.lock.hcl."
+    terraform_in "$root" validate \
+      || fail infra:terraform-validate "corrija os erros de validação em $root."
+    terraform_in "$root" test \
+      || fail infra:terraform-test "um 'terraform test' falhou em $root; corrija a configuração, não o teste."
+
+    step "tflint $root"
+    docker run --rm -v "$PWD:/repo" -w "/repo/$root" "$TFLINT_IMAGE" --config=/repo/infra/terraform/.tflint.hcl \
+      || fail infra:tflint "corrija os avisos do tflint em $root."
+  done
 
   for entry in "${images[@]}"; do
     dockerfile="${entry#*:}"
