@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 2,
+  "next_id": 6,
   "lessons": [
     {
       "id": "L-001",
@@ -22,6 +22,78 @@
       ],
       "created": "2026-12-01T20:25:21Z",
       "last_seen": "2026-12-01T20:25:21Z"
+    },
+    {
+      "id": "L-002",
+      "key": "surviving_mutant::for payload hash idempotency test a mismatch on every hashed field not just one",
+      "text": "For payload-hash idempotency, test a mismatch on every hashed field, not just one",
+      "signal": "surviving_mutant",
+      "scope": "idempotency",
+      "status": "candidate",
+      "features": [
+        "fase-2"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "M2 src/Modules/Payments/Payments.Application/Idempotency/RequestHash.cs:17 (IDM-05) (idempotency)"
+      ],
+      "created": "2026-12-02T03:17:49Z",
+      "last_seen": "2026-12-02T03:17:49Z"
+    },
+    {
+      "id": "L-003",
+      "key": "surviving_mutant::configure distinct per level values in tests so a wrong index lookup cannot pass and assert each level s computed value",
+      "text": "Configure distinct per-level values in tests so a wrong-index lookup cannot pass, and assert each level's computed value",
+      "signal": "surviving_mutant",
+      "scope": "messaging",
+      "status": "candidate",
+      "features": [
+        "fase-2"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "M7 src/BuildingBlocks/BuildingBlocks.Messaging/Consumer/FailureRouter.cs:68 (RTY-02) (messaging)"
+      ],
+      "created": "2026-12-02T03:17:49Z",
+      "last_seen": "2026-12-02T03:17:49Z"
+    },
+    {
+      "id": "L-004",
+      "key": "ac_gap::when an ac enumerates cases write one assertion per listed case instead of relying on shared code paths",
+      "text": "When an AC enumerates cases, write one assertion per listed case instead of relying on shared code paths",
+      "signal": "ac_gap",
+      "scope": "messaging",
+      "status": "candidate",
+      "features": [
+        "fase-2"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "INB-05 PaymentStatusCheckRequested (tests/IntegrationTests/Messaging/InboxTests.cs) (messaging)"
+      ],
+      "created": "2026-12-02T03:17:49Z",
+      "last_seen": "2026-12-02T03:17:49Z"
+    },
+    {
+      "id": "L-005",
+      "key": "spec_deviation::model retry consumers as the main consumer parameterized by level instead of a separate worker type",
+      "text": "Model retry consumers as the main consumer parameterized by level instead of a separate worker type",
+      "signal": "spec_deviation",
+      "scope": "messaging",
+      "status": "candidate",
+      "features": [
+        "fase-2"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "SPEC_DEVIATION src/BuildingBlocks/BuildingBlocks.Messaging/Consumer/KafkaConsumerWorker.cs:19 (messaging)"
+      ],
+      "created": "2026-12-02T03:17:49Z",
+      "last_seen": "2026-12-02T03:17:49Z"
     }
   ]
 }
