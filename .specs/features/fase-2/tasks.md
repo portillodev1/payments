@@ -479,7 +479,7 @@ T18 → T19 → T20 → T21 → T22
 
 ---
 
-### T20: requests.http
+### T20: requests.http ✅
 
 **What**: `Idempotency-Key` em todo `POST /payments`, exemplos de replay, payload divergente, `tok_flaky`, linha do tempo e admin de DLQ.
 **Where**: `requests.http`
@@ -489,8 +489,8 @@ T18 → T19 → T20 → T21 → T22
 
 **Done when**:
 
-- [ ] Com a infra local, o cenário `tok_flaky` chega a `Authorized` (smoke manual)
-- [ ] Gate check passes: `scripts/verify.sh quick`
+- [x] Com a infra local, o cenário `tok_flaky` chega a `Authorized` (smoke manual)
+- [x] Gate check passes: `scripts/verify.sh quick`
 
 **Tests**: none
 **Gate**: quick
