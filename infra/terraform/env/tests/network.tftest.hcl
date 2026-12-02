@@ -1,6 +1,20 @@
 # TFB-02, TFB-07..09 com provider mockado. "apply" no mock gera os ids que as associações referenciam (nada vai
 # para a AWS).
-mock_provider "aws" {}
+mock_provider "aws" {
+  # O provider valida o formato dos ARNs que recebe; o mock gera texto aleatório, então os ARNs referenciados
+  # ganham um valor fixo e válido.
+  mock_resource "aws_iam_role" {
+    defaults = {
+      arn = "arn:aws:iam::123456789012:role/gateway/mock"
+    }
+  }
+
+  mock_resource "aws_service_discovery_service" {
+    defaults = {
+      arn = "arn:aws:servicediscovery:us-east-1:123456789012:service/srv-mock"
+    }
+  }
+}
 
 run "backend_s3_com_lock_nativo" {
   command = plan

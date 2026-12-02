@@ -26,3 +26,9 @@ variable "allowed_cidrs" {
   type        = list(string)
   default     = ["0.0.0.0/0"]
 }
+
+variable "desired_count" {
+  description = "Réplicas de cada serviço ECS (scripts/aws-env.sh down zera fora do Terraform; o próximo apply volta a este valor)."
+  type        = number
+  default     = 1
+}
