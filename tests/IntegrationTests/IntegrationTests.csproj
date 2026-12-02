@@ -23,6 +23,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Gateway.Host\Gateway.Host.csproj" />
+    <!-- Alias: o simulador também tem um Program global; usado em memória nos testes de resiliência. -->
+    <ProjectReference Include="..\..\src\Acquirer.Simulator\Acquirer.Simulator.csproj" Aliases="Simulator" />
   </ItemGroup>
 
 </Project>

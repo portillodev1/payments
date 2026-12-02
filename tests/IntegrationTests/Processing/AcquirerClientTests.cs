@@ -115,9 +115,10 @@ public sealed class AcquirerClientTests
         Assert.Equal(HttpStatusCode.ServiceUnavailable, ex.StatusCode);
     }
 
-    // PRC-04: não responder em 5 s
+    // PRC-04 → RSL-02/RSL-03: o corte por tempo saiu do HttpClient.Timeout (5 s na fase 1) para o pipeline de
+    // resiliência (timeout por tentativa e total), provado em AcquirerResilienceTests com o tok_slow real.
     [Fact]
-    public void Client_registrado_usa_a_BaseUrl_configurada_e_timeout_de_5_segundos()
+    public void Client_registrado_usa_a_BaseUrl_configurada_e_deixa_o_timeout_para_o_pipeline()
     {
         var services = new ServiceCollection();
         services.AddSingleton<IConfiguration>(new ConfigurationBuilder()
@@ -128,7 +129,7 @@ public sealed class AcquirerClientTests
 
         var http = provider.GetRequiredService<IHttpClientFactory>().CreateClient(nameof(IAcquirerClient));
 
-        Assert.Equal(TimeSpan.FromSeconds(5), http.Timeout);
+        Assert.Equal(Timeout.InfiniteTimeSpan, http.Timeout);
         Assert.Equal(new Uri("http://localhost:5100"), http.BaseAddress);
         Assert.IsType<AcquirerClient>(provider.GetRequiredService<IAcquirerClient>());
     }
