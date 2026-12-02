@@ -16,9 +16,10 @@
 
 ## Handoff
 
-- **Feature:** fase-3 (nuvem) — T1–T18 concluídas, um commit por task; Verifier ainda não rodou
-- **Branch:** `feat/fase-3`
-- **Próximo passo:** Verifier independente da fase 3 (spec-anchored + sensor de discriminação); depois push + PR (com aprovação do dono)
+- **Feature:** fase-3 (nuvem) — concluída; T1–T18 + 4 correções; Verifier PASS na iteração 2 (68/68 requisitos, 200 testes .NET + 35 de Terraform, 10/11 mutantes mortos, F8 aceito)
+- **Branch:** `feat/fase-3` (a partir da `main` em `0ccdb25`, tag `v0.2.0` só local)
+- **Próximo passo:** push + PR (com aprovação do dono); depois do merge, tag `v0.3.0` na `main` e limpeza do `tasks.md`
+- **Pendências menores (validation.md):** o smoke do CD não tem sensor computacional (F8, aceito: só actionlint); `KafkaTopicProvisionerTests` falham se outros containers disputam a VM do Docker
 - **Depois do merge:** o dono faz o primeiro deploy seguindo `docs/aws-setup.md` (MFA, admin, bootstrap, variáveis do GitHub); nenhum recurso AWS foi criado nesta branch
 - **Gates:** `scripts/verify.sh quick`, `full` e `infra` verdes no fim da T18
 - **Bloqueios:** nenhum

@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 6,
+  "next_id": 12,
   "lessons": [
     {
       "id": "L-001",
@@ -94,6 +94,114 @@
       ],
       "created": "2026-12-02T03:17:49Z",
       "last_seen": "2026-12-02T03:17:49Z"
+    },
+    {
+      "id": "L-006",
+      "key": "surviving_mutant::to forbid a permission on an iam role assert that no attachment resource anywhere in the root grants it not just the role s own attributes",
+      "text": "To forbid a permission on an IAM role, assert that no attachment resource anywhere in the root grants it, not just the role's own attributes",
+      "signal": "surviving_mutant",
+      "scope": "terraform",
+      "status": "candidate",
+      "features": [
+        "fase-3"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "M11 infra/terraform/bootstrap/tests/github_oidc.tftest.hcl:76 (TFB-06) (terraform)"
+      ],
+      "created": "2026-12-02T20:41:55Z",
+      "last_seen": "2026-12-02T20:41:55Z"
+    },
+    {
+      "id": "L-007",
+      "key": "surviving_mutant::when an ac says a value must match another file read that file in the test instead of hardcoding today s value",
+      "text": "When an AC says a value must match another file, read that file in the test instead of hardcoding today's value",
+      "signal": "surviving_mutant",
+      "scope": "terraform",
+      "status": "candidate",
+      "features": [
+        "fase-3"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "M12 infra/terraform/env/tests/data.tftest.hcl:113,165 (TFD-03, TFD-05) (terraform)"
+      ],
+      "created": "2026-12-02T20:41:55Z",
+      "last_seen": "2026-12-02T20:41:55Z"
+    },
+    {
+      "id": "L-008",
+      "key": "spec_precision_gap::when an ac requires an exact http status compare the status code explicitly instead of relying on curl f",
+      "text": "When an AC requires an exact HTTP status, compare the status code explicitly instead of relying on curl -f",
+      "signal": "spec_precision_gap",
+      "scope": "ci-cd",
+      "status": "candidate",
+      "features": [
+        "fase-3"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "CD-06 .github/workflows/deploy.yml:94 (ci-cd)"
+      ],
+      "created": "2026-12-02T20:41:56Z",
+      "last_seen": "2026-12-02T20:41:56Z"
+    },
+    {
+      "id": "L-009",
+      "key": "spec_deviation::specify container users by numeric uid in design so hadolint dl3066 does not force a deviation",
+      "text": "Specify container users by numeric UID in design so hadolint DL3066 does not force a deviation",
+      "signal": "spec_deviation",
+      "scope": "docker",
+      "status": "candidate",
+      "features": [
+        "fase-3"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "SPEC_DEVIATION src/Gateway.Host/Dockerfile:30, src/Acquirer.Simulator/Dockerfile:16 (docker)"
+      ],
+      "created": "2026-12-02T20:41:56Z",
+      "last_seen": "2026-12-02T20:41:56Z"
+    },
+    {
+      "id": "L-010",
+      "key": "surviving_mutant::move workflow shell logic that enforces an ac into a script the gate can run with stubs so mutations to it are caught",
+      "text": "Move workflow shell logic that enforces an AC into a script the gate can run with stubs, so mutations to it are caught",
+      "signal": "surviving_mutant",
+      "scope": "ci-cd",
+      "status": "candidate",
+      "features": [
+        "fase-3"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "validation.md iteração 2 F8 (.github/workflows/deploy.yml:95) (ci-cd)"
+      ],
+      "created": "2026-12-02T21:00:29Z",
+      "last_seen": "2026-12-02T21:00:29Z"
+    },
+    {
+      "id": "L-011",
+      "key": "gate_fail::run the docker backed full gate with no other container workload on the same vm testcontainers kafka tests fail under contention",
+      "text": "Run the Docker-backed full gate with no other container workload on the same VM; Testcontainers Kafka tests fail under contention",
+      "signal": "gate_fail",
+      "scope": "integration-tests",
+      "status": "candidate",
+      "features": [
+        "fase-3"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "validation.md iteração 2 Gate Check: KafkaTopicProvisionerTests 3 failures under concurrent Docker load (integration-tests)"
+      ],
+      "created": "2026-12-02T21:00:30Z",
+      "last_seen": "2026-12-02T21:00:30Z"
     }
   ]
 }
