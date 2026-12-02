@@ -129,6 +129,35 @@ public sealed class IdempotencyTests(IntegrationFixture fixture)
         Assert.Equal(1, await PaymentsOfAsync(merchant));
     }
 
+    // IDM-05: cada campo do hash (merchantId é o escopo da chave, IDM-06) muda o payload. A moeda USD também violaria
+    // a regra de domínio, por isso a resposta precisa ser a do conflito de chave, não a da moeda.
+    [Theory]
+    [InlineData("amountInCents")]
+    [InlineData("currency")]
+    [InlineData("cardToken")]
+    public async Task Mesma_chave_com_qualquer_campo_do_payload_alterado_responde_422_de_chave_reusada(string field)
+    {
+        using var client = Api.CreateClient();
+        var merchant = NewMerchant();
+        var key = PaymentsApi.NewKey();
+        using var first = await client.PostPaymentAsync(Body(merchant), key);
+        var changed = field switch
+        {
+            "amountInCents" => Body(merchant, amountInCents: 100),
+            "currency" => Body(merchant, currency: "USD"),
+            "cardToken" => Body(merchant, cardToken: "tok_declined"),
+            _ => throw new ArgumentOutOfRangeException(nameof(field)),
+        };
+
+        using var response = await client.PostPaymentAsync(changed, key);
+
+        Assert.Equal(HttpStatusCode.Accepted, first.StatusCode);
+        var problem = await AssertProblemAsync(response, HttpStatusCode.UnprocessableEntity);
+        Assert.Equal($"A Idempotency-Key '{key}' já foi usada com um payload diferente.", problem.GetProperty("detail").GetString());
+        Assert.False(response.Headers.Contains("Idempotent-Replayed"));
+        Assert.Equal(1, await PaymentsOfAsync(merchant));
+    }
+
     // IDM-06
     [Fact]
     public async Task Mesma_chave_de_outro_lojista_e_chave_nova()
@@ -240,8 +269,9 @@ public sealed class IdempotencyTests(IntegrationFixture fixture)
 
     private static string NewMerchant() => $"loja-{Guid.NewGuid():N}";
 
-    private static object Body(string merchant, long amountInCents = 15990, string currency = "BRL") =>
-        new { merchantId = merchant, amountInCents, currency, cardToken = "tok_approved" };
+    private static object Body(
+        string merchant, long amountInCents = 15990, string currency = "BRL", string cardToken = "tok_approved") =>
+        new { merchantId = merchant, amountInCents, currency, cardToken };
 
     private static Task<HttpResponseMessage> PostRawAsync(HttpClient client, string json, string key)
     {
@@ -253,12 +283,13 @@ public sealed class IdempotencyTests(IntegrationFixture fixture)
         return client.SendAsync(request);
     }
 
-    private static async Task AssertProblemAsync(HttpResponseMessage response, HttpStatusCode status)
+    private static async Task<JsonElement> AssertProblemAsync(HttpResponseMessage response, HttpStatusCode status)
     {
         Assert.Equal(status, response.StatusCode);
         Assert.Equal("application/problem+json", response.Content.Headers.ContentType?.MediaType);
         var problem = await response.Content.ReadFromJsonAsync<JsonElement>();
         Assert.Equal((int)status, problem.GetProperty("status").GetInt32());
+        return problem;
     }
 
     private Task<int> PaymentsOfAsync(string merchant) => PaymentsOfAsync(merchant, Api);
