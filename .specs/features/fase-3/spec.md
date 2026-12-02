@@ -314,8 +314,8 @@ OIDC. Fonte: `~/career-ops/projects/gateway-de-pagamentos/docs/TASKS.md` (F3-01.
 | IMG-04 | P1: Imagens | T4 | Done |
 | IMG-05 | P1: Imagens | T4 | Done |
 | IMG-06 | P1: Imagens | T4 | Done |
-| ADR-01 | P1: Decisão do Kafka | - | Pending |
-| ADR-02 | P1: Decisão do Kafka | - | Pending |
+| ADR-01 | P1: Decisão do Kafka | T5 | Done |
+| ADR-02 | P1: Decisão do Kafka | T5 | Done |
 | TFB-01 | P1: Terraform base | - | Pending |
 | TFB-02 | P1: Terraform base | - | Pending |
 | TFB-03 | P1: Terraform base | - | Pending |
