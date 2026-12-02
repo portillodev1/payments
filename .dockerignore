@@ -1,0 +1,8 @@
+# Contexto de build = raiz do repositório (IMG-06).
+**/bin/
+**/obj/
+.git/
+.specs/
+tests/
+# Providers do Terraform (.terraform/) chegam a centenas de MB e não entram em imagem nenhuma.
+infra/
