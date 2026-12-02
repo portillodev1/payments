@@ -480,3 +480,8 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Terraform: providers baixados e state local (o state contém segredos; nunca versionar)
+.terraform/
+*.tfstate
+*.tfstate.*

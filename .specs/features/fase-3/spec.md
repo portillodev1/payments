@@ -304,10 +304,10 @@ OIDC. Fonte: `~/career-ops/projects/gateway-de-pagamentos/docs/TASKS.md` (F3-01.
 
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ----- | ------ |
-| ACC-01 | P1: Conta e orçamento | - | Pending |
-| ACC-02 | P1: Conta e orçamento | - | Pending |
+| ACC-01 | P1: Conta e orçamento | T6 | Done |
+| ACC-02 | P1: Conta e orçamento | T6 | Done |
 | ACC-03 | P1: Conta e orçamento | - | Pending |
-| ACC-04 | P1: Conta e orçamento | - | Pending |
+| ACC-04 | P1: Conta e orçamento | T6 | Done |
 | IMG-01 | P1: Imagens | T4 | Done |
 | IMG-02 | P1: Imagens | T4 | Done |
 | IMG-03 | P1: Imagens | T4 | Done |
@@ -316,10 +316,10 @@ OIDC. Fonte: `~/career-ops/projects/gateway-de-pagamentos/docs/TASKS.md` (F3-01.
 | IMG-06 | P1: Imagens | T4 | Done |
 | ADR-01 | P1: Decisão do Kafka | T5 | Done |
 | ADR-02 | P1: Decisão do Kafka | T5 | Done |
-| TFB-01 | P1: Terraform base | - | Pending |
+| TFB-01 | P1: Terraform base | T6 | Done |
 | TFB-02 | P1: Terraform base | - | Pending |
-| TFB-03 | P1: Terraform base | - | Pending |
-| TFB-04 | P1: Terraform base | - | Pending |
+| TFB-03 | P1: Terraform base | T6 | Done |
+| TFB-04 | P1: Terraform base | T6 | Done |
 | TFB-05 | P1: Terraform base | - | Pending |
 | TFB-06 | P1: Terraform base | - | Pending |
 | TFB-07 | P1: Terraform base | - | Pending |
@@ -365,7 +365,7 @@ OIDC. Fonte: `~/career-ops/projects/gateway-de-pagamentos/docs/TASKS.md` (F3-01.
 | OPS-04 | P2: Ligar/desligar | - | Pending |
 | OPS-05 | P2: Ligar/desligar | - | Pending |
 | OPS-06 | P2: Ligar/desligar | - | Pending |
-| GATE-01 | P1: Gate e docs | T4 | Done |
+| GATE-01 | P1: Gate e docs | T4, T6 | Done |
 | GATE-02 | P1: Gate e docs | T4 | Done |
 | GATE-03 | P1: Gate e docs | T4 | Done |
 | GATE-04 | P1: Gate e docs | - | Pending |

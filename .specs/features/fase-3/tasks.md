@@ -218,7 +218,7 @@ T14 → T15 → T16 → T17 → T18
 
 ---
 
-### T6: Bootstrap — state, ECR e budget
+### T6: Bootstrap — state, ECR e budget ✅
 
 **What**: Raiz `infra/terraform/bootstrap` com bucket de state (versionado, SSE, sem acesso público), ECR `gateway-host` e `acquirer-simulator` (imutável, scan on push, lifecycle 10), budget com 4 avisos e validação de e-mail; testes; passos Terraform no gate `infra` (`fmt -check`, `init -backend=false`, `validate`, `test`, `tflint`) para cada raiz em `infra/terraform/*`.
 **Where**: `infra/terraform/bootstrap/tests/bootstrap.tftest.hcl`
@@ -233,10 +233,10 @@ T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Um `run`/`assert` por AC listado (limite 30, cada um dos 4 avisos com tipo e limiar, e-mail inválido → `expect_failures`)
-- [ ] `aws_caller_identity` sobrescrito com `override_data` no teste
-- [ ] `.terraform.lock.hcl` versionado; `.terraform/` no `.gitignore`
-- [ ] Gate check passes: `scripts/verify.sh infra`
+- [x] Um `run`/`assert` por AC listado (limite 30, cada um dos 4 avisos com tipo e limiar, e-mail inválido → `expect_failures`)
+- [x] `aws_caller_identity` sobrescrito com `override_data` no teste
+- [x] `.terraform.lock.hcl` versionado; `.terraform/` no `.gitignore`
+- [x] Gate check passes: `scripts/verify.sh infra`
 
 **Tests**: terraform test
 **Gate**: infra
