@@ -14,8 +14,10 @@ Pré-requisitos: .NET SDK 10 e Docker (no macOS, `colima start`).
    ```bash
    dotnet run --project src/Acquirer.Simulator
    ```
-3. **Gateway** (`http://localhost:5167`, ambiente Development, aplica as migrations no startup), em outro terminal:
+3. **Gateway** (`http://localhost:5167`, ambiente Development, aplica as migrations no startup), em outro terminal,
+   com os valores locais aplicados (ver [Rodando localmente](#rodando-localmente-valores-via-git-stash)):
    ```bash
+   git stash apply stash^{/appsettings-local}
    dotnet run --project src/Gateway.Host
    ```
 4. **Testar o fluxo:** abra `requests.http` (VS Code REST Client ou Rider) e rode os cenários aprovado,
@@ -39,6 +41,32 @@ simulador é idempotente por `Idempotency-Key` (= `PaymentId`): repetir a autori
 `GET /authorizations/{paymentId}` devolve o resultado guardado (em memória; reiniciar o simulador o apaga).
 
 Para parar a infra: `docker compose down` (acrescente `-v` para apagar os dados).
+
+### Rodando localmente (valores via git stash)
+
+Os `appsettings*.json` versionados não guardam endereço, credencial nem chave (AD-009): `ConnectionStrings:*` e as
+chaves terminadas em `BootstrapServers`, `ConnectionString`, `ApiKey`, `BaseUrl`, `Password` ou `Secret` ficam com
+`""`. Um teste do gate `quick` (`tests/ArchitectureTests/AppSettingsTests.cs`) falha citando o arquivo e a chave
+se algum valor for commitado. Os valores locais vivem num `git stash`, aplicado só na árvore de trabalho.
+
+1. **Uma vez:** preencha `src/Gateway.Host/appsettings.Development.json` e guarde num stash com nome:
+   ```json
+   "ConnectionStrings": { "Gateway": "Host=localhost;Port=5433;Database=gateway;Username=gateway;Password=gateway" },
+   "Kafka": { "BootstrapServers": "localhost:9092" },
+   "Redis": { "ConnectionString": "localhost:6379" },
+   "Acquirer": { "BaseUrl": "http://localhost:5100" },
+   "Admin": { "ApiKey": "dev-admin-key" }
+   ```
+   ```bash
+   git stash push -m appsettings-local src/Gateway.Host/appsettings.Development.json
+   ```
+2. **Antes de `dotnet run`:** `git stash apply stash^{/appsettings-local}` (o `apply` mantém o stash para a
+   próxima vez).
+3. **Antes de commitar:** `git checkout -- src/Gateway.Host/appsettings.Development.json`.
+
+Alternativa sem stash: variáveis de ambiente (`ConnectionStrings__Gateway`, `Kafka__BootstrapServers`,
+`Admin__ApiKey`...) ou `dotnet user-secrets`. Na nuvem, os valores vêm do Secrets Manager e de variáveis de ambiente
+da task definition.
 
 ## Confiabilidade (fase 2)
 
@@ -90,9 +118,8 @@ curl -si -X POST http://localhost:5167/admin/processing/dead-letters/<id>/reproc
 - `POST /admin/{module}/dead-letters/{id}/reprocess`: republica em `<módulo>.retry.1` e responde `202`; `404`
   para id ou módulo inexistente, `409` se já foi reprocessada.
 - Toda rota `/admin/*` exige o header `X-Admin-Key` igual a `Admin:ApiKey`; sem ele, ou com outro valor, `401`.
-  Sem `Admin:ApiKey` configurada, tudo responde `401`. Em Development a chave é `dev-admin-key`
-  (`appsettings.Development.json`); fora dele, configure por variável de ambiente (`Admin__ApiKey`) ou
-  user-secrets.
+  Sem `Admin:ApiKey` configurada, tudo responde `401`. Localmente a chave vem do stash
+  (`dev-admin-key` no exemplo acima), de variável de ambiente (`Admin__ApiKey`) ou de user-secrets.
 
 ### Linha do tempo
 
