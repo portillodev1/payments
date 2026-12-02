@@ -208,6 +208,39 @@ namespace Payments.Infrastructure.Persistence.Migrations
                     b.ToTable("idempotency_keys", "payments");
                 });
 
+            modelBuilder.Entity("Payments.Application.Timeline.PaymentEvent", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("Data")
+                        .HasColumnType("jsonb")
+                        .HasColumnName("data");
+
+                    b.Property<DateTimeOffset>("OccurredAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("occurred_at");
+
+                    b.Property<Guid>("PaymentId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("payment_id");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("type");
+
+                    b.HasKey("Id")
+                        .HasName("pk_payment_events");
+
+                    b.HasIndex("PaymentId", "OccurredAt")
+                        .HasDatabaseName("ix_payment_events_payment_id_occurred_at");
+
+                    b.ToTable("payment_events", "payments");
+                });
+
             modelBuilder.Entity("Payments.Domain.Payment", b =>
                 {
                     b.Property<Guid>("Id")

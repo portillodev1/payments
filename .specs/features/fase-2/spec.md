@@ -348,10 +348,10 @@ param numa DLQ visível. Fonte: `~/career-ops/projects/gateway-de-pagamentos/doc
 | STK-04 | P2: Pagamentos presos | - | Pending |
 | STK-05 | P2: Pagamentos presos | - | Pending |
 | STK-06 | P2: Pagamentos presos | - | Pending |
-| EVT-01 | P2: Linha do tempo | - | Pending |
-| EVT-02 | P2: Linha do tempo | - | Pending |
-| EVT-03 | P2: Linha do tempo | - | Pending |
-| EVT-04 | P2: Linha do tempo | - | Pending |
+| EVT-01 | P2: Linha do tempo | T15 | Implementing |
+| EVT-02 | P2: Linha do tempo | T15 | Implementing |
+| EVT-03 | P2: Linha do tempo | T15 | Implementing |
+| EVT-04 | P2: Linha do tempo | T15 | Implementing |
 | DUP-01 | P1: Provas | - | Pending |
 | CRS-01 | P1: Provas | - | Pending |
 | CRS-02 | P1: Provas | - | Pending |

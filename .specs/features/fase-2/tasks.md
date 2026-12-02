@@ -376,7 +376,7 @@ T18 → T19 → T20 → T21 → T22
 
 ---
 
-### T15: Linha do tempo
+### T15: Linha do tempo ✅
 
 **What**: `PaymentEvent` + tabela `payment_events`; gravação na criação e nos handlers de resultado só quando o status muda; `GET /payments/{id}/events`.
 **Where**: `src/Modules/Payments/Payments.Module/PaymentsEndpoints.cs`
@@ -386,10 +386,10 @@ T18 → T19 → T20 → T21 → T22
 
 **Done when**:
 
-- [ ] `tok_approved` → `[PaymentRequested, PaymentAuthorized]` com `acquirerTransactionId` (EVT-01, EVT-03)
-- [ ] `tok_declined` → entrada com `reason`; id inexistente → 404 (EVT-02)
-- [ ] `PaymentAuthorized` repetido com outro `event-id` → sem entrada nova (EVT-04)
-- [ ] Gate check passes: `scripts/verify.sh full`
+- [x] `tok_approved` → `[PaymentRequested, PaymentAuthorized]` com `acquirerTransactionId` (EVT-01, EVT-03)
+- [x] `tok_declined` → entrada com `reason`; id inexistente → 404 (EVT-02)
+- [x] `PaymentAuthorized` repetido com outro `event-id` → sem entrada nova (EVT-04)
+- [x] Gate check passes: `scripts/verify.sh full`
 
 **Tests**: integration
 **Gate**: full
