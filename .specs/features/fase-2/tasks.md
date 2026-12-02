@@ -12,7 +12,7 @@ Commits: Conventional Commits, autor = dono do repositório, **sem `Co-Authored-
 ---
 
 **Design**: `.specs/features/fase-2/design.md`
-**Status**: Approved
+**Status**: Done
 
 ---
 

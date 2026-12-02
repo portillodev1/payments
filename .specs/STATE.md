@@ -14,7 +14,8 @@
 
 ## Handoff
 
-- **Feature:** fase-2 (confiabilidade) — spec, design e tasks aprovados; execução em 3 lotes (T1–T8, T9–T14, T15–T22)
+- **Feature:** fase-2 (confiabilidade) — concluída; T1–T22 + 3 fixes de teste; Verifier PASS na iteração 1 (65/65 requisitos, 179 testes, 15/17 mutantes mortos, M15 aceito)
 - **Branch:** `feat/fase-2` (a partir da `main` em `ecd4223`, tag `v0.1.0`)
-- **Próximo passo:** lote 1 (T1–T8)
+- **Próximo passo:** push + PR; depois do merge, tag `v0.2.0` na `main` e limpeza do `tasks.md`
+- **Pendências menores (validation.md):** teste INB-05 poderia afirmar zero dead letters (mataria M15); os 3 níveis de retry dividem o grupo `<módulo>.retry` (rebalance pode esperar até 120 s); varredura de presos sem lock de linha
 - **Bloqueios:** nenhum
