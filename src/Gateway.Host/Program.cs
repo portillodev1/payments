@@ -1,5 +1,6 @@
 using BuildingBlocks.Abstractions;
 using BuildingBlocks.Messaging;
+using BuildingBlocks.Messaging.DeadLetters;
 using Payments.Module;
 using Processing.Module;
 
@@ -19,6 +20,7 @@ builder.Services.AddHealthChecks();
 var app = builder.Build();
 app.MapOpenApi();
 app.MapHealthChecks("/health");
+app.UseAdminApiKey();
 foreach (var m in modules) m.MapEndpoints(app);
 app.Run();
 

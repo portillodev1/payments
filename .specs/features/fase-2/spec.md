@@ -334,14 +334,14 @@ param numa DLQ visível. Fonte: `~/career-ops/projects/gateway-de-pagamentos/doc
 | RTY-07 | P1: Retry topics | T5 | Implementing |
 | RTY-08 | P1: Retry topics | T5 | Implementing |
 | RTY-09 | P1: Retry topics | T2, T3 | Implementing |
-| DLQ-01 | P1: DLQ e admin | - | Pending |
-| DLQ-02 | P1: DLQ e admin | - | Pending |
+| DLQ-01 | P1: DLQ e admin | T8 | Implementing |
+| DLQ-02 | P1: DLQ e admin | T8 | Implementing |
 | DLQ-03 | P1: DLQ e admin | T7 | Implementing |
-| DLQ-04 | P1: DLQ e admin | - | Pending |
-| DLQ-05 | P1: DLQ e admin | - | Pending |
-| DLQ-06 | P1: DLQ e admin | - | Pending |
-| DLQ-07 | P1: DLQ e admin | - | Pending |
-| DLQ-08 | P1: DLQ e admin | - | Pending |
+| DLQ-04 | P1: DLQ e admin | T8 | Implementing |
+| DLQ-05 | P1: DLQ e admin | T8 | Implementing |
+| DLQ-06 | P1: DLQ e admin | T8 | Implementing |
+| DLQ-07 | P1: DLQ e admin | T8 | Implementing |
+| DLQ-08 | P1: DLQ e admin | T8 | Implementing |
 | STK-01 | P2: Pagamentos presos | - | Pending |
 | STK-02 | P2: Pagamentos presos | - | Pending |
 | STK-03 | P2: Pagamentos presos | - | Pending |

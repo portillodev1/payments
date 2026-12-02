@@ -18,6 +18,12 @@ namespace IntegrationTests.Infrastructure;
 public sealed class GatewayFactory(IntegrationFixture fixture, string database, bool backgroundWorkers)
     : WebApplicationFactory<Program>
 {
+    /// <summary>Valor de <c>Admin:ApiKey</c> nos testes.</summary>
+    public const string AdminApiKey = "test-admin-key";
+
+    /// <summary>Atraso de cada nível de retry nos testes (o padrão de 5/30/120 s deixaria a DLQ lenta demais).</summary>
+    public static readonly TimeSpan RetryDelay = TimeSpan.FromMilliseconds(200);
+
     public FakeAcquirerClient Acquirer { get; } = new();
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
@@ -26,6 +32,9 @@ public sealed class GatewayFactory(IntegrationFixture fixture, string database, 
         builder.UseSetting("Kafka:BootstrapServers", fixture.KafkaBootstrapServers);
         builder.UseSetting("Redis:ConnectionString", fixture.RedisConnectionString);
         builder.UseSetting("Database:MigrateOnStartup", "true");
+        builder.UseSetting("Admin:ApiKey", AdminApiKey);
+        for (var level = 0; level < 3; level++)
+            builder.UseSetting($"Messaging:Retry:Delays:{level}", RetryDelay.ToString());
         builder.ConfigureTestServices(services =>
         {
             services.RemoveAll<IAcquirerClient>();

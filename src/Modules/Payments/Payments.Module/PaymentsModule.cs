@@ -23,5 +23,9 @@ public sealed class PaymentsModule : IModule
         services.AddPaymentsConsumer(ConsumerGroup, ProcessingTopics.PaymentAuthorized, ProcessingTopics.PaymentDeclined);
     }
 
-    public void MapEndpoints(IEndpointRouteBuilder endpoints) => PaymentsEndpoints.Map(endpoints);
+    public void MapEndpoints(IEndpointRouteBuilder endpoints)
+    {
+        PaymentsEndpoints.Map(endpoints);
+        endpoints.MapPaymentsDeadLetterAdmin(ConsumerGroup);
+    }
 }
