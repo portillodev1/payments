@@ -14,6 +14,18 @@ mock_provider "aws" {
       arn = "arn:aws:servicediscovery:us-east-1:123456789012:service/srv-mock"
     }
   }
+
+  mock_resource "aws_lb" {
+    defaults = {
+      arn = "arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/app/gateway-demo/50dc6c495c0c9188"
+    }
+  }
+
+  mock_resource "aws_lb_target_group" {
+    defaults = {
+      arn = "arn:aws:elasticloadbalancing:us-east-1:123456789012:targetgroup/gateway-demo-host/73e2d6bc24d8a067"
+    }
+  }
 }
 mock_provider "random" {}
 
