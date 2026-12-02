@@ -308,12 +308,12 @@ OIDC. Fonte: `~/career-ops/projects/gateway-de-pagamentos/docs/TASKS.md` (F3-01.
 | ACC-02 | P1: Conta e orçamento | - | Pending |
 | ACC-03 | P1: Conta e orçamento | - | Pending |
 | ACC-04 | P1: Conta e orçamento | - | Pending |
-| IMG-01 | P1: Imagens | - | Pending |
-| IMG-02 | P1: Imagens | - | Pending |
-| IMG-03 | P1: Imagens | - | Pending |
-| IMG-04 | P1: Imagens | - | Pending |
-| IMG-05 | P1: Imagens | - | Pending |
-| IMG-06 | P1: Imagens | - | Pending |
+| IMG-01 | P1: Imagens | T4 | Done |
+| IMG-02 | P1: Imagens | T4 | Done |
+| IMG-03 | P1: Imagens | T4 | Done |
+| IMG-04 | P1: Imagens | T4 | Done |
+| IMG-05 | P1: Imagens | T4 | Done |
+| IMG-06 | P1: Imagens | T4 | Done |
 | ADR-01 | P1: Decisão do Kafka | - | Pending |
 | ADR-02 | P1: Decisão do Kafka | - | Pending |
 | TFB-01 | P1: Terraform base | - | Pending |
@@ -365,9 +365,9 @@ OIDC. Fonte: `~/career-ops/projects/gateway-de-pagamentos/docs/TASKS.md` (F3-01.
 | OPS-04 | P2: Ligar/desligar | - | Pending |
 | OPS-05 | P2: Ligar/desligar | - | Pending |
 | OPS-06 | P2: Ligar/desligar | - | Pending |
-| GATE-01 | P1: Gate e docs | - | Pending |
-| GATE-02 | P1: Gate e docs | - | Pending |
-| GATE-03 | P1: Gate e docs | - | Pending |
+| GATE-01 | P1: Gate e docs | T4 | Done |
+| GATE-02 | P1: Gate e docs | T4 | Done |
+| GATE-03 | P1: Gate e docs | T4 | Done |
 | GATE-04 | P1: Gate e docs | - | Pending |
 | CFG-01 | P1: Configuração sem valores | T1 | Done |
 | CFG-02 | P1: Configuração sem valores | T1 | Done |

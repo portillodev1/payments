@@ -164,7 +164,7 @@ T14 → T15 → T16 → T17 → T18
 
 ---
 
-### T4: Dockerfiles e seção de imagens do gate `infra`
+### T4: Dockerfiles e seção de imagens do gate `infra` ✅
 
 **What**: Dockerfiles multi-stage do Host e do Simulator, `.dockerignore`, e `scripts/verify.sh infra` com: checagem do Docker (mesma mensagem do `full`), `hadolint`, build das duas imagens, usuário ≠ root, tamanho ≤ 250 MB, smoke do Simulator (`POST /authorizations` `tok_approved` → 200) e do Host na rede do compose (`GET /health` → 200).
 **Where**: `src/Gateway.Host/Dockerfile`
@@ -179,11 +179,11 @@ T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `scripts/verify.sh infra` passa; cada passo falha com `FAIL [infra:<passo>]` (conferido plantando `USER root` e removendo depois)
-- [ ] Imagens: `sdk:10.0.402` no build, `aspnet:10.0.15-noble-chiseled` no runtime
-- [ ] `.dockerignore` exclui `bin/`, `obj/`, `.git/`, `.specs/`, `tests/`
-- [ ] Containers do smoke são removidos no fim (trap), mesmo em falha
-- [ ] Gate check passes: `scripts/verify.sh infra` e `scripts/verify.sh quick`
+- [x] `scripts/verify.sh infra` passa; cada passo falha com `FAIL [infra:<passo>]` (conferido plantando `USER root` e removendo depois)
+- [x] Imagens: `sdk:10.0.402` no build, `aspnet:10.0.15-noble-chiseled` no runtime
+- [x] `.dockerignore` exclui `bin/`, `obj/`, `.git/`, `.specs/`, `tests/`
+- [x] Containers do smoke são removidos no fim (trap), mesmo em falha
+- [x] Gate check passes: `scripts/verify.sh infra` e `scripts/verify.sh quick`
 
 **Tests**: sensor de imagem
 **Gate**: infra
