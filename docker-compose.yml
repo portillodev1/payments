@@ -14,6 +14,14 @@ services:
       interval: 5s
       retries: 20
 
+  redis:
+    image: redis:7.4.8
+    ports: ["6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 20
+
   kafka:
     image: apache/kafka:4.4.0
     ports: ["9092:9092"]
@@ -46,7 +54,10 @@ services:
     # lista com um item: o script inteiro chega como um único argumento do sh -c
     command:
       - |
-        for t in payments.payment-requested.v1 processing.payment-authorized.v1 processing.payment-declined.v1; do
+        for t in payments.payment-requested.v1 processing.payment-authorized.v1 processing.payment-declined.v1 \
+                 payments.payment-status-check-requested.v1 \
+                 payments.retry.1 payments.retry.2 payments.retry.3 payments.dlq \
+                 processing.retry.1 processing.retry.2 processing.retry.3 processing.dlq; do
           /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 --create --if-not-exists --topic $$t --partitions 3 --replication-factor 1 || exit 1
         done
     restart: "no"
