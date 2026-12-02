@@ -517,7 +517,7 @@ T18 → T19 → T20 → T21 → T22
 
 ---
 
-### T22: Regras de arquitetura
+### T22: Regras de arquitetura ✅
 
 **What**: Regra 7 (exceção: roteamento/reprocess republicam mensagem existente), regra 9 (tópicos de retry/DLQ), regra 10 (retry topics; `Seek` só se a publicação falhar), regra 13 (`tok_flaky`).
 **Where**: `rules/architecture.md`
@@ -527,8 +527,8 @@ T18 → T19 → T20 → T21 → T22
 
 **Done when**:
 
-- [ ] Regras 7, 9, 10 e 13 atualizadas
-- [ ] Gate check passes: `scripts/verify.sh full`
+- [x] Regras 7, 9, 10 e 13 atualizadas
+- [x] Gate check passes: `scripts/verify.sh full`
 
 **Tests**: none
 **Gate**: full
