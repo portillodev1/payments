@@ -32,6 +32,11 @@ override_resource {
   }
 }
 
+variables {
+  ecr_registry = "123456789012.dkr.ecr.us-east-1.amazonaws.com"
+  image_tag    = "3f2a9c1"
+}
+
 run "rds_postgres_17_micro_gp3_criptografado" {
   command = apply
 

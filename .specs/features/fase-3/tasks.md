@@ -345,7 +345,7 @@ T14 → T15 → T16 → T17 → T18
 
 ---
 
-### T11: Env — Simulator e roles das tasks
+### T11: Env — Simulator e roles das tasks ✅
 
 **What**: Execution role (ECR, logs, `GetSecretValue` só nos 2 ARNs) e task role; serviço do Simulator em `simulator.gateway.local:8080`, sem entrada pública.
 **Where**: `infra/terraform/env/simulator.tf`
@@ -360,8 +360,8 @@ T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Asserts: policy da execution role com `secretsmanager:GetSecretValue` só nos ARNs dos 2 segredos; SG do Simulator aceita 8080 só do SG do Host; log group 7 dias
-- [ ] Gate check passes: `scripts/verify.sh infra`
+- [x] Asserts: policy da execution role com `secretsmanager:GetSecretValue` só nos ARNs dos 2 segredos; SG do Simulator aceita 8080 só do SG do Host; log group 7 dias
+- [x] Gate check passes: `scripts/verify.sh infra`
 
 **Tests**: terraform test
 **Gate**: infra

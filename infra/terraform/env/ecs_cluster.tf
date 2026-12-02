@@ -10,7 +10,7 @@ resource "aws_ecs_cluster" "this" {
 }
 
 locals {
-  ecs_services = ["kafka", "redis"]
+  ecs_services = ["kafka", "redis", "simulator"]
 
   # logConfiguration de cada container: um log group por serviço.
   log_configuration = {
@@ -23,6 +23,8 @@ locals {
       }
     }
   }
+
+  ecr_account_id = split(".", var.ecr_registry)[0]
 
   task_network = {
     subnets          = [for s in aws_subnet.public : s.id]
@@ -67,6 +69,40 @@ resource "aws_iam_role_policy" "task_execution" {
         Action   = ["logs:CreateLogStream", "logs:PutLogEvents"]
         Resource = [for g in aws_cloudwatch_log_group.service : "${g.arn}:*"]
       },
+      {
+        Sid      = "EcrLogin"
+        Effect   = "Allow"
+        Action   = ["ecr:GetAuthorizationToken"]
+        Resource = "*"
+      },
+      {
+        Sid      = "EcrPull"
+        Effect   = "Allow"
+        Action   = ["ecr:BatchCheckLayerAvailability", "ecr:BatchGetImage", "ecr:GetDownloadUrlForLayer"]
+        Resource = [for repo in ["gateway-host", "acquirer-simulator"] : "arn:aws:ecr:${var.region}:${local.ecr_account_id}:repository/${repo}"]
+      },
+      {
+        # TFC-05: só os dois segredos do ambiente.
+        Sid      = "AppSecrets"
+        Effect   = "Allow"
+        Action   = ["secretsmanager:GetSecretValue"]
+        Resource = [aws_secretsmanager_secret.connection_string.arn, aws_secretsmanager_secret.admin_api_key.arn]
+      },
     ]
+  })
+}
+
+# Papel da aplicação dentro do container. O gateway não chama nenhuma API da AWS, então não tem permissão alguma.
+resource "aws_iam_role" "task" {
+  name = "${local.name}-task"
+  path = "/gateway/"
+
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect    = "Allow"
+      Principal = { Service = "ecs-tasks.amazonaws.com" }
+      Action    = "sts:AssumeRole"
+    }]
   })
 }
