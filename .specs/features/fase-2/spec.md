@@ -294,71 +294,71 @@ param numa DLQ visível. Fonte: `~/career-ops/projects/gateway-de-pagamentos/doc
 
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ----- | ------ |
-| IDM-01 | P1: Idempotência no POST | T13 | Implementing |
-| IDM-02 | P1: Idempotência no POST | T13 | Implementing |
-| IDM-03 | P1: Idempotência no POST | T13 | Implementing |
-| IDM-04 | P1: Idempotência no POST | T13 | Implementing |
-| IDM-05 | P1: Idempotência no POST | T13 | Implementing |
-| IDM-06 | P1: Idempotência no POST | T13 | Implementing |
-| IDM-07 | P1: Idempotência no POST | T13 | Implementing |
-| IDM-08 | P1: Idempotência no POST | T13 | Implementing |
-| LCK-01 | P1: Lock e cache no Redis | T14 | Implementing |
-| LCK-02 | P1: Lock e cache no Redis | T14 | Implementing |
-| LCK-03 | P1: Lock e cache no Redis | T14 | Implementing |
-| LCK-04 | P1: Lock e cache no Redis | T14 | Implementing |
-| LCK-05 | P1: Lock e cache no Redis | T14 | Implementing |
-| LCK-06 | P1: Lock e cache no Redis | T14 | Implementing |
-| INB-01 | P1: Inbox | T4 | Implementing |
-| INB-02 | P1: Inbox | T4 | Implementing |
-| INB-03 | P1: Inbox | T4 | Implementing |
-| INB-04 | P1: Inbox | T5 | Implementing |
-| INB-05 | P1: Inbox | T4 | Implementing |
-| AQI-01 | P1: Idempotência no adquirente | T10 | Implementing |
-| AQI-02 | P1: Idempotência no adquirente | T9 | Implementing |
-| AQI-03 | P1: Idempotência no adquirente | T9 | Implementing |
-| AQI-04 | P1: Idempotência no adquirente | T9 | Implementing |
-| AQI-05 | P1: Idempotência no adquirente | T9 | Implementing |
-| AQI-06 | P1: Idempotência no adquirente | T9 | Implementing |
-| RSL-01 | P1: Resiliência HTTP | T11 | Implementing |
-| RSL-02 | P1: Resiliência HTTP | T11 | Implementing |
-| RSL-03 | P1: Resiliência HTTP | T11 | Implementing |
-| RSL-04 | P1: Resiliência HTTP | T11 | Implementing |
-| RSL-05 | P1: Resiliência HTTP | T11 | Implementing |
-| RSL-06 | P1: Resiliência HTTP | T11 | Implementing |
-| RTY-01 | P1: Retry topics | T5 | Implementing |
-| RTY-02 | P1: Retry topics | T6 | Implementing |
-| RTY-03 | P1: Retry topics | T6 | Implementing |
-| RTY-04 | P1: Retry topics | T6 | Implementing |
-| RTY-05 | P1: Retry topics | T5 | Implementing |
-| RTY-06 | P1: Retry topics | T5 | Implementing |
-| RTY-07 | P1: Retry topics | T5 | Implementing |
-| RTY-08 | P1: Retry topics | T5 | Implementing |
-| RTY-09 | P1: Retry topics | T2, T3 | Implementing |
-| DLQ-01 | P1: DLQ e admin | T8 | Implementing |
-| DLQ-02 | P1: DLQ e admin | T8 | Implementing |
-| DLQ-03 | P1: DLQ e admin | T7 | Implementing |
-| DLQ-04 | P1: DLQ e admin | T8 | Implementing |
-| DLQ-05 | P1: DLQ e admin | T8 | Implementing |
-| DLQ-06 | P1: DLQ e admin | T8 | Implementing |
-| DLQ-07 | P1: DLQ e admin | T8 | Implementing |
-| DLQ-08 | P1: DLQ e admin | T8 | Implementing |
-| STK-01 | P2: Pagamentos presos | T16 | Implementing |
-| STK-02 | P2: Pagamentos presos | T16 | Implementing |
-| STK-03 | P2: Pagamentos presos | T17 | Implementing |
-| STK-04 | P2: Pagamentos presos | T17 | Implementing |
-| STK-05 | P2: Pagamentos presos | T16 | Implementing |
-| STK-06 | P2: Pagamentos presos | T16 | Implementing |
-| EVT-01 | P2: Linha do tempo | T15 | Implementing |
-| EVT-02 | P2: Linha do tempo | T15 | Implementing |
-| EVT-03 | P2: Linha do tempo | T15 | Implementing |
-| EVT-04 | P2: Linha do tempo | T15 | Implementing |
-| DUP-01 | P1: Provas | T18 | Implementing |
-| CRS-01 | P1: Provas | T19 | Implementing |
-| CRS-02 | P1: Provas | T19 | Implementing |
-| FIX-01 | P1: Pendências e demo | T12 | Implementing |
-| DEMO-01 | P1: Pendências e demo | T20 | Implementing |
-| DEMO-02 | P1: Pendências e demo | T21 | Implementing |
-| DEMO-03 | P1: Pendências e demo | T22 | Implementing |
+| IDM-01 | P1: Idempotência no POST | T13 | Verified |
+| IDM-02 | P1: Idempotência no POST | T13 | Verified |
+| IDM-03 | P1: Idempotência no POST | T13 | Verified |
+| IDM-04 | P1: Idempotência no POST | T13 | Verified |
+| IDM-05 | P1: Idempotência no POST | T13 | Verified |
+| IDM-06 | P1: Idempotência no POST | T13 | Verified |
+| IDM-07 | P1: Idempotência no POST | T13 | Verified |
+| IDM-08 | P1: Idempotência no POST | T13 | Verified |
+| LCK-01 | P1: Lock e cache no Redis | T14 | Verified |
+| LCK-02 | P1: Lock e cache no Redis | T14 | Verified |
+| LCK-03 | P1: Lock e cache no Redis | T14 | Verified |
+| LCK-04 | P1: Lock e cache no Redis | T14 | Verified |
+| LCK-05 | P1: Lock e cache no Redis | T14 | Verified |
+| LCK-06 | P1: Lock e cache no Redis | T14 | Verified |
+| INB-01 | P1: Inbox | T4 | Verified |
+| INB-02 | P1: Inbox | T4 | Verified |
+| INB-03 | P1: Inbox | T4 | Verified |
+| INB-04 | P1: Inbox | T5 | Verified |
+| INB-05 | P1: Inbox | T4 | Verified |
+| AQI-01 | P1: Idempotência no adquirente | T10 | Verified |
+| AQI-02 | P1: Idempotência no adquirente | T9 | Verified |
+| AQI-03 | P1: Idempotência no adquirente | T9 | Verified |
+| AQI-04 | P1: Idempotência no adquirente | T9 | Verified |
+| AQI-05 | P1: Idempotência no adquirente | T9 | Verified |
+| AQI-06 | P1: Idempotência no adquirente | T9 | Verified |
+| RSL-01 | P1: Resiliência HTTP | T11 | Verified |
+| RSL-02 | P1: Resiliência HTTP | T11 | Verified |
+| RSL-03 | P1: Resiliência HTTP | T11 | Verified |
+| RSL-04 | P1: Resiliência HTTP | T11 | Verified |
+| RSL-05 | P1: Resiliência HTTP | T11 | Verified |
+| RSL-06 | P1: Resiliência HTTP | T11 | Verified |
+| RTY-01 | P1: Retry topics | T5 | Verified |
+| RTY-02 | P1: Retry topics | T6 | Verified |
+| RTY-03 | P1: Retry topics | T6 | Verified |
+| RTY-04 | P1: Retry topics | T6 | Verified |
+| RTY-05 | P1: Retry topics | T5 | Verified |
+| RTY-06 | P1: Retry topics | T5 | Verified |
+| RTY-07 | P1: Retry topics | T5 | Verified |
+| RTY-08 | P1: Retry topics | T5 | Verified |
+| RTY-09 | P1: Retry topics | T2, T3 | Verified |
+| DLQ-01 | P1: DLQ e admin | T8 | Verified |
+| DLQ-02 | P1: DLQ e admin | T8 | Verified |
+| DLQ-03 | P1: DLQ e admin | T7 | Verified |
+| DLQ-04 | P1: DLQ e admin | T8 | Verified |
+| DLQ-05 | P1: DLQ e admin | T8 | Verified |
+| DLQ-06 | P1: DLQ e admin | T8 | Verified |
+| DLQ-07 | P1: DLQ e admin | T8 | Verified |
+| DLQ-08 | P1: DLQ e admin | T8 | Verified |
+| STK-01 | P2: Pagamentos presos | T16 | Verified |
+| STK-02 | P2: Pagamentos presos | T16 | Verified |
+| STK-03 | P2: Pagamentos presos | T17 | Verified |
+| STK-04 | P2: Pagamentos presos | T17 | Verified |
+| STK-05 | P2: Pagamentos presos | T16 | Verified |
+| STK-06 | P2: Pagamentos presos | T16 | Verified |
+| EVT-01 | P2: Linha do tempo | T15 | Verified |
+| EVT-02 | P2: Linha do tempo | T15 | Verified |
+| EVT-03 | P2: Linha do tempo | T15 | Verified |
+| EVT-04 | P2: Linha do tempo | T15 | Verified |
+| DUP-01 | P1: Provas | T18 | Verified |
+| CRS-01 | P1: Provas | T19 | Verified |
+| CRS-02 | P1: Provas | T19 | Verified |
+| FIX-01 | P1: Pendências e demo | T12 | Verified |
+| DEMO-01 | P1: Pendências e demo | T20 | Verified |
+| DEMO-02 | P1: Pendências e demo | T21 | Verified |
+| DEMO-03 | P1: Pendências e demo | T22 | Verified |
 
 **Coverage:** 65 total, 0 mapped to tasks, 65 unmapped ⚠️ (mapeamento na fase Tasks).
 
