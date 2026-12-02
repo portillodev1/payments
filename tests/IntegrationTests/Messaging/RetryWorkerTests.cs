@@ -59,6 +59,38 @@ public sealed class RetryWorkerTests(IntegrationFixture fixture)
         }
     }
 
+    // RTY-02: o not-before de retry.N+1 usa o atraso do nível N+1 (atrasos distintos por nível)
+    [Fact]
+    public async Task Not_before_de_cada_retry_usa_o_atraso_do_proprio_nivel()
+    {
+        TimeSpan[] delays = [TimeSpan.FromMilliseconds(200), TimeSpan.FromMilliseconds(1200), TimeSpan.FromMilliseconds(2400)];
+        var tolerance = TimeSpan.FromMilliseconds(800);   // menor que a diferença entre atrasos vizinhos
+        var (module, topic) = await CreateTopicsAsync();
+        var evt = new MessagingTestEvent(Guid.CreateVersion7(), DateTimeOffset.UtcNow, "falha sempre");
+        await fixture.ProduceAsync(topic, TestMessages.From(evt, topic));
+        var probe = new RetryProbe();
+        using var host = BuildHost(module, topic, probe, delays);
+
+        await host.StartAsync();
+        try
+        {
+            fixture.ConsumeFirst(FailureTopics.DeadLetter(module), TimeSpan.FromSeconds(30));
+            var retry1 = fixture.ConsumeFirst(FailureTopics.Retry(module, 1), Poll.DefaultTimeout);
+            var retry2 = fixture.ConsumeFirst(FailureTopics.Retry(module, 2), Poll.DefaultTimeout);
+            var retry3 = fixture.ConsumeFirst(FailureTopics.Retry(module, 3), Poll.DefaultTimeout);
+            var failedAt = probe.CallTimes.ToArray();   // chamada k falha e publica em retry.k
+
+            Assert.Equal(4, failedAt.Length);
+            AssertNotBefore(retry1.Message, failedAt[0] + delays[0], tolerance);
+            AssertNotBefore(retry2.Message, failedAt[1] + delays[1], tolerance);
+            AssertNotBefore(retry3.Message, failedAt[2] + delays[2], tolerance);
+        }
+        finally
+        {
+            await host.StopAsync();
+        }
+    }
+
     // RTY-02 (caminho feliz): o retry.1 recupera a mensagem
     [Fact]
     public async Task Handler_que_falha_uma_vez_processa_a_mensagem_a_partir_do_retry_1()
@@ -152,15 +184,23 @@ public sealed class RetryWorkerTests(IntegrationFixture fixture)
         return (module, topic);
     }
 
-    private IHost BuildHost(string module, string topic, RetryProbe probe)
+    private static void AssertNotBefore(Confluent.Kafka.Message<string, string> message, DateTimeOffset expected, TimeSpan tolerance)
     {
+        var notBefore = DateTimeOffset.FromUnixTimeMilliseconds(
+            long.Parse(TestMessages.Header(message, "not-before")!, CultureInfo.InvariantCulture));
+        Assert.InRange(notBefore, expected - TimeSpan.FromMilliseconds(1), expected + tolerance);   // header em ms
+    }
+
+    private IHost BuildHost(string module, string topic, RetryProbe probe, TimeSpan[]? delays = null)
+    {
+        delays ??= [ShortDelay, ShortDelay, ShortDelay];
         var builder = Host.CreateApplicationBuilder();
         builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?>
         {
             ["Kafka:BootstrapServers"] = fixture.KafkaBootstrapServers,
-            ["Messaging:Retry:Delays:0"] = ShortDelay.ToString(),
-            ["Messaging:Retry:Delays:1"] = ShortDelay.ToString(),
-            ["Messaging:Retry:Delays:2"] = ShortDelay.ToString(),
+            ["Messaging:Retry:Delays:0"] = delays[0].ToString(),
+            ["Messaging:Retry:Delays:1"] = delays[1].ToString(),
+            ["Messaging:Retry:Delays:2"] = delays[2].ToString(),
         });
         builder.Services.AddSingleton(probe);
         builder.Services.AddDbContext<TestConsumerDbContext>(o => o
