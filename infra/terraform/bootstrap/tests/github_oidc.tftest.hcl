@@ -79,6 +79,19 @@ run "papel_de_deploy_sem_admin_nem_curinga_total" {
   }
 
   assert {
+    condition = length([for f in fileset(path.module, "*.tf") : f
+      if can(regex("resource\\s+\"aws_iam_(role_)?policy_attachment\"\\s+\"[^\"]+\"\\s*\\{[^}]*(aws_iam_role\\.deploy|gateway-deploy)",
+    file("${path.module}/${f}")))]) == 0
+    error_message = "TFB-06: nenhum aws_iam_role_policy_attachment/aws_iam_policy_attachment pode anexar política gerenciada ao papel de deploy."
+  }
+
+  assert {
+    condition = length([for f in fileset(path.module, "*.tf") : f
+    if strcontains(file("${path.module}/${f}"), "AdministratorAccess")]) == 0
+    error_message = "TFB-06: a raiz bootstrap não pode referenciar a política AdministratorAccess."
+  }
+
+  assert {
     condition = alltrue([for s in jsondecode(aws_iam_role_policy.deploy.policy).Statement :
       alltrue([for r in flatten([s.Resource]) : r == "*" || !startswith(r, "arn:aws:iam::") ||
         startswith(r, "arn:aws:iam::123456789012:role/gateway/") || startswith(r, "arn:aws:iam::123456789012:policy/gateway/") ||
