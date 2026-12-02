@@ -2,6 +2,7 @@ using BuildingBlocks.Abstractions;
 using BuildingBlocks.Messaging.Consumer;
 using BuildingBlocks.Messaging.DeadLetters;
 using BuildingBlocks.Messaging.Outbox;
+using BuildingBlocks.Messaging.Topics;
 using Confluent.Kafka;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -18,6 +19,8 @@ public static class MessagingServiceCollectionExtensions
     public static IServiceCollection AddKafkaMessaging(this IServiceCollection services, IConfiguration configuration)
     {
         services.Configure<KafkaOptions>(configuration.GetSection(KafkaOptions.SectionName));
+        services.Configure<KafkaTopicOptions>(configuration.GetSection(KafkaTopicOptions.SectionName));
+        services.TryAddSingleton<IKafkaTopicProvisioner, KafkaTopicProvisioner>();
         services.AddOptions<RetryOptions>()
             .Bind(configuration.GetSection(RetryOptions.SectionName))
             .Validate(o => o.IsValid(), $"{RetryOptions.SectionName}:Delays precisa de {FailureTopics.MaxRetryLevel} atrasos, cada um em [0, 300 s).")
@@ -51,6 +54,7 @@ public static class MessagingServiceCollectionExtensions
     /// <typeparamref name="TDbContext"/>: o principal (grupo <paramref name="module"/>, tópicos originais) e um por
     /// <c>&lt;módulo&gt;.retry.N</c> (grupo <c>&lt;módulo&gt;.retry</c>). Falhas seguem para o próximo nível ou para
     /// <c>&lt;módulo&gt;.dlq</c>, que é gravada em <c>dead_letters</c> (grupo <c>&lt;módulo&gt;.dlq-store</c>).
+    /// Os tópicos assinados e os de falha entram na lista do <see cref="IKafkaTopicProvisioner"/>.
     /// </summary>
     public static IServiceCollection AddKafkaConsumer<TDbContext>(this IServiceCollection services, string module, params string[] topics)
         where TDbContext : DbContext
@@ -59,6 +63,7 @@ public static class MessagingServiceCollectionExtensions
         for (var level = 1; level <= FailureTopics.MaxRetryLevel; level++)
             AddWorker<TDbContext>(services, module, $"{module}.retry", [FailureTopics.Retry(module, level)], level);
         services.AddSingleton<IHostedService>(sp => ActivatorUtilities.CreateInstance<DeadLetterStoreWorker<TDbContext>>(sp, module));
+        services.AddKafkaTopics([.. topics, .. FailureTopics.All(module)]);
         return services;
     }
 

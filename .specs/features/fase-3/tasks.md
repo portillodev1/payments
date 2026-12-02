@@ -105,7 +105,7 @@ T14 → T15 → T16 → T17 → T18
 
 ---
 
-### T2: Migrator por DbContext e provisionador de tópicos
+### T2: Migrator por DbContext e provisionador de tópicos ✅
 
 **What**: `IDatabaseMigrator` registrado por `AddMigrateOnStartup<T>`; `AddKafkaTopics` + `KafkaTopicProvisioner.EnsureTopicsAsync`; registro dos tópicos assinados + `FailureTopics.All` no ponto de registro dos workers e dos tópicos publicados em cada módulo.
 **Where**: `src/BuildingBlocks/BuildingBlocks.Messaging/Topics/KafkaTopicProvisioner.cs`
@@ -120,12 +120,12 @@ T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Contra um Kafka **próprio do teste** (sem os tópicos do fixture): cria os 12 tópicos do compose com 3 partições e RF 1
-- [ ] Segunda chamada não altera nada e não lança
-- [ ] Tópico pré-existente com 1 partição fica com 1 partição (warning logado)
-- [ ] Bootstrap inacessível com `Kafka:AdminTimeout` curto → lança em menos de 15 s
-- [ ] A lista registrada com Payments + Processing é exatamente a do `kafka-init` do `docker-compose.yml`
-- [ ] Gate check passes: `scripts/verify.sh full`; test count anterior + novos, sem remoções
+- [x] Contra um Kafka **próprio do teste** (sem os tópicos do fixture): cria os 12 tópicos do compose com 3 partições e RF 1
+- [x] Segunda chamada não altera nada e não lança
+- [x] Tópico pré-existente com 1 partição fica com 1 partição (warning logado)
+- [x] Bootstrap inacessível com `Kafka:AdminTimeout` curto → lança em menos de 15 s
+- [x] A lista registrada com Payments + Processing é exatamente a do `kafka-init` do `docker-compose.yml`
+- [x] Gate check passes: `scripts/verify.sh full`; test count anterior + novos, sem remoções
 
 **Tests**: integração
 **Gate**: full

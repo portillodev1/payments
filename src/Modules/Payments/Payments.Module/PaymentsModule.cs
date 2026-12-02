@@ -1,9 +1,11 @@
 using BuildingBlocks.Abstractions;
 using BuildingBlocks.Messaging;
+using BuildingBlocks.Messaging.Topics;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Payments.Application;
+using Payments.Contracts;
 using Payments.Infrastructure;
 using Processing.Contracts;
 
@@ -21,6 +23,7 @@ public sealed class PaymentsModule : IModule
         services.AddPaymentsApplication();
         services.AddPaymentsInfrastructure();
         services.AddPaymentsConsumer(ConsumerGroup, ProcessingTopics.PaymentAuthorized, ProcessingTopics.PaymentDeclined);
+        services.AddKafkaTopics(PaymentsTopics.PaymentRequested, PaymentsTopics.PaymentStatusCheckRequested);
     }
 
     public void MapEndpoints(IEndpointRouteBuilder endpoints)
