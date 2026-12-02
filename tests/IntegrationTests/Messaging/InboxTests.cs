@@ -13,6 +13,7 @@ using Payments.Domain;
 using Payments.Infrastructure.Persistence;
 using Payments.Module;
 using Processing.Application;
+using Processing.Application.Acquirer;
 using Processing.Contracts;
 using Processing.Infrastructure.Persistence;
 using Processing.Module;
@@ -102,6 +103,35 @@ public sealed class InboxTests(IntegrationFixture fixture)
         Assert.Single(fixture.Gateway.Acquirer.Calls, c => c.PaymentId == payment.Id);
         var inbox = Assert.Single(await db.Set<InboxMessage>().AsNoTracking().Where(m => m.Id == evt.EventId).ToListAsync());
         Assert.Equal(nameof(PaymentRequested), inbox.EventType);
+    }
+
+    // INB-05 (Processing: PaymentStatusCheckRequested)
+    [Fact]
+    public async Task Processing_aplica_a_inbox_e_PaymentStatusCheckRequested_repetido_publica_um_unico_resultado()
+    {
+        var payment = Payment.Create("loja-inbox", 15990, "BRL", DateTimeOffset.UtcNow);
+        await using (var scope = fixture.Gateway.Services.CreateAsyncScope())
+        {
+            var payments = scope.ServiceProvider.GetRequiredService<IPaymentsDbContext>();
+            payments.Payments.Add(payment);
+            await payments.SaveChangesAsync();
+        }
+        fixture.Gateway.Acquirer.Authorizations[payment.Id] = AcquirerResult.Approval("acq_inbox_stk");
+
+        var evt = new PaymentStatusCheckRequested(Guid.CreateVersion7(), DateTimeOffset.UtcNow, payment.Id);
+        var second = await PublishTwiceAsync(evt, PaymentsTopics.PaymentStatusCheckRequested, payment.Id);
+
+        await Poll.UntilAsync(
+            () => fixture.CommittedOffsetAsync(ProcessingModule.ConsumerGroup, PaymentsTopics.PaymentStatusCheckRequested, second.Partition.Value),
+            o => o > second.Offset.Value,
+            "segunda entrega confirmada pelo grupo processing");
+
+        await using var check = fixture.Gateway.Services.CreateAsyncScope();
+        var db = check.ServiceProvider.GetRequiredService<ProcessingDbContext>();
+        var result = Assert.Single(await db.OutboxMessages.AsNoTracking().Where(m => m.Key == payment.Id.ToString()).ToListAsync());
+        Assert.Equal(ProcessingTopics.PaymentAuthorized, result.Topic);
+        var inbox = Assert.Single(await db.Set<InboxMessage>().AsNoTracking().Where(m => m.Id == evt.EventId).ToListAsync());
+        Assert.Equal(nameof(PaymentStatusCheckRequested), inbox.EventType);
     }
 
     // INB-05 (Payments: PaymentAuthorized, PaymentDeclined)
