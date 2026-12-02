@@ -1,0 +1,28 @@
+variable "region" {
+  description = "Região AWS do ambiente."
+  type        = string
+  default     = "us-east-1"
+}
+
+variable "environment" {
+  description = "Nome do ambiente (entra em nomes de recursos e segredos)."
+  type        = string
+  default     = "demo"
+}
+
+variable "availability_zones" {
+  description = "Duas AZs distintas para as subnets (variável em vez de data source para o provider mockado do teste)."
+  type        = list(string)
+  default     = ["us-east-1a", "us-east-1b"]
+
+  validation {
+    condition     = length(var.availability_zones) == 2 && length(distinct(var.availability_zones)) == 2
+    error_message = "availability_zones precisa de exatamente 2 AZs distintas."
+  }
+}
+
+variable "allowed_cidrs" {
+  description = "CIDRs que podem chamar o ALB na porta 80."
+  type        = list(string)
+  default     = ["0.0.0.0/0"]
+}
