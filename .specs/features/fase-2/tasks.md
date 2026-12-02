@@ -419,7 +419,7 @@ T18 → T19 → T20 → T21 → T22
 
 ---
 
-### T17: Reconsulta no Processing
+### T17: Reconsulta no Processing ✅
 
 **What**: `PaymentStatusCheckRequestedHandler` registrado no consumer do Processing (com inbox); publica o resultado guardado ou loga warning em 404.
 **Where**: `src/Modules/Processing/Processing.Application/PaymentStatusCheckRequestedHandler.cs`
@@ -429,9 +429,9 @@ T18 → T19 → T20 → T21 → T22
 
 **Done when**:
 
-- [ ] Pagamento `Pending` com resultado no adquirente → vira `Authorized` via reconsulta (STK-03, teste ponta a ponta com `Threshold` curto)
-- [ ] 404 → nenhum evento publicado (STK-04)
-- [ ] Gate check passes: `scripts/verify.sh full`
+- [x] Pagamento `Pending` com resultado no adquirente → vira `Authorized` via reconsulta (STK-03, teste ponta a ponta com `Threshold` curto)
+- [x] 404 → nenhum evento publicado (STK-04)
+- [x] Gate check passes: `scripts/verify.sh full`
 
 **Tests**: integration
 **Gate**: full
