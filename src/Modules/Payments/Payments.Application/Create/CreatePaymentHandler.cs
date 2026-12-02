@@ -2,14 +2,16 @@ using System.Text.Json;
 using BuildingBlocks.Messaging.Outbox;
 using Microsoft.EntityFrameworkCore;
 using Payments.Application.Idempotency;
+using Payments.Application.Timeline;
 using Payments.Contracts;
 using Payments.Domain;
 
 namespace Payments.Application.Create;
 
 /// <summary>
-/// Cria o pagamento e grava o <see cref="PaymentRequested"/> na outbox e a chave de idempotência no mesmo
-/// SaveChangesAsync. Chave já usada pelo lojista: replay da primeira resposta (mesmo payload) ou 422 (outro payload).
+/// Cria o pagamento e grava o <see cref="PaymentRequested"/> na outbox, a chave de idempotência e a primeira entrada
+/// da linha do tempo no mesmo SaveChangesAsync. Chave já usada pelo lojista: replay da primeira resposta (mesmo
+/// payload) ou 422 (outro payload).
 /// O Redis serializa requisições da mesma chave (lock) e guarda a resposta (cache); o Postgres é a fonte da verdade
 /// e basta sozinho quando o Redis está fora (AD-006).
 /// </summary>
@@ -49,10 +51,11 @@ public sealed class CreatePaymentHandler(
         db.IdempotencyKeys.Add(IdempotencyRecord.Create(
             request.MerchantId, idempotencyKey, hash, payment.Id,
             response.StatusCode, JsonSerializer.Serialize(response.Body, ResponseJson), response.Location, now));
+        db.PaymentEvents.Add(PaymentEvent.Requested(payment.Id, now));   // EVT-03; replay não chega aqui
 
         try
         {
-            await db.SaveChangesAsync(ct);   // uma transação: pagamento + evento + chave
+            await db.SaveChangesAsync(ct);   // uma transação: pagamento + evento + chave + linha do tempo
         }
         catch (DbUpdateException)
         {

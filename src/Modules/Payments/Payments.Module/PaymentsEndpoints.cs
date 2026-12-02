@@ -7,6 +7,7 @@ using Payments.Application;
 using Payments.Application.Create;
 using Payments.Application.Get;
 using Payments.Application.Idempotency;
+using Payments.Application.Timeline;
 using Payments.Domain;
 
 namespace Payments.Module;
@@ -37,6 +38,18 @@ internal static partial class PaymentsEndpoints
             await db.Payments.AsNoTracking().FirstOrDefaultAsync(p => p.Id == id, ct) is { } payment
                 ? TypedResults.Ok(PaymentResponse.From(payment))
                 : TypedResults.NotFound());
+
+        // Linha do tempo do pagamento em ordem crescente (EVT-01); pagamento inexistente → 404 (EVT-02).
+        group.MapGet("/{id:guid}/events", async Task<IResult> (Guid id, IPaymentsDbContext db, CancellationToken ct) =>
+        {
+            if (!await db.Payments.AsNoTracking().AnyAsync(p => p.Id == id, ct))
+                return TypedResults.NotFound();
+            var events = await db.PaymentEvents.AsNoTracking()
+                .Where(e => e.PaymentId == id)
+                .OrderBy(e => e.OccurredAt).ThenBy(e => e.Id)
+                .ToListAsync(ct);
+            return TypedResults.Ok(events.Select(PaymentEventResponse.From));
+        });
     }
 
     /// <summary>Header obrigatório: 1 a 64 caracteres de <c>[A-Za-z0-9_.:-]</c> (IDM-02, IDM-03).</summary>

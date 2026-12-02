@@ -1,5 +1,6 @@
 using BuildingBlocks.Messaging.Consumer;
 using Microsoft.EntityFrameworkCore;
+using Payments.Application.Timeline;
 using Processing.Contracts;
 
 namespace Payments.Application.Results;
@@ -11,7 +12,13 @@ internal sealed class PaymentDeclinedHandler(IPaymentsDbContext db, TimeProvider
     {
         var payment = await db.Payments.FirstOrDefaultAsync(p => p.Id == evt.PaymentId, ct)
             ?? throw new InvalidOperationException($"Pagamento {evt.PaymentId} não encontrado.");
-        payment.Decline(evt.Reason, timeProvider.GetUtcNow());
+        var before = payment.Status;
+        var now = timeProvider.GetUtcNow();
+        payment.Decline(evt.Reason, now);
+
+        // Resultado repetido é no-op do agregado: sem entrada nova na linha do tempo (EVT-04).
+        if (payment.Status != before)
+            db.PaymentEvents.Add(PaymentEvent.Declined(payment.Id, evt.Reason, now));
         await db.SaveChangesAsync(ct);
     }
 }
