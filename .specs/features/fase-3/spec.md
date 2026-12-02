@@ -331,15 +331,15 @@ OIDC. Fonte: `~/career-ops/projects/gateway-de-pagamentos/docs/TASKS.md` (F3-01.
 | TFD-04 | P1: Terraform dados | T10 | Done |
 | TFD-05 | P1: Terraform dados | T10 | Done |
 | TFD-06 | P1: Terraform dados | T10 | Done |
-| TFC-01 | P1: Terraform compute | - | Pending |
-| TFC-02 | P1: Terraform compute | - | Pending |
-| TFC-03 | P1: Terraform compute | - | Pending |
-| TFC-04 | P1: Terraform compute | - | Pending |
+| TFC-01 | P1: Terraform compute | T12 | Done |
+| TFC-02 | P1: Terraform compute | T12 | Done |
+| TFC-03 | P1: Terraform compute | T12 | Done |
+| TFC-04 | P1: Terraform compute | T12 | Done |
 | TFC-05 | P1: Terraform compute | T11 | Done |
-| TFC-06 | P1: Terraform compute | - | Pending |
-| TFC-07 | P1: Terraform compute | T10, T11 | Done |
+| TFC-06 | P1: Terraform compute | T12 | Done |
+| TFC-07 | P1: Terraform compute | T10, T11, T12 | Done |
 | TFC-08 | P1: Terraform compute | T11 | Done |
-| TFC-09 | P1: Terraform compute | - | Pending |
+| TFC-09 | P1: Terraform compute | T12 | Done |
 | MIG-01 | P1: Migrations | T3 | Done |
 | MIG-02 | P1: Migrations | T2 | Done |
 | MIG-03 | P1: Migrations | T2, T3 | Done |

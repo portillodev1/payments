@@ -370,7 +370,7 @@ T14 → T15 → T16 → T17 → T18
 
 ---
 
-### T12: Env — Host e ALB
+### T12: Env — Host e ALB ✅
 
 **What**: Task definition e serviço do Host (imagem `<ecr>/gateway-host:${var.image_tag}`, `secrets` para connection string e admin key, `Database__MigrateOnStartup=false`, módulos), ALB público :80 com health check `/health`, output `alb_url`.
 **Where**: `infra/terraform/env/host.tf`
@@ -385,8 +385,8 @@ T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Asserts: listener 80 → target 8080 com health `/health`; SG do ALB só de `allowed_cidrs` (testar com valor não padrão); `ConnectionStrings__Gateway` e `Admin__ApiKey` em `secrets` e ausentes de `environment`; `Database__MigrateOnStartup=false`; `Modules__Enabled__0/1`; imagem com a tag da variável
-- [ ] Gate check passes: `scripts/verify.sh infra`
+- [x] Asserts: listener 80 → target 8080 com health `/health`; SG do ALB só de `allowed_cidrs` (testar com valor não padrão); `ConnectionStrings__Gateway` e `Admin__ApiKey` em `secrets` e ausentes de `environment`; `Database__MigrateOnStartup=false`; `Modules__Enabled__0/1`; imagem com a tag da variável
+- [x] Gate check passes: `scripts/verify.sh infra`
 
 **Tests**: terraform test
 **Gate**: infra

@@ -14,6 +14,18 @@ mock_provider "aws" {
       arn = "arn:aws:servicediscovery:us-east-1:123456789012:service/srv-mock"
     }
   }
+
+  mock_resource "aws_lb" {
+    defaults = {
+      arn = "arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/app/gateway-demo/50dc6c495c0c9188"
+    }
+  }
+
+  mock_resource "aws_lb_target_group" {
+    defaults = {
+      arn = "arn:aws:elasticloadbalancing:us-east-1:123456789012:targetgroup/gateway-demo-host/73e2d6bc24d8a067"
+    }
+  }
 }
 
 mock_provider "random" {}
@@ -37,6 +49,14 @@ override_resource {
   target = aws_service_discovery_service.this["simulator"]
   values = {
     arn = "arn:aws:servicediscovery:us-east-1:123456789012:service/srv-simulator"
+  }
+}
+
+override_resource {
+  target = aws_lb.this
+  values = {
+    arn      = "arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/app/gateway-demo/50dc6c495c0c9188"
+    dns_name = "gateway-demo-1234567890.us-east-1.elb.amazonaws.com"
   }
 }
 
@@ -117,5 +137,157 @@ run "simulator_com_log_group_proprio_de_7_dias" {
   assert {
     condition     = jsondecode(aws_ecs_task_definition.simulator.container_definitions)[0].logConfiguration.options.awslogs-group == aws_cloudwatch_log_group.service["simulator"].name
     error_message = "TFC-07: o Simulator precisa mandar logs para o próprio log group."
+  }
+}
+
+run "cluster_com_host_e_simulator_em_fargate_na_tag_da_variavel" {
+  command = apply
+
+  assert {
+    condition = alltrue([for svc in [aws_ecs_service.host, aws_ecs_service.simulator] :
+    svc.launch_type == "FARGATE" && svc.cluster == aws_ecs_cluster.this.id])
+    error_message = "TFC-01: Host e Simulator precisam rodar como serviços Fargate no cluster do ambiente."
+  }
+
+  assert {
+    condition     = jsondecode(aws_ecs_task_definition.host.container_definitions)[0].image == "123456789012.dkr.ecr.us-east-1.amazonaws.com/gateway-host:3f2a9c1"
+    error_message = "TFC-01: o Host precisa usar a imagem gateway-host do ECR na tag var.image_tag."
+  }
+
+  assert {
+    condition     = jsondecode(aws_ecs_task_definition.simulator.container_definitions)[0].image == "123456789012.dkr.ecr.us-east-1.amazonaws.com/acquirer-simulator:3f2a9c1"
+    error_message = "TFC-01: o Simulator precisa usar a imagem acquirer-simulator do ECR na tag var.image_tag."
+  }
+}
+
+run "alb_publico_80_para_o_host_8080_com_health_check" {
+  command = apply
+
+  assert {
+    condition     = aws_lb.this.internal == false && aws_lb.this.load_balancer_type == "application"
+    error_message = "TFC-02: o ALB precisa ser público e do tipo application."
+  }
+
+  assert {
+    condition = (aws_lb_listener.http.port == 80 && aws_lb_listener.http.protocol == "HTTP"
+      && one(aws_lb_listener.http.default_action).type == "forward"
+    && one(aws_lb_listener.http.default_action).target_group_arn == aws_lb_target_group.host.arn)
+    error_message = "TFC-02: o listener HTTP 80 precisa encaminhar para o target group do Host."
+  }
+
+  assert {
+    condition     = aws_lb_target_group.host.port == 8080 && aws_lb_target_group.host.protocol == "HTTP" && aws_lb_target_group.host.target_type == "ip"
+    error_message = "TFC-02: o target group precisa apontar para a porta 8080 das tasks (target type ip)."
+  }
+
+  assert {
+    condition     = one(aws_lb_target_group.host.health_check).path == "/health"
+    error_message = "TFC-02: o health check precisa ser GET /health."
+  }
+
+  assert {
+    condition = (one(aws_ecs_service.host.load_balancer).target_group_arn == aws_lb_target_group.host.arn
+    && one(aws_ecs_service.host.load_balancer).container_name == "host" && one(aws_ecs_service.host.load_balancer).container_port == 8080)
+    error_message = "TFC-02: o serviço do Host precisa registrar o container host:8080 no target group."
+  }
+}
+
+run "alb_aceita_80_so_de_allowed_cidrs" {
+  command = apply
+
+  variables {
+    allowed_cidrs = ["203.0.113.0/24", "198.51.100.7/32"]
+  }
+
+  assert {
+    condition = (toset([for r in aws_vpc_security_group_ingress_rule.alb_http : r.cidr_ipv4]) == toset(["203.0.113.0/24", "198.51.100.7/32"])
+    && alltrue([for r in aws_vpc_security_group_ingress_rule.alb_http : r.security_group_id == aws_security_group.this["alb"].id]))
+    error_message = "TFC-03: o ALB só pode aceitar dos CIDRs de var.allowed_cidrs."
+  }
+
+  assert {
+    condition     = alltrue([for r in aws_vpc_security_group_ingress_rule.alb_http : r.from_port == 80 && r.to_port == 80 && r.ip_protocol == "tcp"])
+    error_message = "TFC-03: a entrada do ALB precisa ser só tcp 80."
+  }
+
+  assert {
+    condition     = length([for r in aws_vpc_security_group_ingress_rule.internal : r if r.security_group_id == aws_security_group.this["alb"].id]) == 0
+    error_message = "TFC-03: o ALB não pode ter outra regra de entrada além de allowed_cidrs."
+  }
+
+  assert {
+    condition     = aws_lb.this.security_groups == toset([aws_security_group.this["alb"].id])
+    error_message = "TFC-03: o ALB precisa usar só o security group alb."
+  }
+}
+
+run "host_recebe_connection_string_e_admin_key_so_por_secrets" {
+  command = apply
+
+  assert {
+    condition = ({ for s in jsondecode(aws_ecs_task_definition.host.container_definitions)[0].secrets : s.name => s.valueFrom } == {
+      ConnectionStrings__Gateway = "arn:aws:secretsmanager:us-east-1:123456789012:secret:gateway/demo/connection-string-AbCdEf"
+      Admin__ApiKey              = "arn:aws:secretsmanager:us-east-1:123456789012:secret:gateway/demo/admin-api-key-GhIjKl"
+    })
+    error_message = "TFC-04: ConnectionStrings__Gateway e Admin__ApiKey precisam vir dos ARNs do Secrets Manager no campo secrets."
+  }
+
+  assert {
+    condition = length(setintersection(
+      toset([for e in jsondecode(aws_ecs_task_definition.host.container_definitions)[0].environment : e.name]),
+      toset(["ConnectionStrings__Gateway", "Admin__ApiKey"]),
+    )) == 0
+    error_message = "TFC-04: ConnectionStrings__Gateway e Admin__ApiKey não podem aparecer no campo environment."
+  }
+}
+
+run "host_sem_migration_no_startup_e_com_os_dois_modulos" {
+  command = apply
+
+  assert {
+    condition     = { for e in jsondecode(aws_ecs_task_definition.host.container_definitions)[0].environment : e.name => e.value }["Database__MigrateOnStartup"] == "false"
+    error_message = "TFC-06: o Host precisa rodar com Database__MigrateOnStartup=false."
+  }
+
+  assert {
+    condition     = { for e in jsondecode(aws_ecs_task_definition.host.container_definitions)[0].environment : e.name => e.value }["Modules__Enabled__0"] == "Payments"
+    error_message = "TFC-06: Modules__Enabled__0 precisa ser Payments."
+  }
+
+  assert {
+    condition     = { for e in jsondecode(aws_ecs_task_definition.host.container_definitions)[0].environment : e.name => e.value }["Modules__Enabled__1"] == "Processing"
+    error_message = "TFC-06: Modules__Enabled__1 precisa ser Processing."
+  }
+}
+
+run "host_chama_o_simulator_pelo_cloud_map" {
+  command = apply
+
+  assert {
+    condition     = { for e in jsondecode(aws_ecs_task_definition.host.container_definitions)[0].environment : e.name => e.value }["Acquirer__BaseUrl"] == "http://simulator.gateway.local:8080"
+    error_message = "TFC-08: o Host precisa chamar o Simulator em http://simulator.gateway.local:8080."
+  }
+}
+
+run "url_do_alb_exposta_como_output" {
+  command = apply
+
+  assert {
+    condition     = output.alb_url == "http://gateway-demo-1234567890.us-east-1.elb.amazonaws.com"
+    error_message = "TFC-09: o output alb_url precisa ser http://<dns do ALB>."
+  }
+}
+
+run "host_com_log_group_proprio_de_7_dias" {
+  command = apply
+
+  assert {
+    condition     = aws_cloudwatch_log_group.service["host"].retention_in_days == 7
+    error_message = "TFC-07: o log group do Host precisa reter 7 dias."
+  }
+
+  assert {
+    condition     = jsondecode(aws_ecs_task_definition.host.container_definitions)[0].logConfiguration.options.awslogs-group == aws_cloudwatch_log_group.service["host"].name
+    error_message = "TFC-07: o Host precisa mandar logs para o próprio log group."
   }
 }
