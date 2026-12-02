@@ -1,4 +1,5 @@
 using BuildingBlocks.Messaging;
+using Confluent.Kafka;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
@@ -13,7 +14,8 @@ namespace IntegrationTests.Infrastructure;
 /// Gateway.Host real apontando para os containers do <see cref="IntegrationFixture"/>, com migrations no startup.
 /// Com <c>backgroundWorkers=false</c> os outbox publishers e consumers Kafka não sobem: a API fica isolada do fluxo
 /// assíncrono (use um banco próprio para isso, senão o publisher de outra instância publica as linhas).
-/// O adquirente é sempre o <see cref="FakeAcquirerClient"/>. <paramref name="redisConnectionString"/> troca o Redis do
+/// O adquirente é sempre o <see cref="FakeAcquirerClient"/>, e o producer passa pelo <see cref="ProducerFaults"/>.
+/// <paramref name="redisConnectionString"/> troca o Redis do
 /// fixture (por exemplo, por uma porta fechada para simular o Redis fora).
 /// </summary>
 public sealed class GatewayFactory(
@@ -34,6 +36,9 @@ public sealed class GatewayFactory(
 
     public FakeAcquirerClient Acquirer { get; } = new();
 
+    /// <summary>Gancho de falha do producer do Host (desarmado por padrão; CRS-01).</summary>
+    public ProducerFaults ProducerFaults { get; } = new();
+
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseSetting("ConnectionStrings:Gateway", fixture.ConnectionString(database));
@@ -48,6 +53,11 @@ public sealed class GatewayFactory(
         {
             services.RemoveAll<IAcquirerClient>();
             services.AddSingleton<IAcquirerClient>(Acquirer);
+
+            var producer = services.Single(d => d.ServiceType == typeof(IProducer<string, string>));
+            services.Remove(producer);
+            services.AddSingleton(sp => FaultyProducer.Wrap(
+                (IProducer<string, string>)producer.ImplementationFactory!(sp), ProducerFaults));
         });
 
         if (!backgroundWorkers)
