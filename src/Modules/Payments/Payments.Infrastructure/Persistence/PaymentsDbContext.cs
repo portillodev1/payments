@@ -2,6 +2,7 @@ using BuildingBlocks.Messaging.Outbox;
 using BuildingBlocks.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Payments.Application;
+using Payments.Application.Idempotency;
 using Payments.Domain;
 
 namespace Payments.Infrastructure.Persistence;
@@ -14,6 +15,8 @@ internal sealed class PaymentsDbContext(DbContextOptions<PaymentsDbContext> opti
     public DbSet<Payment> Payments => Set<Payment>();
 
     public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
+
+    public DbSet<IdempotencyRecord> IdempotencyKeys => Set<IdempotencyRecord>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

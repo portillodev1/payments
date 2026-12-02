@@ -19,7 +19,7 @@ public sealed class CreatePaymentTests(IntegrationFixture fixture)
     {
         using var client = fixture.Api.CreateClient();
 
-        var response = await client.PostAsJsonAsync("/payments", ValidBody($"loja-{Guid.NewGuid():N}"));
+        var response = await client.PostPaymentAsync(ValidBody($"loja-{Guid.NewGuid():N}"));
 
         Assert.Equal(HttpStatusCode.Accepted, response.StatusCode);
         var body = await response.Content.ReadFromJsonAsync<JsonElement>();
@@ -34,7 +34,7 @@ public sealed class CreatePaymentTests(IntegrationFixture fixture)
         using var client = fixture.Api.CreateClient();
         var merchant = $"loja-{Guid.NewGuid():N}";
 
-        var response = await client.PostAsJsonAsync("/payments", ValidBody(merchant));
+        var response = await client.PostPaymentAsync(ValidBody(merchant));
         var id = (await response.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("id").GetGuid();
 
         await using var scope = fixture.Api.Services.CreateAsyncScope();
@@ -72,7 +72,7 @@ public sealed class CreatePaymentTests(IntegrationFixture fixture)
         using var client = fixture.Api.CreateClient();
         var before = await CountRowsAsync();
 
-        var response = await client.PostAsJsonAsync("/payments", body);
+        var response = await client.PostPaymentAsync(body);
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         var problem = await response.Content.ReadFromJsonAsync<JsonElement>();
@@ -87,7 +87,7 @@ public sealed class CreatePaymentTests(IntegrationFixture fixture)
         using var client = fixture.Api.CreateClient();
         var before = await CountRowsAsync();
 
-        var response = await client.PostAsJsonAsync("/payments",
+        var response = await client.PostPaymentAsync(
             new { merchantId = "loja-123", amountInCents = 15990, currency = "USD", cardToken = "tok_approved" });
 
         Assert.Equal(HttpStatusCode.UnprocessableEntity, response.StatusCode);
