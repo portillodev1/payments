@@ -420,7 +420,7 @@ T14 → T15 → T16 → T17 → T18
 
 ---
 
-### T14: Scripts de operação
+### T14: Scripts de operação ✅
 
 **What**: `scripts/aws-migrate.sh` (run-task + wait + exit code) e `scripts/aws-env.sh up|down|status`; `shellcheck` de `scripts/*.sh` no gate `infra` + teste do uso inválido (exit 2, sem chamar `aws`).
 **Where**: `scripts/aws-env.sh`
@@ -435,10 +435,10 @@ T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `shellcheck` limpo em todos os scripts (inclusive os existentes; corrigir o que aparecer)
-- [ ] `aws-env.sh foo` e `aws-env.sh` sem argumento → uso + exit 2, testado no gate
-- [ ] `down`/`up` idempotentes por construção (`update-service` com valor absoluto; `stop-db-instance`/`start-db-instance` ignoram estado já atingido)
-- [ ] Gate check passes: `scripts/verify.sh infra`
+- [x] `shellcheck` limpo em todos os scripts (inclusive os existentes; corrigir o que aparecer)
+- [x] `aws-env.sh foo` e `aws-env.sh` sem argumento → uso + exit 2, testado no gate
+- [x] `down`/`up` idempotentes por construção (`update-service` com valor absoluto; `stop-db-instance`/`start-db-instance` ignoram estado já atingido)
+- [x] Gate check passes: `scripts/verify.sh infra`
 
 **Tests**: shellcheck + uso inválido
 **Gate**: infra

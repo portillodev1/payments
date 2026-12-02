@@ -3,7 +3,7 @@
 # Uso: scripts/verify.sh [quick|full|infra]
 #   quick: build sem warnings + formatação + todos os testes que não usam Docker
 #   full:  quick + testes de integração (Testcontainers, exige Docker)
-#   infra: lint e checagens de infraestrutura via imagens Docker com tag fixa (Terraform, Dockerfiles e imagens)
+#   infra: lint e checagens de infraestrutura via imagens Docker com tag fixa (Terraform, Dockerfiles, imagens e scripts)
 # Sai com 0 só se tudo passar. A primeira falha interrompe e diz o que fazer.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -25,12 +25,15 @@ if [[ "$mode" == "infra" ]]; then
   HADOLINT_IMAGE=hadolint/hadolint:v2.15.1
   TERRAFORM_IMAGE=hashicorp/terraform:1.17.3
   TFLINT_IMAGE=ghcr.io/terraform-linters/tflint:v0.66.0
+  SHELLCHECK_IMAGE=koalaman/shellcheck:v0.11.0
   TF_PLUGIN_CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/gateway-terraform-plugins"
   MAX_IMAGE_BYTES=$((250 * 1000 * 1000))   # IMG-03: 250 MB descomprimida
   images=("gateway-host:src/Gateway.Host/Dockerfile" "acquirer-simulator:src/Acquirer.Simulator/Dockerfile")
   smoke_containers=(verify-smoke-simulator verify-smoke-host)
   body_file="$(mktemp)"
-  cleanup() { docker rm -f "${smoke_containers[@]}" >/dev/null 2>&1 || true; rm -f "$body_file"; }
+  fake_bin="$(mktemp -d)"
+  # shellcheck disable=SC2329  # chamada pelo trap
+  cleanup() { docker rm -f "${smoke_containers[@]}" >/dev/null 2>&1 || true; rm -rf "$body_file" "$fake_bin"; }
   trap cleanup EXIT
 
   # Espera até 60 s por uma resposta HTTP com o status esperado; devolve o corpo em $body.
@@ -76,6 +79,25 @@ if [[ "$mode" == "infra" ]]; then
       || fail infra:tflint "corrija os avisos do tflint em $root."
   done
 
+  step "shellcheck scripts"
+  docker run --rm -v "$PWD:/repo" -w /repo "$SHELLCHECK_IMAGE" scripts/*.sh scripts/hooks/* \
+    || fail infra:shellcheck "corrija os avisos do shellcheck acima (cada código SCnnnn tem explicação em shellcheck.net/wiki)."
+
+  # OPS-05: subcomando inválido ou ausente → uso + exit 2, sem chamar aws nem terraform (stubs no PATH denunciam).
+  step "aws-env.sh com subcomando inválido"
+  for tool in aws terraform; do
+    printf '#!/bin/sh\ntouch "%s/called"\nexit 1\n' "$fake_bin" > "$fake_bin/$tool"
+    chmod +x "$fake_bin/$tool"
+  done
+  check_usage() {
+    local output code=0
+    output="$(PATH="$fake_bin:$PATH" scripts/aws-env.sh "$@" 2>&1)" || code=$?
+    [[ "$code" == 2 && "$output" == *"uso: scripts/aws-env.sh up|down|status"* && ! -e "$fake_bin/called" ]] \
+      || fail infra:aws-env-usage "'scripts/aws-env.sh $*' saiu com $code; deveria imprimir o uso e sair com 2 antes de chamar aws/terraform (OPS-05)."
+  }
+  check_usage foo
+  check_usage
+
   for entry in "${images[@]}"; do
     dockerfile="${entry#*:}"
     step "hadolint $dockerfile"
@@ -112,8 +134,8 @@ if [[ "$mode" == "infra" ]]; then
 
   step "smoke gateway-host (GET /health com Postgres, Kafka e Redis do compose)"
   if docker compose version >/dev/null 2>&1; then compose=(docker compose); else compose=(docker-compose); fi
-  "${compose[@]}" up -d --wait postgres kafka redis >/dev/null \
-    && "${compose[@]}" up kafka-init --exit-code-from kafka-init >/dev/null \
+  { "${compose[@]}" up -d --wait postgres kafka redis >/dev/null \
+    && "${compose[@]}" up kafka-init --exit-code-from kafka-init >/dev/null; } \
     || fail infra:smoke-host "a infra do compose não subiu; rode 'scripts/infra-up.sh' e veja o erro."
   docker run -d --name verify-smoke-host --network gateway_default -p 127.0.0.1::8080 \
     -e ConnectionStrings__Gateway='Host=postgres;Port=5432;Database=gateway;Username=gateway;Password=gateway' \

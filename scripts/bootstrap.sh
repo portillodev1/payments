@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Reconstrói o contexto de uma sessão nova em poucas linhas, sem reler o repositório.
 set -uo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit 1
 
 echo "## Git"
 echo "branch: $(git branch --show-current)"
