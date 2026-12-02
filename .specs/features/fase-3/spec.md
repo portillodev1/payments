@@ -351,21 +351,21 @@ OIDC. Fonte: `~/career-ops/projects/gateway-de-pagamentos/docs/TASKS.md` (F3-01.
 | CI-03 | P1: CI | T15 | Done |
 | CI-04 | P1: CI | T15 | Done |
 | CI-05 | P1: CI | T15 | Done |
-| CD-01 | P1: CD | - | Pending |
-| CD-02 | P1: CD | - | Pending |
-| CD-03 | P1: CD | - | Pending |
-| CD-04 | P1: CD | - | Pending |
-| CD-05 | P1: CD | - | Pending |
-| CD-06 | P1: CD | - | Pending |
-| CD-07 | P1: CD | - | Pending |
-| CD-08 | P1: CD | - | Pending |
+| CD-01 | P1: CD | T16 | Done |
+| CD-02 | P1: CD | T16 | Done |
+| CD-03 | P1: CD | T16 | Done |
+| CD-04 | P1: CD | T16 | Done |
+| CD-05 | P1: CD | T16 | Done |
+| CD-06 | P1: CD | T16 | Done |
+| CD-07 | P1: CD | T16 | Done |
+| CD-08 | P1: CD | T16 | Done |
 | OPS-01 | P2: Ligar/desligar | T14 | Done |
 | OPS-02 | P2: Ligar/desligar | T14 | Done |
 | OPS-03 | P2: Ligar/desligar | T14 | Done |
 | OPS-04 | P2: Ligar/desligar | T14 | Done |
 | OPS-05 | P2: Ligar/desligar | T14 | Done |
 | OPS-06 | P2: Ligar/desligar | T14 | Done |
-| GATE-01 | P1: Gate e docs | T4, T6, T14, T15 | Done |
+| GATE-01 | P1: Gate e docs | T4, T6, T14, T15, T16 | Done |
 | GATE-02 | P1: Gate e docs | T4 | Done |
 | GATE-03 | P1: Gate e docs | T4 | Done |
 | GATE-04 | P1: Gate e docs | - | Pending |

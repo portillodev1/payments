@@ -473,7 +473,7 @@ T14 → T15 → T16 → T17 → T18
 
 ---
 
-### T16: Workflow de CD
+### T16: Workflow de CD ✅
 
 **What**: `.github/workflows/deploy.yml` (`workflow_call`) + job `deploy` no CI: OIDC, build/push ARM64 com tag SHA, `terraform apply`, `scripts/aws-migrate.sh`, `services-stable`, smoke `/health` com 5 tentativas/10 s.
 **Where**: `.github/workflows/deploy.yml`
@@ -488,10 +488,10 @@ T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `actionlint` limpo; nenhum `secrets.AWS_ACCESS_KEY_ID`/`AWS_SECRET_ACCESS_KEY` no repo (grep no gate)
-- [ ] `if` do job `deploy` exige push na `main` e `vars.AWS_DEPLOY_ROLE_ARN != ''`
-- [ ] `concurrency: deploy-demo`, `cancel-in-progress: false`; `environment: demo`; `id-token: write`
-- [ ] Gate check passes: `scripts/verify.sh infra`
+- [x] `actionlint` limpo; nenhum `secrets.AWS_ACCESS_KEY_ID`/`AWS_SECRET_ACCESS_KEY` no repo (grep no gate)
+- [x] `if` do job `deploy` exige push na `main` e `vars.AWS_DEPLOY_ROLE_ARN != ''`
+- [x] `concurrency: deploy-demo`, `cancel-in-progress: false`; `environment: demo`; `id-token: write`
+- [x] Gate check passes: `scripts/verify.sh infra`
 
 **Tests**: actionlint
 **Gate**: infra

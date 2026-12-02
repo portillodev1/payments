@@ -1,4 +1,5 @@
 # CI: os mesmos gates do dev local (scripts/verify.sh) em todo PR contra a main e em todo push na main.
+# Num push na main com os dois gates verdes, chama o deploy.yml (CD).
 # Actions de terceiros fixadas por SHA (CI-03); versões na tabela do design da fase 3.
 name: ci
 
@@ -54,3 +55,12 @@ jobs:
 
       - name: scripts/verify.sh infra
         run: scripts/verify.sh infra
+
+  # CD-01/CD-08: só push na main, depois do CI verde no mesmo SHA; sem AWS_DEPLOY_ROLE_ARN o job é pulado e o workflow fica verde.
+  deploy:
+    needs: [verify, infra]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.AWS_DEPLOY_ROLE_ARN != ''
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/deploy.yml
