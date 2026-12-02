@@ -40,6 +40,7 @@ public sealed class TestConsumerDbContext(DbContextOptions<TestConsumerDbContext
         modelBuilder.HasDefaultSchema(Schema);
         modelBuilder.Entity<TestEffect>(e => e.ToTable("test_effects"));
         modelBuilder.ConfigureInbox();
+        modelBuilder.ConfigureDeadLetters();
     }
 }
 
