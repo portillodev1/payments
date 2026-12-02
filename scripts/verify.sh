@@ -32,9 +32,10 @@ if [[ "$mode" == "infra" ]]; then
   images=("gateway-host:src/Gateway.Host/Dockerfile" "acquirer-simulator:src/Acquirer.Simulator/Dockerfile")
   smoke_containers=(verify-smoke-simulator verify-smoke-host)
   body_file="$(mktemp)"
+  tf_test_log="$(mktemp)"
   fake_bin="$(mktemp -d)"
   # shellcheck disable=SC2329  # chamada pelo trap
-  cleanup() { docker rm -f "${smoke_containers[@]}" >/dev/null 2>&1 || true; rm -rf "$body_file" "$fake_bin"; }
+  cleanup() { docker rm -f "${smoke_containers[@]}" >/dev/null 2>&1 || true; rm -rf "$body_file" "$tf_test_log" "$fake_bin"; }
   trap cleanup EXIT
 
   # Espera até 60 s por uma resposta HTTP com o status esperado; devolve o corpo em $body.
@@ -74,8 +75,12 @@ if [[ "$mode" == "infra" ]]; then
       || fail infra:terraform-init "terraform init falhou em $root; confira providers e o .terraform.lock.hcl."
     terraform_in "$root" validate \
       || fail infra:terraform-validate "corrija os erros de validação em $root."
-    terraform_in "$root" test \
+    terraform_in "$root" test | tee "$tf_test_log" \
       || fail infra:terraform-test "um 'terraform test' falhou em $root; corrija a configuração, não o teste."
+    # "0 passed" é falso verde: o Docker não enxergou o repositório (mount) ou a raiz ficou sem testes.
+    passed="$(grep -oE '[0-9]+ passed' "$tf_test_log" | tail -n1 | cut -d' ' -f1)"
+    (( ${passed:-0} > 0 )) \
+      || fail infra:terraform-test "nenhum teste rodou em $root (0 passed); confira se a VM do Docker enxerga $PWD e se $root/tests tem arquivos .tftest.hcl."
 
     step "tflint $root"
     docker run --rm -v "$PWD:/repo" -w "/repo/$root" "$TFLINT_IMAGE" --config=/repo/infra/terraform/.tflint.hcl \
@@ -95,6 +100,12 @@ if [[ "$mode" == "infra" ]]; then
   if grep -rnE 'AWS_ACCESS_KEY_ID|AWS_SECRET_ACCESS_KEY' .github; then
     fail infra:access-key "remova a access key dos workflows acima; o deploy assume o papel gateway-deploy por OIDC (role-to-assume)."
   fi
+
+  # CD-08: sem AWS_DEPLOY_ROLE_ARN o job deploy precisa ser pulado (não falhar).
+  step "guarda do job deploy no ci.yml"
+  deploy_if="$(awk '/^  deploy:/ { f = 1; next } f && /^  [^ ]/ { f = 0 } f && /^    if:/' .github/workflows/ci.yml)"
+  [[ "$deploy_if" == *"vars.AWS_DEPLOY_ROLE_ARN != ''"* ]] \
+    || fail infra:deploy-guard "o 'if:' do job deploy em .github/workflows/ci.yml precisa conter vars.AWS_DEPLOY_ROLE_ARN != '' (CD-08)."
 
   # OPS-05: subcomando inválido ou ausente → uso + exit 2, sem chamar aws nem terraform (stubs no PATH denunciam).
   step "aws-env.sh com subcomando inválido"
