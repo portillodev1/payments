@@ -295,7 +295,7 @@ T14 → T15 → T16 → T17 → T18
 
 ---
 
-### T9: Env — RDS e segredos
+### T9: Env — RDS e segredos ✅
 
 **What**: RDS PostgreSQL 17 `db.t4g.micro`, 20 GB gp3, criptografado, privado; `random_password`; segredos `connection-string` e `admin-api-key` no Secrets Manager.
 **Where**: `infra/terraform/env/rds.tf`
@@ -310,8 +310,8 @@ T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Asserts: engine/versão/classe/storage/criptografia; `publicly_accessible = false`; SG do RDS aceita 5432 só dos SGs do Host e do migrate
-- [ ] Gate check passes: `scripts/verify.sh infra`
+- [x] Asserts: engine/versão/classe/storage/criptografia; `publicly_accessible = false`; SG do RDS aceita 5432 só dos SGs do Host e do migrate
+- [x] Gate check passes: `scripts/verify.sh infra`
 
 **Tests**: terraform test
 **Gate**: infra

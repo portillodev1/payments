@@ -325,8 +325,8 @@ OIDC. Fonte: `~/career-ops/projects/gateway-de-pagamentos/docs/TASKS.md` (F3-01.
 | TFB-07 | P1: Terraform base | T8 | Done |
 | TFB-08 | P1: Terraform base | T8 | Done |
 | TFB-09 | P1: Terraform base | T8 | Done |
-| TFD-01 | P1: Terraform dados | - | Pending |
-| TFD-02 | P1: Terraform dados | - | Pending |
+| TFD-01 | P1: Terraform dados | T9 | Done |
+| TFD-02 | P1: Terraform dados | T9 | Done |
 | TFD-03 | P1: Terraform dados | - | Pending |
 | TFD-04 | P1: Terraform dados | - | Pending |
 | TFD-05 | P1: Terraform dados | - | Pending |
