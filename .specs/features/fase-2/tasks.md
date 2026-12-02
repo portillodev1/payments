@@ -498,7 +498,7 @@ T18 → T19 → T20 → T21 → T22
 
 ---
 
-### T21: README
+### T21: README ✅
 
 **What**: Redis no ambiente local, `Idempotency-Key`, retry topics/DLQ, `X-Admin-Key`.
 **Where**: `README.md`
@@ -508,8 +508,8 @@ T18 → T19 → T20 → T21 → T22
 
 **Done when**:
 
-- [ ] Seções novas presentes e coerentes com o compose
-- [ ] Gate check passes: `scripts/verify.sh quick`
+- [x] Seções novas presentes e coerentes com o compose
+- [x] Gate check passes: `scripts/verify.sh quick`
 
 **Tests**: none
 **Gate**: quick
