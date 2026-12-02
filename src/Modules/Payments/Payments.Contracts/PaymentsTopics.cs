@@ -4,4 +4,6 @@ namespace Payments.Contracts;
 public static class PaymentsTopics
 {
     public const string PaymentRequested = "payments.payment-requested.v1";
+
+    public const string PaymentStatusCheckRequested = "payments.payment-status-check-requested.v1";
 }
