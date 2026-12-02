@@ -447,7 +447,7 @@ T14 → T15 → T16 → T17 → T18
 
 ---
 
-### T15: Workflow de CI
+### T15: Workflow de CI ✅
 
 **What**: `.github/workflows/ci.yml` com `verify` (full + pacotes vulneráveis) e `infra`; `actionlint` no gate `infra`.
 **Where**: `.github/workflows/ci.yml`
@@ -462,9 +462,9 @@ T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `actionlint` limpo; actions por SHA (tabela do design); `permissions: contents: read`; `concurrency` cancela só em PR
-- [ ] Passo de vulneráveis falha com saída contendo pacote vulnerável (`grep` no resultado, porque o comando sai com 0)
-- [ ] Gate check passes: `scripts/verify.sh infra`
+- [x] `actionlint` limpo; actions por SHA (tabela do design); `permissions: contents: read`; `concurrency` cancela só em PR
+- [x] Passo de vulneráveis falha com saída contendo pacote vulnerável (`grep` no resultado, porque o comando sai com 0)
+- [x] Gate check passes: `scripts/verify.sh infra`
 
 **Tests**: actionlint
 **Gate**: infra

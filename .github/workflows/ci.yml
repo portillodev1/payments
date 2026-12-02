@@ -1,0 +1,56 @@
+# CI: os mesmos gates do dev local (scripts/verify.sh) em todo PR contra a main e em todo push na main.
+# Actions de terceiros fixadas por SHA (CI-03); versões na tabela do design da fase 3.
+name: ci
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# CI-05: um push novo no PR cancela a execução anterior; na main nada é cancelado.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    name: verify full + pacotes vulneráveis
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      - name: scripts/verify.sh full
+        run: scripts/verify.sh full
+
+      # CI-02: o comando sai com 0 mesmo achando vulnerabilidade, então a falha vem do grep na saída.
+      - name: Pacotes vulneráveis
+        run: |
+          report="$(dotnet list Gateway.slnx package --vulnerable --include-transitive)"
+          echo "$report"
+          if grep -q "has the following vulnerable packages" <<<"$report"; then
+            echo "::error::pacote vulnerável encontrado; atualize a versão indicada acima."
+            exit 1
+          fi
+
+  infra:
+    name: verify infra
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: scripts/verify.sh infra
+        run: scripts/verify.sh infra

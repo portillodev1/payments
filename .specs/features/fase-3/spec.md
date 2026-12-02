@@ -346,11 +346,11 @@ OIDC. Fonte: `~/career-ops/projects/gateway-de-pagamentos/docs/TASKS.md` (F3-01.
 | MIG-04 | P1: Migrations | T3 | Done |
 | MIG-05 | P1: Migrations | T3 | Done |
 | MIG-06 | P1: Migrations | T13 | Done |
-| CI-01 | P1: CI | - | Pending |
-| CI-02 | P1: CI | - | Pending |
-| CI-03 | P1: CI | - | Pending |
-| CI-04 | P1: CI | - | Pending |
-| CI-05 | P1: CI | - | Pending |
+| CI-01 | P1: CI | T15 | Done |
+| CI-02 | P1: CI | T15 | Done |
+| CI-03 | P1: CI | T15 | Done |
+| CI-04 | P1: CI | T15 | Done |
+| CI-05 | P1: CI | T15 | Done |
 | CD-01 | P1: CD | - | Pending |
 | CD-02 | P1: CD | - | Pending |
 | CD-03 | P1: CD | - | Pending |
@@ -365,7 +365,7 @@ OIDC. Fonte: `~/career-ops/projects/gateway-de-pagamentos/docs/TASKS.md` (F3-01.
 | OPS-04 | P2: Ligar/desligar | T14 | Done |
 | OPS-05 | P2: Ligar/desligar | T14 | Done |
 | OPS-06 | P2: Ligar/desligar | T14 | Done |
-| GATE-01 | P1: Gate e docs | T4, T6, T14 | Done |
+| GATE-01 | P1: Gate e docs | T4, T6, T14, T15 | Done |
 | GATE-02 | P1: Gate e docs | T4 | Done |
 | GATE-03 | P1: Gate e docs | T4 | Done |
 | GATE-04 | P1: Gate e docs | - | Pending |

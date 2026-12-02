@@ -3,7 +3,7 @@
 # Uso: scripts/verify.sh [quick|full|infra]
 #   quick: build sem warnings + formatação + todos os testes que não usam Docker
 #   full:  quick + testes de integração (Testcontainers, exige Docker)
-#   infra: lint e checagens de infraestrutura via imagens Docker com tag fixa (Terraform, Dockerfiles, imagens e scripts)
+#   infra: lint e checagens de infraestrutura via imagens Docker com tag fixa (Terraform, Dockerfiles, imagens, scripts e workflows)
 # Sai com 0 só se tudo passar. A primeira falha interrompe e diz o que fazer.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -26,6 +26,7 @@ if [[ "$mode" == "infra" ]]; then
   TERRAFORM_IMAGE=hashicorp/terraform:1.17.3
   TFLINT_IMAGE=ghcr.io/terraform-linters/tflint:v0.66.0
   SHELLCHECK_IMAGE=koalaman/shellcheck:v0.11.0
+  ACTIONLINT_IMAGE=rhysd/actionlint:1.7.12
   TF_PLUGIN_CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/gateway-terraform-plugins"
   MAX_IMAGE_BYTES=$((250 * 1000 * 1000))   # IMG-03: 250 MB descomprimida
   images=("gateway-host:src/Gateway.Host/Dockerfile" "acquirer-simulator:src/Acquirer.Simulator/Dockerfile")
@@ -59,11 +60,13 @@ if [[ "$mode" == "infra" ]]; then
 
   require_docker
 
+  # Antes do primeiro docker run: se o Docker criar o diretório do bind mount, ele nasce do root e o init falha.
+  mkdir -p "$TF_PLUGIN_CACHE"
+
   step "terraform fmt"
   terraform_in infra/terraform fmt -check -recursive \
     || fail infra:terraform-fmt "rode 'terraform fmt -recursive infra/terraform' (ou a imagem $TERRAFORM_IMAGE) e confira o diff."
 
-  mkdir -p "$TF_PLUGIN_CACHE"
   for root in infra/terraform/*/; do
     root="${root%/}"
     step "terraform init/validate/test $root"
@@ -82,6 +85,10 @@ if [[ "$mode" == "infra" ]]; then
   step "shellcheck scripts"
   docker run --rm -v "$PWD:/repo" -w /repo "$SHELLCHECK_IMAGE" scripts/*.sh scripts/hooks/* \
     || fail infra:shellcheck "corrija os avisos do shellcheck acima (cada código SCnnnn tem explicação em shellcheck.net/wiki)."
+
+  step "actionlint .github/workflows"
+  docker run --rm -v "$PWD:/repo" -w /repo "$ACTIONLINT_IMAGE" \
+    || fail infra:actionlint "corrija os erros do actionlint acima em .github/workflows."
 
   # OPS-05: subcomando inválido ou ausente → uso + exit 2, sem chamar aws nem terraform (stubs no PATH denunciam).
   step "aws-env.sh com subcomando inválido"
