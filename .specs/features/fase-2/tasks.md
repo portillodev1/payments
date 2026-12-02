@@ -294,7 +294,7 @@ T18 → T19 → T20 → T21 → T22
 
 ---
 
-### T11: Resiliência HTTP
+### T11: Resiliência HTTP ✅
 
 **What**: `AcquirerResilienceOptions` (`Acquirer:Resilience`) e `AddResilienceHandler` (total timeout → retry com jitter → circuit breaker → attempt timeout); pacote `Microsoft.Extensions.Http.Resilience` 10.11.1.
 **Where**: `src/Modules/Processing/Processing.Infrastructure/Acquirer/AcquirerClientExtensions.cs`
@@ -304,11 +304,11 @@ T18 → T19 → T20 → T21 → T22
 
 **Done when**:
 
-- [ ] `tok_flaky` contra o simulador em memória → aprovação na mesma chamada, 3 requisições (RSL-01)
-- [ ] `tok_slow` com atraso > timeout por tentativa → retenta e lança no fim (RSL-02, RSL-03; fecha a pendência PRC-04 da fase 1)
-- [ ] 400 não é retentado (RSL-04); circuit aberto falha sem requisição (RSL-05)
-- [ ] Opções lidas da configuração (RSL-06)
-- [ ] Gate check passes: `scripts/verify.sh full`
+- [x] `tok_flaky` contra o simulador em memória → aprovação na mesma chamada, 3 requisições (RSL-01)
+- [x] `tok_slow` com atraso > timeout por tentativa → retenta e lança no fim (RSL-02, RSL-03; fecha a pendência PRC-04 da fase 1)
+- [x] 400 não é retentado (RSL-04); circuit aberto falha sem requisição (RSL-05)
+- [x] Opções lidas da configuração (RSL-06)
+- [x] Gate check passes: `scripts/verify.sh full`
 
 **Tests**: integration
 **Gate**: full

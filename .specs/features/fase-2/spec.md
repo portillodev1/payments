@@ -319,12 +319,12 @@ param numa DLQ visível. Fonte: `~/career-ops/projects/gateway-de-pagamentos/doc
 | AQI-04 | P1: Idempotência no adquirente | T9 | Implementing |
 | AQI-05 | P1: Idempotência no adquirente | T9 | Implementing |
 | AQI-06 | P1: Idempotência no adquirente | T9 | Implementing |
-| RSL-01 | P1: Resiliência HTTP | - | Pending |
-| RSL-02 | P1: Resiliência HTTP | - | Pending |
-| RSL-03 | P1: Resiliência HTTP | - | Pending |
-| RSL-04 | P1: Resiliência HTTP | - | Pending |
-| RSL-05 | P1: Resiliência HTTP | - | Pending |
-| RSL-06 | P1: Resiliência HTTP | - | Pending |
+| RSL-01 | P1: Resiliência HTTP | T11 | Implementing |
+| RSL-02 | P1: Resiliência HTTP | T11 | Implementing |
+| RSL-03 | P1: Resiliência HTTP | T11 | Implementing |
+| RSL-04 | P1: Resiliência HTTP | T11 | Implementing |
+| RSL-05 | P1: Resiliência HTTP | T11 | Implementing |
+| RSL-06 | P1: Resiliência HTTP | T11 | Implementing |
 | RTY-01 | P1: Retry topics | T5 | Implementing |
 | RTY-02 | P1: Retry topics | T6 | Implementing |
 | RTY-03 | P1: Retry topics | T6 | Implementing |
