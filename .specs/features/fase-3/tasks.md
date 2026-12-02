@@ -192,7 +192,7 @@ T14 → T15 → T16 → T17 → T18
 
 ---
 
-### T5: ADR do Kafka na AWS
+### T5: ADR do Kafka na AWS ✅
 
 **What**: `docs/adr/0001-kafka-na-aws.md` comparando MSK Serverless, MSK provisionado e Kafka no ECS com custo mensal (fonte + data), decisão e consequências (efêmero, sem HA, IPv4 público); AD-008 no `STATE.md`.
 **Where**: `docs/adr/0001-kafka-na-aws.md`
@@ -207,9 +207,9 @@ T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Cada preço citado tem URL da página oficial de preços e data da consulta
-- [ ] AD-008 aponta para o ADR
-- [ ] Gate check passes: `scripts/verify.sh quick`
+- [x] Cada preço citado tem URL da página oficial de preços e data da consulta
+- [x] AD-008 aponta para o ADR
+- [x] Gate check passes: `scripts/verify.sh quick`
 
 **Tests**: none
 **Gate**: quick
