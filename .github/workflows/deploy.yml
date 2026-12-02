@@ -91,10 +91,12 @@ jobs:
         run: |
           alb_url="$(terraform -chdir=infra/terraform/env output -raw alb_url)"
           for attempt in 1 2 3 4 5; do
-            if curl -fsS "$alb_url/health"; then
-              echo; echo "health 200 na tentativa $attempt: $alb_url"
+            code="$(curl -sS -o /dev/null -w '%{http_code}' "$alb_url/health" || true)"
+            if [[ "$code" == "200" ]]; then
+              echo "health 200 na tentativa $attempt: $alb_url"
               exit 0
             fi
+            echo "tentativa $attempt: status ${code:-sem resposta}"
             if (( attempt < 5 )); then sleep 10; fi
           done
           echo "::error::GET $alb_url/health não respondeu 200 em 5 tentativas."
