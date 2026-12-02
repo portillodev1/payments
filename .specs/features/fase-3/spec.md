@@ -359,13 +359,13 @@ OIDC. Fonte: `~/career-ops/projects/gateway-de-pagamentos/docs/TASKS.md` (F3-01.
 | CD-06 | P1: CD | - | Pending |
 | CD-07 | P1: CD | - | Pending |
 | CD-08 | P1: CD | - | Pending |
-| OPS-01 | P2: Ligar/desligar | - | Pending |
-| OPS-02 | P2: Ligar/desligar | - | Pending |
-| OPS-03 | P2: Ligar/desligar | - | Pending |
-| OPS-04 | P2: Ligar/desligar | - | Pending |
-| OPS-05 | P2: Ligar/desligar | - | Pending |
-| OPS-06 | P2: Ligar/desligar | - | Pending |
-| GATE-01 | P1: Gate e docs | T4, T6 | Done |
+| OPS-01 | P2: Ligar/desligar | T14 | Done |
+| OPS-02 | P2: Ligar/desligar | T14 | Done |
+| OPS-03 | P2: Ligar/desligar | T14 | Done |
+| OPS-04 | P2: Ligar/desligar | T14 | Done |
+| OPS-05 | P2: Ligar/desligar | T14 | Done |
+| OPS-06 | P2: Ligar/desligar | T14 | Done |
+| GATE-01 | P1: Gate e docs | T4, T6, T14 | Done |
 | GATE-02 | P1: Gate e docs | T4 | Done |
 | GATE-03 | P1: Gate e docs | T4 | Done |
 | GATE-04 | P1: Gate e docs | - | Pending |
