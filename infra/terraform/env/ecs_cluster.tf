@@ -10,7 +10,7 @@ resource "aws_ecs_cluster" "this" {
 }
 
 locals {
-  ecs_services = ["kafka", "redis", "simulator", "host"]
+  ecs_services = ["kafka", "redis", "simulator", "host", "migrate"]
 
   # logConfiguration de cada container: um log group por serviço.
   log_configuration = {
