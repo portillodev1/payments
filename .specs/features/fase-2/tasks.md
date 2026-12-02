@@ -126,7 +126,7 @@ T18 → T19 → T20 → T21 → T22
 
 ---
 
-### T3: Redis e tópicos novos no fixture
+### T3: Redis e tópicos novos no fixture ✅
 
 **What**: `IntegrationFixture` sobe `RedisContainer` e cria os mesmos tópicos do T2; `GatewayFactory` passa `Redis:ConnectionString`; pacote `Testcontainers.Redis` 4.17.0.
 **Where**: `tests/IntegrationTests/Infrastructure/IntegrationFixture.cs`
@@ -136,9 +136,9 @@ T18 → T19 → T20 → T21 → T22
 
 **Done when**:
 
-- [ ] Suíte de integração da fase 1 continua verde com o fixture novo
-- [ ] Gate check passes: `scripts/verify.sh full`
-- [ ] Test count: ≥ 70 testes (nenhum removido)
+- [x] Suíte de integração da fase 1 continua verde com o fixture novo
+- [x] Gate check passes: `scripts/verify.sh full`
+- [x] Test count: ≥ 70 testes (nenhum removido)
 
 **Tests**: integration
 **Gate**: full

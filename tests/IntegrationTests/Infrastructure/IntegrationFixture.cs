@@ -7,12 +7,13 @@ using Payments.Contracts;
 using Processing.Contracts;
 using Testcontainers.Kafka;
 using Testcontainers.PostgreSql;
+using Testcontainers.Redis;
 
 namespace IntegrationTests.Infrastructure;
 
 /// <summary>
-/// Postgres e Kafka reais (Testcontainers), iniciados uma vez para toda a coleção "integration".
-/// O Kafka roda com auto-criação de tópicos desligada, como no docker-compose.yml.
+/// Postgres, Kafka e Redis reais (Testcontainers), iniciados uma vez para toda a coleção "integration".
+/// O Kafka roda com auto-criação de tópicos desligada e os mesmos tópicos do <c>kafka-init</c> do docker-compose.yml.
 /// </summary>
 public sealed class IntegrationFixture : IAsyncLifetime
 {
@@ -21,6 +22,15 @@ public sealed class IntegrationFixture : IAsyncLifetime
         PaymentsTopics.PaymentRequested,
         ProcessingTopics.PaymentAuthorized,
         ProcessingTopics.PaymentDeclined,
+        "payments.payment-status-check-requested.v1",
+        "payments.retry.1",
+        "payments.retry.2",
+        "payments.retry.3",
+        "payments.dlq",
+        "processing.retry.1",
+        "processing.retry.2",
+        "processing.retry.3",
+        "processing.dlq",
     ];
 
     private readonly PostgreSqlContainer _postgres = new PostgreSqlBuilder("postgres:17.12")
@@ -32,6 +42,10 @@ public sealed class IntegrationFixture : IAsyncLifetime
     private readonly KafkaContainer _kafka = new KafkaBuilder("apache/kafka:4.4.0")
         .WithEnvironment("KAFKA_AUTO_CREATE_TOPICS_ENABLE", "false")
         .Build();
+
+    private readonly RedisContainer _redis = new RedisBuilder("redis:7.4.8").Build();
+
+    public string RedisConnectionString => _redis.GetConnectionString();
 
     public string KafkaBootstrapServers => _kafka.GetBootstrapAddress();
 
@@ -47,7 +61,7 @@ public sealed class IntegrationFixture : IAsyncLifetime
 
     public async Task InitializeAsync()
     {
-        await Task.WhenAll(_postgres.StartAsync(), _kafka.StartAsync());
+        await Task.WhenAll(_postgres.StartAsync(), _kafka.StartAsync(), _redis.StartAsync());
         foreach (var topic in GatewayTopics)
             await CreateTopicAsync(topic, partitions: 3);
 
@@ -61,6 +75,7 @@ public sealed class IntegrationFixture : IAsyncLifetime
         await Api.DisposeAsync();
         await _kafka.DisposeAsync();
         await _postgres.DisposeAsync();
+        await _redis.DisposeAsync();
     }
 
     public async Task CreateTopicAsync(string topic, int partitions = 1)
