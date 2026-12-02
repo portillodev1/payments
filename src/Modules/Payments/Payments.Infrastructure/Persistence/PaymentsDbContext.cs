@@ -21,5 +21,6 @@ internal sealed class PaymentsDbContext(DbContextOptions<PaymentsDbContext> opti
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(PaymentsDbContext).Assembly);
         modelBuilder.ConfigureOutbox();
         modelBuilder.ConfigureInbox();
+        modelBuilder.ConfigureDeadLetters();
     }
 }

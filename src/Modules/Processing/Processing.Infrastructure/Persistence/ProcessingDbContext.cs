@@ -21,5 +21,6 @@ internal sealed class ProcessingDbContext(DbContextOptions<ProcessingDbContext> 
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(ProcessingDbContext).Assembly);
         modelBuilder.ConfigureOutbox();
         modelBuilder.ConfigureInbox();
+        modelBuilder.ConfigureDeadLetters();
     }
 }

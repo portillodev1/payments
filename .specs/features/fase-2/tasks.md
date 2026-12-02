@@ -212,7 +212,7 @@ T18 → T19 → T20 → T21 → T22
 
 ---
 
-### T7: Persistência das dead letters
+### T7: Persistência das dead letters ✅
 
 **What**: `DeadLetter`, `ConfigureDeadLetters()`, `DeadLetterStoreWorker` (grupo `<module>.dlq-store`, insert idempotente por `dead-letter-id`), migrations `AddDeadLetters` nos dois módulos.
 **Where**: `src/BuildingBlocks/BuildingBlocks.Messaging/DeadLetters/DeadLetterStoreWorker.cs`
@@ -222,9 +222,9 @@ T18 → T19 → T20 → T21 → T22
 
 **Done when**:
 
-- [ ] Mensagem na `<module>.dlq` → 1 linha `Pending` com todos os campos da spec
-- [ ] Mesma mensagem da DLQ entregue 2× → continua 1 linha
-- [ ] Gate check passes: `scripts/verify.sh full`
+- [x] Mensagem na `<module>.dlq` → 1 linha `Pending` com todos os campos da spec
+- [x] Mesma mensagem da DLQ entregue 2× → continua 1 linha
+- [x] Gate check passes: `scripts/verify.sh full`
 
 **Tests**: integration
 **Gate**: full

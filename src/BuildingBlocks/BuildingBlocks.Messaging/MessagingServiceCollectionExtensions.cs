@@ -1,5 +1,6 @@
 using BuildingBlocks.Abstractions;
 using BuildingBlocks.Messaging.Consumer;
+using BuildingBlocks.Messaging.DeadLetters;
 using BuildingBlocks.Messaging.Outbox;
 using Confluent.Kafka;
 using Microsoft.EntityFrameworkCore;
@@ -49,7 +50,7 @@ public static class MessagingServiceCollectionExtensions
     /// Registra os consumers (BackgroundService) do módulo, todos com inbox em <c>inbox_messages</c> do
     /// <typeparamref name="TDbContext"/>: o principal (grupo <paramref name="module"/>, tópicos originais) e um por
     /// <c>&lt;módulo&gt;.retry.N</c> (grupo <c>&lt;módulo&gt;.retry</c>). Falhas seguem para o próximo nível ou para
-    /// <c>&lt;módulo&gt;.dlq</c>.
+    /// <c>&lt;módulo&gt;.dlq</c>, que é gravada em <c>dead_letters</c> (grupo <c>&lt;módulo&gt;.dlq-store</c>).
     /// </summary>
     public static IServiceCollection AddKafkaConsumer<TDbContext>(this IServiceCollection services, string module, params string[] topics)
         where TDbContext : DbContext
@@ -57,6 +58,7 @@ public static class MessagingServiceCollectionExtensions
         AddWorker<TDbContext>(services, module, module, topics, level: 0);
         for (var level = 1; level <= FailureTopics.MaxRetryLevel; level++)
             AddWorker<TDbContext>(services, module, $"{module}.retry", [FailureTopics.Retry(module, level)], level);
+        services.AddSingleton<IHostedService>(sp => ActivatorUtilities.CreateInstance<DeadLetterStoreWorker<TDbContext>>(sp, module));
         return services;
     }
 
