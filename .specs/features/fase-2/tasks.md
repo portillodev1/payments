@@ -335,7 +335,7 @@ T18 → T19 → T20 → T21 → T22
 
 ---
 
-### T13: Idempotência no Postgres
+### T13: Idempotência no Postgres ✅
 
 **What**: `IdempotencyRecord` + tabela `idempotency_keys`, `RequestHash`, filtro do header, `CreatePaymentHandler` com replay/422 e tratamento de `23505`; todos os testes da fase 1 que fazem `POST /payments` passam a mandar a chave via helper.
 **Where**: `src/Modules/Payments/Payments.Application/Create/CreatePaymentHandler.cs`
@@ -345,9 +345,9 @@ T18 → T19 → T20 → T21 → T22
 
 **Done when**:
 
-- [ ] Um teste por IDM-01..08 com os valores da spec
-- [ ] Testes da fase 1 verdes com o header
-- [ ] Gate check passes: `scripts/verify.sh full`
+- [x] Um teste por IDM-01..08 com os valores da spec
+- [x] Testes da fase 1 verdes com o header
+- [x] Gate check passes: `scripts/verify.sh full`
 
 **Tests**: integration
 **Gate**: full

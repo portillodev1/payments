@@ -37,7 +37,7 @@ public sealed class PaymentFlowTests(IntegrationFixture fixture)
 
     private static async Task<Guid> CreateAsync(HttpClient client, string cardToken)
     {
-        var response = await client.PostAsJsonAsync("/payments",
+        var response = await client.PostPaymentAsync(
             new { merchantId = "loja-e2e", amountInCents = 15990, currency = "BRL", cardToken });
         Assert.Equal(HttpStatusCode.Accepted, response.StatusCode);
         return (await response.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("id").GetGuid();

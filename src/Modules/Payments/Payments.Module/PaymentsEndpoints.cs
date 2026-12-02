@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
@@ -9,27 +10,52 @@ using Payments.Domain;
 
 namespace Payments.Module;
 
-internal static class PaymentsEndpoints
+internal static partial class PaymentsEndpoints
 {
+    private const string IdempotencyKeyHeader = "Idempotency-Key";
+
     public static void Map(IEndpointRouteBuilder endpoints)
     {
         var group = endpoints.MapGroup("/payments")
             .WithTags("Payments")
             .AddEndpointFilter(MapDomainExceptionTo422);
 
-        group.MapPost("/", async (CreatePaymentRequest request, CreatePaymentHandler handler, CancellationToken ct) =>
+        group.MapPost("/", async (
+            CreatePaymentRequest request, CreatePaymentHandler handler, HttpContext http, CancellationToken ct) =>
         {
-            var payment = await handler.Handle(request, ct);
-            return TypedResults.Accepted(
-                $"/payments/{payment.Id}",
-                new CreatePaymentResponse(payment.Id, payment.Status.ToString()));
-        });
+            var response = await handler.Handle(request, http.Request.Headers[IdempotencyKeyHeader].ToString(), ct);
+            if (response.Replayed)
+                http.Response.Headers["Idempotent-Replayed"] = "true";
+            http.Response.Headers.Location = response.Location;
+            return TypedResults.Json(response.Body, statusCode: response.StatusCode);
+        })
+            .AddEndpointFilter(RequireIdempotencyKey);
 
         group.MapGet("/{id:guid}", async Task<IResult> (Guid id, IPaymentsDbContext db, CancellationToken ct) =>
             await db.Payments.AsNoTracking().FirstOrDefaultAsync(p => p.Id == id, ct) is { } payment
                 ? TypedResults.Ok(PaymentResponse.From(payment))
                 : TypedResults.NotFound());
     }
+
+    /// <summary>Header obrigatório: 1 a 64 caracteres de <c>[A-Za-z0-9_.:-]</c> (IDM-02, IDM-03).</summary>
+    private static async ValueTask<object?> RequireIdempotencyKey(EndpointFilterInvocationContext context, EndpointFilterDelegate next)
+    {
+        var key = context.HttpContext.Request.Headers[IdempotencyKeyHeader].ToString();
+        if (string.IsNullOrEmpty(key))
+            return TypedResults.Problem(
+                title: "Idempotency-Key obrigatória",
+                detail: "Envie o header Idempotency-Key em todo POST /payments.",
+                statusCode: StatusCodes.Status400BadRequest);
+        if (!IdempotencyKeyFormat().IsMatch(key))
+            return TypedResults.Problem(
+                title: "Idempotency-Key inválida",
+                detail: "A Idempotency-Key deve ter de 1 a 64 caracteres de [A-Za-z0-9_.:-].",
+                statusCode: StatusCodes.Status400BadRequest);
+        return await next(context);
+    }
+
+    [GeneratedRegex("^[A-Za-z0-9_.:-]{1,64}$")]
+    private static partial Regex IdempotencyKeyFormat();
 
     private static async ValueTask<object?> MapDomainExceptionTo422(EndpointFilterInvocationContext context, EndpointFilterDelegate next)
     {

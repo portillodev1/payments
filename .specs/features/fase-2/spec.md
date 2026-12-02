@@ -294,14 +294,14 @@ param numa DLQ visível. Fonte: `~/career-ops/projects/gateway-de-pagamentos/doc
 
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ----- | ------ |
-| IDM-01 | P1: Idempotência no POST | - | Pending |
-| IDM-02 | P1: Idempotência no POST | - | Pending |
-| IDM-03 | P1: Idempotência no POST | - | Pending |
-| IDM-04 | P1: Idempotência no POST | - | Pending |
-| IDM-05 | P1: Idempotência no POST | - | Pending |
-| IDM-06 | P1: Idempotência no POST | - | Pending |
-| IDM-07 | P1: Idempotência no POST | - | Pending |
-| IDM-08 | P1: Idempotência no POST | - | Pending |
+| IDM-01 | P1: Idempotência no POST | T13 | Implementing |
+| IDM-02 | P1: Idempotência no POST | T13 | Implementing |
+| IDM-03 | P1: Idempotência no POST | T13 | Implementing |
+| IDM-04 | P1: Idempotência no POST | T13 | Implementing |
+| IDM-05 | P1: Idempotência no POST | T13 | Implementing |
+| IDM-06 | P1: Idempotência no POST | T13 | Implementing |
+| IDM-07 | P1: Idempotência no POST | T13 | Implementing |
+| IDM-08 | P1: Idempotência no POST | T13 | Implementing |
 | LCK-01 | P1: Lock e cache no Redis | - | Pending |
 | LCK-02 | P1: Lock e cache no Redis | - | Pending |
 | LCK-03 | P1: Lock e cache no Redis | - | Pending |
