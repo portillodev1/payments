@@ -9,4 +9,7 @@ public sealed class KafkaOptions
 
     /// <summary>Tempo máximo de entrega de uma mensagem pelo producer. Nulo usa o padrão do librdkafka.</summary>
     public int? MessageTimeoutMs { get; set; }
+
+    /// <summary>Limite das operações do admin client (metadata e criação de tópicos) no modo <c>migrate</c>.</summary>
+    public TimeSpan AdminTimeout { get; set; } = TimeSpan.FromSeconds(30);
 }
