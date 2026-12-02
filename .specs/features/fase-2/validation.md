@@ -263,3 +263,15 @@ Not applied to `spec.md` (verdict FAIL). Proposed after the fixes re-verify:
 **What works**: Postgres-backed idempotency with replay/422/400, Redis lock + 24 h cache with Postgres fallback, inbox dedupe, retry topics → DLQ with Seek only on publish failure, DLQ admin with fail-closed key, acquirer idempotency + resilience pipeline, stuck-payment re-query, timeline, DUP/CRS proofs, FIX-01, docs.
 
 **Next steps**: implement Fixes 1–3 (tests only), re-run `scripts/verify.sh full`, re-dispatch the Verifier (iteration 1 of 3).
+
+---
+
+## Fix iteration 1
+
+Test-only fixes; no production code changed. Gate: `scripts/verify.sh full` PASS, 179 tests (was 174).
+
+- `994e409` test(payments): cover payload mismatch on every hashed field (IDM-05; kills M2: the `cardToken` case fails with `CardToken` dropped from `RequestHash`)
+- `b95acfa` test(messaging): assert per-level retry backoff (RTY-02; delays 200 ms / 1.2 s / 2.4 s; kills M7: `not-before` of retry.2 falls below the expected range with `DelayFor(0)`)
+- this commit: test(messaging): cover inbox dedupe for status check requests (INB-05 for `PaymentStatusCheckRequested`: one processing outbox result, one inbox row)
+
+Verdict pending re-verify.
