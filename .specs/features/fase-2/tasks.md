@@ -397,7 +397,7 @@ T18 → T19 → T20 → T21 → T22
 
 ---
 
-### T16: Varredura de pagamentos presos
+### T16: Varredura de pagamentos presos ✅
 
 **What**: `Payment.LastStatusCheckAt` + `RequestStatusCheck(now)`, contrato `PaymentStatusCheckRequested`, `StuckCheckOptions`, `StuckPaymentScanner` (outbox + `PaymentEvent`), migration.
 **Where**: `src/Modules/Payments/Payments.Application/StuckCheck/StuckPaymentScanner.cs`
@@ -407,11 +407,11 @@ T18 → T19 → T20 → T21 → T22
 
 **Done when**:
 
-- [ ] Teste unitário de `RequestStatusCheck` (Pending ok; outro status lança)
-- [ ] `RunOnceAsync` seleciona só `Pending` além do `Threshold` e não repete antes do `Threshold` (STK-01, STK-05)
-- [ ] Outbox recebe `PaymentStatusCheckRequested` com key = `PaymentId` + entrada na linha do tempo (STK-02)
-- [ ] Opções lidas de `Payments:StuckCheck` (STK-06)
-- [ ] Gate check passes: `scripts/verify.sh full`
+- [x] Teste unitário de `RequestStatusCheck` (Pending ok; outro status lança)
+- [x] `RunOnceAsync` seleciona só `Pending` além do `Threshold` e não repete antes do `Threshold` (STK-01, STK-05)
+- [x] Outbox recebe `PaymentStatusCheckRequested` com key = `PaymentId` + entrada na linha do tempo (STK-02)
+- [x] Opções lidas de `Payments:StuckCheck` (STK-06)
+- [x] Gate check passes: `scripts/verify.sh full`
 
 **Tests**: integration
 **Gate**: full

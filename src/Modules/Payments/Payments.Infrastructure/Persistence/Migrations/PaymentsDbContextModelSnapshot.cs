@@ -271,6 +271,10 @@ namespace Payments.Infrastructure.Persistence.Migrations
                         .HasColumnType("character varying(200)")
                         .HasColumnName("decline_reason");
 
+                    b.Property<DateTimeOffset?>("LastStatusCheckAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_status_check_at");
+
                     b.Property<string>("MerchantId")
                         .IsRequired()
                         .HasMaxLength(100)

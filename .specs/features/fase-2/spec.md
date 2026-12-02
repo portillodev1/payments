@@ -342,12 +342,12 @@ param numa DLQ visível. Fonte: `~/career-ops/projects/gateway-de-pagamentos/doc
 | DLQ-06 | P1: DLQ e admin | T8 | Implementing |
 | DLQ-07 | P1: DLQ e admin | T8 | Implementing |
 | DLQ-08 | P1: DLQ e admin | T8 | Implementing |
-| STK-01 | P2: Pagamentos presos | - | Pending |
-| STK-02 | P2: Pagamentos presos | - | Pending |
+| STK-01 | P2: Pagamentos presos | T16 | Implementing |
+| STK-02 | P2: Pagamentos presos | T16 | Implementing |
 | STK-03 | P2: Pagamentos presos | - | Pending |
 | STK-04 | P2: Pagamentos presos | - | Pending |
-| STK-05 | P2: Pagamentos presos | - | Pending |
-| STK-06 | P2: Pagamentos presos | - | Pending |
+| STK-05 | P2: Pagamentos presos | T16 | Implementing |
+| STK-06 | P2: Pagamentos presos | T16 | Implementing |
 | EVT-01 | P2: Linha do tempo | T15 | Implementing |
 | EVT-02 | P2: Linha do tempo | T15 | Implementing |
 | EVT-03 | P2: Linha do tempo | T15 | Implementing |

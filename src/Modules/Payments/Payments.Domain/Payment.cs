@@ -27,6 +27,9 @@ public sealed class Payment
 
     public DateTimeOffset UpdatedAt { get; private set; }
 
+    /// <summary>Última reconsulta pedida ao adquirente para este pagamento preso (STK-02), ou nulo se nunca houve.</summary>
+    public DateTimeOffset? LastStatusCheckAt { get; private set; }
+
     public static Payment Create(string merchantId, long amountInCents, string currency, DateTimeOffset now)
     {
         if (amountInCents <= 0) throw new DomainException("Valor deve ser positivo.");
@@ -63,5 +66,13 @@ public sealed class Payment
         Status = PaymentStatus.Declined;
         DeclineReason = reason;
         UpdatedAt = now;
+    }
+
+    /// <summary>Marca a reconsulta do pagamento preso. Só faz sentido em <see cref="PaymentStatus.Pending"/> (STK-05).</summary>
+    public void RequestStatusCheck(DateTimeOffset now)
+    {
+        if (Status != PaymentStatus.Pending) throw new InvalidPaymentTransitionException(Status, PaymentStatus.Pending);
+
+        LastStatusCheckAt = now;
     }
 }

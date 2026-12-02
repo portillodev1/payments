@@ -26,6 +26,12 @@ public sealed class GatewayFactory(
     /// <summary>Atraso de cada nível de retry nos testes (o padrão de 5/30/120 s deixaria a DLQ lenta demais).</summary>
     public static readonly TimeSpan RetryDelay = TimeSpan.FromMilliseconds(200);
 
+    /// <summary>
+    /// Intervalo da varredura de presos nos testes: longo o bastante para ela nunca rodar sozinha e reconsultar
+    /// pagamentos de outros testes. Quem testa a varredura chama <c>RunOnceAsync</c> ou sobrescreve o intervalo.
+    /// </summary>
+    public static readonly TimeSpan StuckCheckInterval = TimeSpan.FromDays(1);
+
     public FakeAcquirerClient Acquirer { get; } = new();
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
@@ -37,6 +43,7 @@ public sealed class GatewayFactory(
         builder.UseSetting("Admin:ApiKey", AdminApiKey);
         for (var level = 0; level < 3; level++)
             builder.UseSetting($"Messaging:Retry:Delays:{level}", RetryDelay.ToString());
+        builder.UseSetting("Payments:StuckCheck:Interval", StuckCheckInterval.ToString());
         builder.ConfigureTestServices(services =>
         {
             services.RemoveAll<IAcquirerClient>();

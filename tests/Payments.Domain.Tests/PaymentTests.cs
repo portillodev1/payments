@@ -138,4 +138,38 @@ public class PaymentTests
         Assert.Throws<InvalidPaymentTransitionException>(() => payment.Decline("invalid_card", T2));
         Assert.Equal("insufficient_funds", payment.DeclineReason);
     }
+
+    // STK-02
+    [Fact]
+    public void Reconsulta_de_pagamento_pendente_marca_a_data_e_mantem_Pending()
+    {
+        var payment = NewPayment();
+
+        payment.RequestStatusCheck(T1);
+
+        Assert.Equal(T1, payment.LastStatusCheckAt);
+        Assert.Equal(PaymentStatus.Pending, payment.Status);
+    }
+
+    // STK-05
+    [Fact]
+    public void Pagamento_autorizado_nao_pode_ter_reconsulta_pedida()
+    {
+        var payment = NewPayment();
+        payment.Authorize("acq_1", T1);
+
+        Assert.Throws<InvalidPaymentTransitionException>(() => payment.RequestStatusCheck(T2));
+        Assert.Null(payment.LastStatusCheckAt);
+    }
+
+    // STK-05
+    [Fact]
+    public void Pagamento_recusado_nao_pode_ter_reconsulta_pedida()
+    {
+        var payment = NewPayment();
+        payment.Decline("insufficient_funds", T1);
+
+        Assert.Throws<InvalidPaymentTransitionException>(() => payment.RequestStatusCheck(T2));
+        Assert.Null(payment.LastStatusCheckAt);
+    }
 }
