@@ -77,7 +77,7 @@ T14 → T15 → T16 → T17 → T18
 
 ## Task Breakdown
 
-### T1: Sensor de appsettings e Development sem valores
+### T1: Sensor de appsettings e Development sem valores ✅
 
 **What**: Teste de arquitetura que falha com valor preenchido em chave de conexão/segredo de qualquer `appsettings*.json` versionado; esvaziar essas chaves no `src/Gateway.Host/appsettings.Development.json`; seção "Rodando localmente (valores via git stash)" no README; AD-009 no `STATE.md`.
 **Where**: `tests/ArchitectureTests/AppSettingsTests.cs`
@@ -92,11 +92,11 @@ T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Um teste por regra: `ConnectionStrings:*` e cada sufixo (`BootstrapServers`, `ConnectionString`, `ApiKey`, `BaseUrl`, `Password`, `Secret`) testado com JSON em memória contendo valor → falha com `arquivo` + `Caminho:Da:Chave`
-- [ ] Um teste varre os arquivos versionados (`git ls-files`) e passa depois do esvaziamento
-- [ ] `Modules`, `Database:MigrateOnStartup`, `Logging` e `AllowedHosts` continuam no `Development.json`
-- [ ] README explica: criar o stash uma vez com os valores locais e `git stash apply` antes de `dotnet run`; `git checkout -- <arquivo>` antes de commitar
-- [ ] Gate check passes: `scripts/verify.sh quick`
+- [x] Um teste por regra: `ConnectionStrings:*` e cada sufixo (`BootstrapServers`, `ConnectionString`, `ApiKey`, `BaseUrl`, `Password`, `Secret`) testado com JSON em memória contendo valor → falha com `arquivo` + `Caminho:Da:Chave`
+- [x] Um teste varre os arquivos versionados (`git ls-files`) e passa depois do esvaziamento
+- [x] `Modules`, `Database:MigrateOnStartup`, `Logging` e `AllowedHosts` continuam no `Development.json`
+- [x] README explica: criar o stash uma vez com os valores locais e `git stash apply` antes de `dotnet run`; `git checkout -- <arquivo>` antes de commitar
+- [x] Gate check passes: `scripts/verify.sh quick`
 
 **Tests**: arquitetura
 **Gate**: quick

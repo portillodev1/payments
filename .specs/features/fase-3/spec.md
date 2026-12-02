@@ -369,9 +369,9 @@ OIDC. Fonte: `~/career-ops/projects/gateway-de-pagamentos/docs/TASKS.md` (F3-01.
 | GATE-02 | P1: Gate e docs | - | Pending |
 | GATE-03 | P1: Gate e docs | - | Pending |
 | GATE-04 | P1: Gate e docs | - | Pending |
-| CFG-01 | P1: Configuração sem valores | - | Pending |
-| CFG-02 | P1: Configuração sem valores | - | Pending |
-| CFG-03 | P1: Configuração sem valores | - | Pending |
+| CFG-01 | P1: Configuração sem valores | T1 | Done |
+| CFG-02 | P1: Configuração sem valores | T1 | Done |
+| CFG-03 | P1: Configuração sem valores | T1 | Done |
 
 **Coverage:** 68 total, 0 mapped to tasks, 68 unmapped ⚠️ (mapeamento na fase Tasks).
 
