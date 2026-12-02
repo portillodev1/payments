@@ -270,7 +270,7 @@ T14 → T15 → T16 → T17 → T18
 
 ---
 
-### T8: Env — backend e rede
+### T8: Env — backend e rede ✅
 
 **What**: Raiz `infra/terraform/env` com backend S3 parcial (`use_lockfile = true`), VPC, 2 subnets públicas + 2 privadas em AZs distintas, IGW, rotas e security groups de todos os componentes.
 **Where**: `infra/terraform/env/network.tf`
@@ -285,8 +285,8 @@ T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Asserts: 2 públicas + 2 privadas, AZs distintas; nenhum `aws_nat_gateway`; tabela das privadas sem rota `0.0.0.0/0`; backend com `use_lockfile`
-- [ ] Gate check passes: `scripts/verify.sh infra`
+- [x] Asserts: 2 públicas + 2 privadas, AZs distintas; nenhum `aws_nat_gateway`; tabela das privadas sem rota `0.0.0.0/0`; backend com `use_lockfile`
+- [x] Gate check passes: `scripts/verify.sh infra`
 
 **Tests**: terraform test
 **Gate**: infra
