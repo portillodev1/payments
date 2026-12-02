@@ -145,6 +145,7 @@ public sealed class InboxTests(IntegrationFixture fixture)
 
     private async Task<IHost> BuildHostAsync(string module, string topic, EffectProbe probe)
     {
+        await fixture.CreateFailureTopicsAsync(module);
         var builder = Host.CreateApplicationBuilder();
         builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?>
         {

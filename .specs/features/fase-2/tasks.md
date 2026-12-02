@@ -190,7 +190,7 @@ T18 → T19 → T20 → T21 → T22
 
 ---
 
-### T6: Retry workers com backoff
+### T6: Retry workers com backoff ✅
 
 **What**: Um worker por `<module>.retry.N` (grupo `<module>.retry`), espera até `not-before`, processa via `MessageProcessor`, roteia para `retry.N+1` ou DLQ (`attempt=4`, `failed-at`, `dead-letter-id`).
 **Where**: `src/BuildingBlocks/BuildingBlocks.Messaging/Consumer/RetryWorker.cs`
@@ -200,11 +200,11 @@ T18 → T19 → T20 → T21 → T22
 
 **Done when**:
 
-- [ ] Handler sempre falhando + `Delays` curtos → passa por retry.1, .2, .3 e chega à DLQ com `attempt=4` (RTY-02, RTY-03)
-- [ ] Handler que falha 1× e depois passa → processado a partir de `retry.1`
-- [ ] Mensagem não é processada antes do `not-before` (RTY-04, com `FakeTimeProvider` ou atraso medido)
-- [ ] Opções rejeitam atraso ≥ 300 s
-- [ ] Gate check passes: `scripts/verify.sh full`
+- [x] Handler sempre falhando + `Delays` curtos → passa por retry.1, .2, .3 e chega à DLQ com `attempt=4` (RTY-02, RTY-03)
+- [x] Handler que falha 1× e depois passa → processado a partir de `retry.1`
+- [x] Mensagem não é processada antes do `not-before` (RTY-04, com `FakeTimeProvider` ou atraso medido)
+- [x] Opções rejeitam atraso ≥ 300 s
+- [x] Gate check passes: `scripts/verify.sh full`
 
 **Tests**: integration
 **Gate**: full

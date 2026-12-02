@@ -326,9 +326,9 @@ param numa DLQ visível. Fonte: `~/career-ops/projects/gateway-de-pagamentos/doc
 | RSL-05 | P1: Resiliência HTTP | - | Pending |
 | RSL-06 | P1: Resiliência HTTP | - | Pending |
 | RTY-01 | P1: Retry topics | T5 | Implementing |
-| RTY-02 | P1: Retry topics | - | Pending |
-| RTY-03 | P1: Retry topics | - | Pending |
-| RTY-04 | P1: Retry topics | - | Pending |
+| RTY-02 | P1: Retry topics | T6 | Implementing |
+| RTY-03 | P1: Retry topics | T6 | Implementing |
+| RTY-04 | P1: Retry topics | T6 | Implementing |
 | RTY-05 | P1: Retry topics | T5 | Implementing |
 | RTY-06 | P1: Retry topics | T5 | Implementing |
 | RTY-07 | P1: Retry topics | T5 | Implementing |
