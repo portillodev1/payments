@@ -333,7 +333,7 @@ param numa DLQ visível. Fonte: `~/career-ops/projects/gateway-de-pagamentos/doc
 | RTY-06 | P1: Retry topics | - | Pending |
 | RTY-07 | P1: Retry topics | - | Pending |
 | RTY-08 | P1: Retry topics | - | Pending |
-| RTY-09 | P1: Retry topics | - | Pending |
+| RTY-09 | P1: Retry topics | T2 | Implementing |
 | DLQ-01 | P1: DLQ e admin | - | Pending |
 | DLQ-02 | P1: DLQ e admin | - | Pending |
 | DLQ-03 | P1: DLQ e admin | - | Pending |

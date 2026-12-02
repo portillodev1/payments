@@ -106,7 +106,7 @@ T18 → T19 → T20 → T21 → T22
 
 ---
 
-### T2: Redis e tópicos novos no compose
+### T2: Redis e tópicos novos no compose ✅
 
 **What**: Serviço `redis` (porta 6379, healthcheck `redis-cli ping`) e `kafka-init` criando `payments.payment-status-check-requested.v1`, `payments.retry.{1,2,3}`, `payments.dlq`, `processing.retry.{1,2,3}`, `processing.dlq`; `scripts/infra-up.sh` espera o Redis.
 **Where**: `docker-compose.yml`
@@ -116,9 +116,9 @@ T18 → T19 → T20 → T21 → T22
 
 **Done when**:
 
-- [ ] `docker compose config` válido
-- [ ] Com a infra de pé, `kafka-topics --list` mostra os 9 tópicos novos e `redis-cli ping` responde `PONG`
-- [ ] Gate check passes: `scripts/verify.sh quick`
+- [x] `docker compose config` válido
+- [x] Com a infra de pé, `kafka-topics --list` mostra os 9 tópicos novos e `redis-cli ping` responde `PONG`
+- [x] Gate check passes: `scripts/verify.sh quick`
 
 **Tests**: none
 **Gate**: quick
