@@ -16,6 +16,11 @@ mock_provider "aws" {
   }
 }
 
+variables {
+  ecr_registry = "123456789012.dkr.ecr.us-east-1.amazonaws.com"
+  image_tag    = "3f2a9c1"
+}
+
 run "backend_s3_com_lock_nativo" {
   command = plan
 

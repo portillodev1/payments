@@ -32,3 +32,13 @@ variable "desired_count" {
   type        = number
   default     = 1
 }
+
+variable "ecr_registry" {
+  description = "Registry ECR das imagens, sem barra no fim (ex.: 123456789012.dkr.ecr.us-east-1.amazonaws.com)."
+  type        = string
+}
+
+variable "image_tag" {
+  description = "Tag das imagens gateway-host e acquirer-simulator (o CD passa o SHA do commit)."
+  type        = string
+}

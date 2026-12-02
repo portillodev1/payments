@@ -22,6 +22,6 @@ resource "aws_service_discovery_service" "this" {
 }
 
 locals {
-  discoverable_services = ["kafka", "redis"]
+  discoverable_services = ["kafka", "redis", "simulator"]
   namespace             = aws_service_discovery_private_dns_namespace.this.name
 }
