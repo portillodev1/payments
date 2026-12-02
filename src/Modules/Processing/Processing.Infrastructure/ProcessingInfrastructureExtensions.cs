@@ -27,4 +27,8 @@ public static class ProcessingInfrastructureExtensions
         services.AddAcquirerClient();
         return services;
     }
+
+    /// <summary>Consumer Kafka do módulo (grupo <paramref name="module"/>) com a inbox no schema <c>processing</c>.</summary>
+    public static IServiceCollection AddProcessingConsumer(this IServiceCollection services, string module, params string[] topics) =>
+        services.AddKafkaConsumer<ProcessingDbContext>(module, topics);
 }

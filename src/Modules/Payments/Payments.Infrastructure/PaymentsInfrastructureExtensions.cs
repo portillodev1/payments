@@ -25,4 +25,8 @@ public static class PaymentsInfrastructureExtensions
         services.AddOutboxPublisher<PaymentsDbContext>(PaymentsDbContext.Schema);
         return services;
     }
+
+    /// <summary>Consumer Kafka do módulo (grupo <paramref name="module"/>) com a inbox no schema <c>payments</c>.</summary>
+    public static IServiceCollection AddPaymentsConsumer(this IServiceCollection services, string module, params string[] topics) =>
+        services.AddKafkaConsumer<PaymentsDbContext>(module, topics);
 }

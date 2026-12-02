@@ -146,7 +146,7 @@ T18 → T19 → T20 → T21 → T22
 
 ---
 
-### T4: Inbox
+### T4: Inbox ✅
 
 **What**: `InboxMessage`, `ConfigureInbox()`, `MessageProcessor<TDbContext>` (transação inbox + handler, duplicado pulado, `PoisonMessageException` sem `event-id`), `AddKafkaConsumer<TDbContext>(module, topics)`, migrations `AddInbox` nos dois módulos.
 **Where**: `src/BuildingBlocks/BuildingBlocks.Messaging/Consumer/MessageProcessor.cs`
@@ -156,10 +156,10 @@ T18 → T19 → T20 → T21 → T22
 
 **Done when**:
 
-- [ ] Mesmo `event-id` publicado 2× → handler executa 1× e o offset avança (INB-02)
-- [ ] Handler que lança → nenhuma linha em `inbox_messages` nem efeito (INB-03)
-- [ ] Sucesso → linha na inbox com o `event-id` (INB-01), nos dois módulos (INB-05)
-- [ ] Gate check passes: `scripts/verify.sh full`
+- [x] Mesmo `event-id` publicado 2× → handler executa 1× e o offset avança (INB-02)
+- [x] Handler que lança → nenhuma linha em `inbox_messages` nem efeito (INB-03)
+- [x] Sucesso → linha na inbox com o `event-id` (INB-01), nos dois módulos (INB-05)
+- [x] Gate check passes: `scripts/verify.sh full`
 
 **Tests**: integration
 **Gate**: full
