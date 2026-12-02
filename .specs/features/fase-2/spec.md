@@ -302,12 +302,12 @@ param numa DLQ visível. Fonte: `~/career-ops/projects/gateway-de-pagamentos/doc
 | IDM-06 | P1: Idempotência no POST | T13 | Implementing |
 | IDM-07 | P1: Idempotência no POST | T13 | Implementing |
 | IDM-08 | P1: Idempotência no POST | T13 | Implementing |
-| LCK-01 | P1: Lock e cache no Redis | - | Pending |
-| LCK-02 | P1: Lock e cache no Redis | - | Pending |
-| LCK-03 | P1: Lock e cache no Redis | - | Pending |
-| LCK-04 | P1: Lock e cache no Redis | - | Pending |
-| LCK-05 | P1: Lock e cache no Redis | - | Pending |
-| LCK-06 | P1: Lock e cache no Redis | - | Pending |
+| LCK-01 | P1: Lock e cache no Redis | T14 | Implementing |
+| LCK-02 | P1: Lock e cache no Redis | T14 | Implementing |
+| LCK-03 | P1: Lock e cache no Redis | T14 | Implementing |
+| LCK-04 | P1: Lock e cache no Redis | T14 | Implementing |
+| LCK-05 | P1: Lock e cache no Redis | T14 | Implementing |
+| LCK-06 | P1: Lock e cache no Redis | T14 | Implementing |
 | INB-01 | P1: Inbox | T4 | Implementing |
 | INB-02 | P1: Inbox | T4 | Implementing |
 | INB-03 | P1: Inbox | T4 | Implementing |

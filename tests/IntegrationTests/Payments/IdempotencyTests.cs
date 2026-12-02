@@ -211,10 +211,13 @@ public sealed class IdempotencyTests(IntegrationFixture fixture)
     }
 
     // Corrida na PK de idempotency_keys (23505) vira replay: requisições simultâneas criam 1 pagamento.
+    // Sem o lock do Redis (porta fechada), todas chegam juntas ao Postgres.
     [Fact]
     public async Task Requisicoes_simultaneas_com_a_mesma_chave_criam_um_pagamento_e_devolvem_o_mesmo_id()
     {
-        using var client = RaceApi.CreateClient();
+        await using var raceApi = new GatewayFactory(
+            fixture, "gateway_no_redis", backgroundWorkers: false, redisConnectionString: UnreachableRedis);
+        using var client = raceApi.CreateClient();
         var merchant = NewMerchant();
         var key = PaymentsApi.NewKey();
 
@@ -228,12 +231,12 @@ public sealed class IdempotencyTests(IntegrationFixture fixture)
             response.Dispose();
         }
         Assert.Single(ids);
-        Assert.Equal(1, await PaymentsOfAsync(merchant, RaceApi));
-        Assert.Equal(1, await OutboxOfAsync(ids.Single(), RaceApi));
+        Assert.Equal(1, await PaymentsOfAsync(merchant, raceApi));
+        Assert.Equal(1, await OutboxOfAsync(ids.Single(), raceApi));
     }
 
-    /// <summary>API usada na prova de corrida da PK.</summary>
-    private WebApplicationFactory<Program> RaceApi => fixture.Api;
+    /// <summary>Redis inalcançável (porta fechada): lock <c>Unavailable</c> e cache vazio.</summary>
+    public const string UnreachableRedis = "127.0.0.1:1";
 
     private static string NewMerchant() => $"loja-{Guid.NewGuid():N}";
 

@@ -355,7 +355,7 @@ T18 → T19 → T20 → T21 → T22
 
 ---
 
-### T14: Lock e cache no Redis
+### T14: Lock e cache no Redis ✅
 
 **What**: `IIdempotencyLock`/`IIdempotencyCache` + `RedisIdempotencyStore` (`SET NX PX 10000`, liberação por Lua, cache 24 h), 409 + `Retry-After: 1`, fallback com Redis fora; pacote `StackExchange.Redis` 3.4.35.
 **Where**: `src/Modules/Payments/Payments.Infrastructure/Redis/RedisIdempotencyStore.cs`
@@ -365,10 +365,10 @@ T18 → T19 → T20 → T21 → T22
 
 **Done when**:
 
-- [ ] Lock ocupado → 409 com `Retry-After: 1` (LCK-02); lock de outro token não é liberado (LCK-03)
-- [ ] Após 202, chave `idem:resp:*` com TTL ≈ 24 h (LCK-04); com o cache apagado, replay vem do Postgres (LCK-06)
-- [ ] Factory com Redis inalcançável → replay e 1 pagamento (LCK-05)
-- [ ] Gate check passes: `scripts/verify.sh full`
+- [x] Lock ocupado → 409 com `Retry-After: 1` (LCK-02); lock de outro token não é liberado (LCK-03)
+- [x] Após 202, chave `idem:resp:*` com TTL ≈ 24 h (LCK-04); com o cache apagado, replay vem do Postgres (LCK-06)
+- [x] Factory com Redis inalcançável → replay e 1 pagamento (LCK-05)
+- [x] Gate check passes: `scripts/verify.sh full`
 
 **Tests**: integration
 **Gate**: full

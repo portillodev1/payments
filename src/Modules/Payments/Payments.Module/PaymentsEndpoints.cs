@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using Payments.Application;
 using Payments.Application.Create;
 using Payments.Application.Get;
+using Payments.Application.Idempotency;
 using Payments.Domain;
 
 namespace Payments.Module;
@@ -29,7 +30,8 @@ internal static partial class PaymentsEndpoints
             http.Response.Headers.Location = response.Location;
             return TypedResults.Json(response.Body, statusCode: response.StatusCode);
         })
-            .AddEndpointFilter(RequireIdempotencyKey);
+            .AddEndpointFilter(RequireIdempotencyKey)
+            .AddEndpointFilter(MapIdempotencyConflictTo409);
 
         group.MapGet("/{id:guid}", async Task<IResult> (Guid id, IPaymentsDbContext db, CancellationToken ct) =>
             await db.Payments.AsNoTracking().FirstOrDefaultAsync(p => p.Id == id, ct) is { } payment
@@ -52,6 +54,23 @@ internal static partial class PaymentsEndpoints
                 detail: "A Idempotency-Key deve ter de 1 a 64 caracteres de [A-Za-z0-9_.:-].",
                 statusCode: StatusCodes.Status400BadRequest);
         return await next(context);
+    }
+
+    /// <summary>Mesma chave em andamento (LCK-02): 409 com <c>Retry-After: 1</c> para o cliente repetir.</summary>
+    private static async ValueTask<object?> MapIdempotencyConflictTo409(EndpointFilterInvocationContext context, EndpointFilterDelegate next)
+    {
+        try
+        {
+            return await next(context);
+        }
+        catch (IdempotencyConflictException ex)
+        {
+            context.HttpContext.Response.Headers.RetryAfter = "1";
+            return TypedResults.Problem(
+                title: "Requisição em andamento",
+                detail: ex.Message,
+                statusCode: StatusCodes.Status409Conflict);
+        }
     }
 
     [GeneratedRegex("^[A-Za-z0-9_.:-]{1,64}$")]

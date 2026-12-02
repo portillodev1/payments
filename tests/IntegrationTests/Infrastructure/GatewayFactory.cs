@@ -13,9 +13,11 @@ namespace IntegrationTests.Infrastructure;
 /// Gateway.Host real apontando para os containers do <see cref="IntegrationFixture"/>, com migrations no startup.
 /// Com <c>backgroundWorkers=false</c> os outbox publishers e consumers Kafka não sobem: a API fica isolada do fluxo
 /// assíncrono (use um banco próprio para isso, senão o publisher de outra instância publica as linhas).
-/// O adquirente é sempre o <see cref="FakeAcquirerClient"/>.
+/// O adquirente é sempre o <see cref="FakeAcquirerClient"/>. <paramref name="redisConnectionString"/> troca o Redis do
+/// fixture (por exemplo, por uma porta fechada para simular o Redis fora).
 /// </summary>
-public sealed class GatewayFactory(IntegrationFixture fixture, string database, bool backgroundWorkers)
+public sealed class GatewayFactory(
+    IntegrationFixture fixture, string database, bool backgroundWorkers, string? redisConnectionString = null)
     : WebApplicationFactory<Program>
 {
     /// <summary>Valor de <c>Admin:ApiKey</c> nos testes.</summary>
@@ -30,7 +32,7 @@ public sealed class GatewayFactory(IntegrationFixture fixture, string database, 
     {
         builder.UseSetting("ConnectionStrings:Gateway", fixture.ConnectionString(database));
         builder.UseSetting("Kafka:BootstrapServers", fixture.KafkaBootstrapServers);
-        builder.UseSetting("Redis:ConnectionString", fixture.RedisConnectionString);
+        builder.UseSetting("Redis:ConnectionString", redisConnectionString ?? fixture.RedisConnectionString);
         builder.UseSetting("Database:MigrateOnStartup", "true");
         builder.UseSetting("Admin:ApiKey", AdminApiKey);
         for (var level = 0; level < 3; level++)
