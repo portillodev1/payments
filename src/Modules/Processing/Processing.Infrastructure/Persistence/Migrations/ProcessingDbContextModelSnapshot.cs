@@ -171,7 +171,7 @@ namespace Processing.Infrastructure.Persistence.Migrations
                         .HasColumnType("character varying(100)")
                         .HasColumnName("acquirer_transaction_id");
 
-                    b.Property<DateTimeOffset?>("CompletedAt")
+                    b.Property<DateTimeOffset>("CompletedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("completed_at");
 
@@ -200,7 +200,10 @@ namespace Processing.Infrastructure.Persistence.Migrations
                     b.HasIndex("PaymentId")
                         .HasDatabaseName("ix_payment_attempts_payment_id");
 
-                    b.ToTable("payment_attempts", "processing");
+                    b.ToTable("payment_attempts", "processing", t =>
+                        {
+                            t.HasCheckConstraint("ck_payment_attempts_status", "status IN ('Approved', 'Declined')");
+                        });
                 });
 #pragma warning restore 612, 618
         }

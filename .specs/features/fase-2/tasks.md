@@ -316,7 +316,7 @@ T18 → T19 → T20 → T21 → T22
 
 ---
 
-### T12: completed_at obrigatório
+### T12: completed_at obrigatório ✅
 
 **What**: Migration no Processing: `completed_at NOT NULL` e check `status in ('Approved','Declined')`; configuração EF alinhada.
 **Where**: `src/Modules/Processing/Processing.Infrastructure/Persistence/PaymentAttemptConfiguration.cs`
@@ -326,8 +326,8 @@ T18 → T19 → T20 → T21 → T22
 
 **Done when**:
 
-- [ ] Teste de persistência: insert com `completed_at` nulo ou status `Started` falha no banco
-- [ ] Gate check passes: `scripts/verify.sh full`
+- [x] Teste de persistência: insert com `completed_at` nulo ou status `Started` falha no banco
+- [x] Gate check passes: `scripts/verify.sh full`
 
 **Tests**: integration
 **Gate**: full
