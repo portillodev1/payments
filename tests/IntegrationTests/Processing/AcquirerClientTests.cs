@@ -28,6 +28,56 @@ public sealed class AcquirerClientTests
         Assert.Equal("tok_approved", body.RootElement.GetProperty("cardToken").GetString());
     }
 
+    // AQI-01
+    [Fact]
+    public async Task Envia_o_paymentId_como_Idempotency_Key()
+    {
+        var handler = new FakeAcquirerHandler(HttpStatusCode.OK, """{"status":"approved","transactionId":"acq_1"}""");
+
+        await Client(handler).AuthorizeAsync(PaymentId, 15990, "tok_approved", CancellationToken.None);
+
+        Assert.Equal(PaymentId.ToString(), handler.IdempotencyKey);
+    }
+
+    // STK-03 (lado do adquirente): reconsulta de aprovação guardada
+    [Fact]
+    public async Task Consulta_200_approved_vira_resultado_aprovado()
+    {
+        var handler = new FakeAcquirerHandler(HttpStatusCode.OK, """{"status":"approved","transactionId":"acq_abc"}""");
+
+        var result = await Client(handler).GetAuthorizationAsync(PaymentId, CancellationToken.None);
+
+        Assert.Equal(HttpMethod.Get, handler.Method);
+        Assert.Equal($"http://acquirer.test/authorizations/{PaymentId}", handler.Uri?.ToString());
+        Assert.NotNull(result);
+        Assert.True(result.Approved);
+        Assert.Equal("acq_abc", result.TransactionId);
+    }
+
+    // STK-03 (lado do adquirente): reconsulta de recusa guardada
+    [Fact]
+    public async Task Consulta_200_declined_vira_resultado_recusado()
+    {
+        var handler = new FakeAcquirerHandler(HttpStatusCode.OK, """{"status":"declined","reason":"insufficient_funds"}""");
+
+        var result = await Client(handler).GetAuthorizationAsync(PaymentId, CancellationToken.None);
+
+        Assert.NotNull(result);
+        Assert.False(result.Approved);
+        Assert.Equal("insufficient_funds", result.Reason);
+    }
+
+    // STK-04 (lado do adquirente)
+    [Fact]
+    public async Task Consulta_404_devolve_null()
+    {
+        var handler = new FakeAcquirerHandler(HttpStatusCode.NotFound, "");
+
+        var result = await Client(handler).GetAuthorizationAsync(PaymentId, CancellationToken.None);
+
+        Assert.Null(result);
+    }
+
     // PRC-02 (lado do adquirente)
     [Fact]
     public async Task Resposta_approved_vira_resultado_aprovado_com_a_transacao()
@@ -94,10 +144,13 @@ public sealed class AcquirerClientTests
 
         public string? Body { get; private set; }
 
+        public string? IdempotencyKey { get; private set; }
+
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             Method = request.Method;
             Uri = request.RequestUri;
+            IdempotencyKey = request.Headers.TryGetValues("Idempotency-Key", out var keys) ? keys.Single() : null;
             Body = request.Content is null ? null : await request.Content.ReadAsStringAsync(cancellationToken);
             return new HttpResponseMessage(status) { Content = new StringContent(json, Encoding.UTF8, "application/json") };
         }
