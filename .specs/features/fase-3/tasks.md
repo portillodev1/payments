@@ -245,7 +245,7 @@ T14 → T15 → T16 → T17 → T18
 
 ---
 
-### T7: Bootstrap — OIDC e papel de deploy
+### T7: Bootstrap — OIDC e papel de deploy ✅
 
 **What**: OIDC provider do GitHub e papel `gateway-deploy` com trust restrito (TFB-05) e policy por serviço sem `*`/`*` (TFB-06), IAM limitado a roles com path `/gateway/`; outputs `deploy_role_arn`, `state_bucket`, `ecr_repository_urls`.
 **Where**: `infra/terraform/bootstrap/github_oidc.tf`
@@ -260,8 +260,8 @@ T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Asserts: `aud` = `sts.amazonaws.com`; `sub` aceita exatamente os 2 valores da spec; nenhum statement com `Action` `*` e `Resource` `*`; sem anexo de `AdministratorAccess`
-- [ ] Gate check passes: `scripts/verify.sh infra`
+- [x] Asserts: `aud` = `sts.amazonaws.com`; `sub` aceita exatamente os 2 valores da spec; nenhum statement com `Action` `*` e `Resource` `*`; sem anexo de `AdministratorAccess`
+- [x] Gate check passes: `scripts/verify.sh infra`
 
 **Tests**: terraform test
 **Gate**: infra
