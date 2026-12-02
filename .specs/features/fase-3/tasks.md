@@ -500,7 +500,7 @@ T14 → T15 → T16 → T17 → T18
 
 ---
 
-### T17: Guia da conta AWS
+### T17: Guia da conta AWS ✅
 
 **What**: `docs/aws-setup.md`: MFA no root, admin com MFA, budget, aplicar o bootstrap, configurar `AWS_DEPLOY_ROLE_ARN`, `TF_STATE_BUCKET`, `ECR_REGISTRY` e environment `demo` no GitHub, primeiro deploy, custos e liga/desliga.
 **Where**: `docs/aws-setup.md`
@@ -515,8 +515,8 @@ T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Passos na ordem do ACC-03; cada comando copiável; nenhum valor de conta real
-- [ ] Gate check passes: `scripts/verify.sh quick`
+- [x] Passos na ordem do ACC-03; cada comando copiável; nenhum valor de conta real
+- [x] Gate check passes: `scripts/verify.sh quick`
 
 **Tests**: none
 **Gate**: quick
