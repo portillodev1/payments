@@ -17,7 +17,10 @@ public static class MessagingServiceCollectionExtensions
     public static IServiceCollection AddKafkaMessaging(this IServiceCollection services, IConfiguration configuration)
     {
         services.Configure<KafkaOptions>(configuration.GetSection(KafkaOptions.SectionName));
-        services.Configure<RetryOptions>(configuration.GetSection(RetryOptions.SectionName));
+        services.AddOptions<RetryOptions>()
+            .Bind(configuration.GetSection(RetryOptions.SectionName))
+            .Validate(o => o.IsValid(), $"{RetryOptions.SectionName}:Delays precisa de {FailureTopics.MaxRetryLevel} atrasos, cada um em [0, 300 s).")
+            .ValidateOnStart();
         services.TryAddSingleton(TimeProvider.System);
         services.TryAddSingleton<IntegrationEventDispatcher>();
         services.TryAddSingleton<IProducer<string, string>>(sp =>
@@ -43,21 +46,31 @@ public static class MessagingServiceCollectionExtensions
     }
 
     /// <summary>
-    /// Registra o consumer (BackgroundService) do módulo: consumer group = <paramref name="module"/>, tópicos
-    /// originais, inbox em <c>inbox_messages</c> do <typeparamref name="TDbContext"/> do módulo e roteamento das
-    /// falhas para <c>&lt;módulo&gt;.retry.1</c> / <c>&lt;módulo&gt;.dlq</c>.
+    /// Registra os consumers (BackgroundService) do módulo, todos com inbox em <c>inbox_messages</c> do
+    /// <typeparamref name="TDbContext"/>: o principal (grupo <paramref name="module"/>, tópicos originais) e um por
+    /// <c>&lt;módulo&gt;.retry.N</c> (grupo <c>&lt;módulo&gt;.retry</c>). Falhas seguem para o próximo nível ou para
+    /// <c>&lt;módulo&gt;.dlq</c>.
     /// </summary>
     public static IServiceCollection AddKafkaConsumer<TDbContext>(this IServiceCollection services, string module, params string[] topics)
         where TDbContext : DbContext
     {
-        // AddSingleton (não AddHostedService) para não deduplicar quando há um consumer por módulo.
+        AddWorker<TDbContext>(services, module, module, topics, level: 0);
+        for (var level = 1; level <= FailureTopics.MaxRetryLevel; level++)
+            AddWorker<TDbContext>(services, module, $"{module}.retry", [FailureTopics.Retry(module, level)], level);
+        return services;
+    }
+
+    private static void AddWorker<TDbContext>(IServiceCollection services, string module, string groupId, string[] topics, int level)
+        where TDbContext : DbContext
+    {
+        // AddSingleton (não AddHostedService) para não deduplicar quando há vários consumers.
         services.AddSingleton<IHostedService>(sp => ActivatorUtilities.CreateInstance<KafkaConsumerWorker>(
             sp,
-            module,
+            groupId,
             (IReadOnlyCollection<string>)topics,
+            level,
             (IMessageProcessor)ActivatorUtilities.CreateInstance<MessageProcessor<TDbContext>>(sp),
             ActivatorUtilities.CreateInstance<FailureRouter>(sp, module)));
-        return services;
     }
 
     /// <summary>Liga o evento (pelo header <c>event-type</c> = nome do tipo) ao handler, resolvido por escopo.</summary>

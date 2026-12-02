@@ -47,7 +47,6 @@ public sealed class KafkaConsumerTests(IntegrationFixture fixture)
     public async Task Falha_ao_publicar_no_retry_entrega_a_mesma_mensagem_de_novo_e_o_offset_so_avanca_depois_da_publicacao()
     {
         var (topic, group, evt) = await PublishAsync();
-        await fixture.CreateFailureTopicsAsync(group);
         var probe = new HandlerProbe { FailuresRemaining = int.MaxValue };
         var (producer, control) = FlakyProducer.Create(fixture.KafkaBootstrapServers);
         control.Failing = true;
@@ -90,7 +89,9 @@ public sealed class KafkaConsumerTests(IntegrationFixture fixture)
                 { "event-type", Encoding.UTF8.GetBytes(outbox.Type) },
             },
         });
-        return (topic, $"test-group-{Guid.NewGuid():N}", evt);
+        var group = $"test-group-{Guid.NewGuid():N}";
+        await fixture.CreateFailureTopicsAsync(group);
+        return (topic, group, evt);
     }
 
     private IHost BuildHost(string topic, string group, HandlerProbe probe, IProducer<string, string>? producer = null)
