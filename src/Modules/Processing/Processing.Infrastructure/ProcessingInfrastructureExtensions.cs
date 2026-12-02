@@ -1,5 +1,7 @@
 using BuildingBlocks.Messaging;
+using BuildingBlocks.Messaging.DeadLetters;
 using BuildingBlocks.Persistence;
+using Microsoft.AspNetCore.Routing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -31,4 +33,8 @@ public static class ProcessingInfrastructureExtensions
     /// <summary>Consumer Kafka do módulo (grupo <paramref name="module"/>) com a inbox no schema <c>processing</c>.</summary>
     public static IServiceCollection AddProcessingConsumer(this IServiceCollection services, string module, params string[] topics) =>
         services.AddKafkaConsumer<ProcessingDbContext>(module, topics);
+
+    /// <summary>Admin da DLQ do módulo (<c>/admin/{module}/dead-letters</c>) sobre <c>processing.dead_letters</c>.</summary>
+    public static IEndpointRouteBuilder MapProcessingDeadLetterAdmin(this IEndpointRouteBuilder endpoints, string module) =>
+        endpoints.MapDeadLetterAdmin<ProcessingDbContext>(module);
 }

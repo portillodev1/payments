@@ -232,7 +232,7 @@ T18 → T19 → T20 → T21 → T22
 
 ---
 
-### T8: Admin de DLQ
+### T8: Admin de DLQ ✅
 
 **What**: `UseAdminApiKey()` (middleware `/admin`, `FixedTimeEquals`), `MapDeadLetterAdmin<TDbContext>(module)` com `GET` e `POST .../reprocess`, chamado pelos dois módulos; `Admin:ApiKey` em `appsettings.Development.json`.
 **Where**: `src/BuildingBlocks/BuildingBlocks.Messaging/DeadLetters/DeadLetterAdminEndpoints.cs`
@@ -242,11 +242,11 @@ T18 → T19 → T20 → T21 → T22
 
 **Done when**:
 
-- [ ] Sem/errada `X-Admin-Key` → 401; sem `Admin:ApiKey` configurada → 401 (DLQ-01, DLQ-02)
-- [ ] `GET` lista ordem decrescente, máx. 100 (DLQ-04)
-- [ ] `reprocess` publica em `retry.1` com `attempt=0`, marca `Reprocessed`, 202 (DLQ-05); handler corrigido leva ao efeito esperado
-- [ ] 404 id inexistente, 409 já reprocessado, 404 módulo desconhecido (DLQ-06..08)
-- [ ] Gate check passes: `scripts/verify.sh full`
+- [x] Sem/errada `X-Admin-Key` → 401; sem `Admin:ApiKey` configurada → 401 (DLQ-01, DLQ-02)
+- [x] `GET` lista ordem decrescente, máx. 100 (DLQ-04)
+- [x] `reprocess` publica em `retry.1` com `attempt=0`, marca `Reprocessed`, 202 (DLQ-05); handler corrigido leva ao efeito esperado
+- [x] 404 id inexistente, 409 já reprocessado, 404 módulo desconhecido (DLQ-06..08)
+- [x] Gate check passes: `scripts/verify.sh full`
 
 **Tests**: integration
 **Gate**: full

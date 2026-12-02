@@ -123,7 +123,10 @@ public sealed class IntegrationFixture : IAsyncLifetime
     }
 
     /// <summary>Lê a primeira mensagem do tópico (desde o início) com um grupo descartável.</summary>
-    public ConsumeResult<string, string> ConsumeFirst(string topic, TimeSpan timeout)
+    public ConsumeResult<string, string> ConsumeFirst(string topic, TimeSpan timeout) => ConsumeFirstWhere(topic, _ => true, timeout);
+
+    /// <summary>Lê o tópico desde o início até achar uma mensagem que satisfaça <paramref name="match"/>.</summary>
+    public ConsumeResult<string, string> ConsumeFirstWhere(string topic, Func<Message<string, string>, bool> match, TimeSpan timeout)
     {
         using var consumer = new ConsumerBuilder<string, string>(new ConsumerConfig
         {
@@ -139,7 +142,7 @@ public sealed class IntegrationFixture : IAsyncLifetime
             while (DateTime.UtcNow < deadline)
             {
                 var result = consumer.Consume(TimeSpan.FromMilliseconds(500));
-                if (result is { IsPartitionEOF: false, Message: not null })
+                if (result is { IsPartitionEOF: false, Message: not null } && match(result.Message))
                     return result;
             }
         }
@@ -148,7 +151,7 @@ public sealed class IntegrationFixture : IAsyncLifetime
             consumer.Close();
         }
 
-        throw new TimeoutException($"Nenhuma mensagem em '{topic}' em {timeout.TotalSeconds}s.");
+        throw new TimeoutException($"Nenhuma mensagem compatível em '{topic}' em {timeout.TotalSeconds}s.");
     }
 
     /// <summary>Offset confirmado pelo grupo na partição do tópico, ou nulo se ainda não houve commit.</summary>

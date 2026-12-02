@@ -22,7 +22,5 @@ public sealed class ProcessingModule : IModule
         services.AddProcessingConsumer(ConsumerGroup, PaymentsTopics.PaymentRequested);
     }
 
-    public void MapEndpoints(IEndpointRouteBuilder endpoints)
-    {
-    }
+    public void MapEndpoints(IEndpointRouteBuilder endpoints) => endpoints.MapProcessingDeadLetterAdmin(ConsumerGroup);
 }

@@ -1,5 +1,7 @@
 using BuildingBlocks.Messaging;
+using BuildingBlocks.Messaging.DeadLetters;
 using BuildingBlocks.Persistence;
+using Microsoft.AspNetCore.Routing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -29,4 +31,8 @@ public static class PaymentsInfrastructureExtensions
     /// <summary>Consumer Kafka do módulo (grupo <paramref name="module"/>) com a inbox no schema <c>payments</c>.</summary>
     public static IServiceCollection AddPaymentsConsumer(this IServiceCollection services, string module, params string[] topics) =>
         services.AddKafkaConsumer<PaymentsDbContext>(module, topics);
+
+    /// <summary>Admin da DLQ do módulo (<c>/admin/{module}/dead-letters</c>) sobre <c>payments.dead_letters</c>.</summary>
+    public static IEndpointRouteBuilder MapPaymentsDeadLetterAdmin(this IEndpointRouteBuilder endpoints, string module) =>
+        endpoints.MapDeadLetterAdmin<PaymentsDbContext>(module);
 }
