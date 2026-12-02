@@ -110,8 +110,10 @@ run "kafka_kraft_da_versao_do_compose_registrado_no_cloud_map" {
   command = apply
 
   assert {
-    condition     = jsondecode(aws_ecs_task_definition.kafka.container_definitions)[0].image == "apache/kafka:4.4.0"
-    error_message = "TFD-03: o Kafka precisa da imagem apache/kafka:4.4.0 (mesma do docker-compose.yml)."
+    condition = toset([for m in regexall("image:\\s*(apache/kafka:\\S+)", file("${path.module}/../../../docker-compose.yml")) : m[0]]) == toset([
+      jsondecode(aws_ecs_task_definition.kafka.container_definitions)[0].image,
+    ])
+    error_message = "TFD-03: o Kafka precisa da mesma imagem apache/kafka do docker-compose.yml."
   }
 
   assert {
@@ -162,8 +164,10 @@ run "redis_da_versao_do_compose_registrado_e_6379_so_do_host" {
   command = apply
 
   assert {
-    condition     = jsondecode(aws_ecs_task_definition.redis.container_definitions)[0].image == "redis:7.4.8"
-    error_message = "TFD-05: o Redis precisa da imagem redis:7.4.8 (mesma do docker-compose.yml)."
+    condition = toset([for m in regexall("image:\\s*(redis:\\S+)", file("${path.module}/../../../docker-compose.yml")) : m[0]]) == toset([
+      jsondecode(aws_ecs_task_definition.redis.container_definitions)[0].image,
+    ])
+    error_message = "TFD-05: o Redis precisa da mesma imagem redis do docker-compose.yml."
   }
 
   assert {
