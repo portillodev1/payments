@@ -311,7 +311,7 @@ param numa DLQ visível. Fonte: `~/career-ops/projects/gateway-de-pagamentos/doc
 | INB-01 | P1: Inbox | T4 | Implementing |
 | INB-02 | P1: Inbox | T4 | Implementing |
 | INB-03 | P1: Inbox | T4 | Implementing |
-| INB-04 | P1: Inbox | - | Pending |
+| INB-04 | P1: Inbox | T5 | Implementing |
 | INB-05 | P1: Inbox | T4 | Implementing |
 | AQI-01 | P1: Idempotência no adquirente | - | Pending |
 | AQI-02 | P1: Idempotência no adquirente | - | Pending |
@@ -325,14 +325,14 @@ param numa DLQ visível. Fonte: `~/career-ops/projects/gateway-de-pagamentos/doc
 | RSL-04 | P1: Resiliência HTTP | - | Pending |
 | RSL-05 | P1: Resiliência HTTP | - | Pending |
 | RSL-06 | P1: Resiliência HTTP | - | Pending |
-| RTY-01 | P1: Retry topics | - | Pending |
+| RTY-01 | P1: Retry topics | T5 | Implementing |
 | RTY-02 | P1: Retry topics | - | Pending |
 | RTY-03 | P1: Retry topics | - | Pending |
 | RTY-04 | P1: Retry topics | - | Pending |
-| RTY-05 | P1: Retry topics | - | Pending |
-| RTY-06 | P1: Retry topics | - | Pending |
-| RTY-07 | P1: Retry topics | - | Pending |
-| RTY-08 | P1: Retry topics | - | Pending |
+| RTY-05 | P1: Retry topics | T5 | Implementing |
+| RTY-06 | P1: Retry topics | T5 | Implementing |
+| RTY-07 | P1: Retry topics | T5 | Implementing |
+| RTY-08 | P1: Retry topics | T5 | Implementing |
 | RTY-09 | P1: Retry topics | T2, T3 | Implementing |
 | DLQ-01 | P1: DLQ e admin | - | Pending |
 | DLQ-02 | P1: DLQ e admin | - | Pending |

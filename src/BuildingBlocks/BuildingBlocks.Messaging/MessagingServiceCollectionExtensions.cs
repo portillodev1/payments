@@ -17,6 +17,7 @@ public static class MessagingServiceCollectionExtensions
     public static IServiceCollection AddKafkaMessaging(this IServiceCollection services, IConfiguration configuration)
     {
         services.Configure<KafkaOptions>(configuration.GetSection(KafkaOptions.SectionName));
+        services.Configure<RetryOptions>(configuration.GetSection(RetryOptions.SectionName));
         services.TryAddSingleton(TimeProvider.System);
         services.TryAddSingleton<IntegrationEventDispatcher>();
         services.TryAddSingleton<IProducer<string, string>>(sp =>
@@ -43,7 +44,8 @@ public static class MessagingServiceCollectionExtensions
 
     /// <summary>
     /// Registra o consumer (BackgroundService) do módulo: consumer group = <paramref name="module"/>, tópicos
-    /// originais, e inbox em <c>inbox_messages</c> do <typeparamref name="TDbContext"/> do módulo.
+    /// originais, inbox em <c>inbox_messages</c> do <typeparamref name="TDbContext"/> do módulo e roteamento das
+    /// falhas para <c>&lt;módulo&gt;.retry.1</c> / <c>&lt;módulo&gt;.dlq</c>.
     /// </summary>
     public static IServiceCollection AddKafkaConsumer<TDbContext>(this IServiceCollection services, string module, params string[] topics)
         where TDbContext : DbContext
@@ -53,7 +55,8 @@ public static class MessagingServiceCollectionExtensions
             sp,
             module,
             (IReadOnlyCollection<string>)topics,
-            (IMessageProcessor)ActivatorUtilities.CreateInstance<MessageProcessor<TDbContext>>(sp)));
+            (IMessageProcessor)ActivatorUtilities.CreateInstance<MessageProcessor<TDbContext>>(sp),
+            ActivatorUtilities.CreateInstance<FailureRouter>(sp, module)));
         return services;
     }
 
