@@ -1,0 +1,101 @@
+# CD do ambiente demo, chamado pelo ci.yml depois de verify + infra verdes num push na main.
+# Login só por OIDC no papel gateway-deploy (CD-02); sem access key guardada no GitHub.
+# Variáveis do repositório: AWS_DEPLOY_ROLE_ARN, TF_STATE_BUCKET e ECR_REGISTRY (ver docs/aws-setup.md).
+# Ordem: imagens ARM64 com tag = SHA → terraform apply → migrate → serviços estáveis → smoke /health.
+name: deploy
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy:
+    name: deploy demo
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    environment: demo
+    # CD-07: um deploy por vez; o que está rodando nunca é cancelado.
+    concurrency:
+      group: deploy-demo
+      cancel-in-progress: false
+    env:
+      AWS_REGION: us-east-1
+      ECR_REGISTRY: ${{ vars.ECR_REGISTRY }}
+      TF_STATE_BUCKET: ${{ vars.TF_STATE_BUCKET }}
+      IMAGE_TAG: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          role-session-name: gateway-deploy-${{ github.run_id }}
+          aws-region: us-east-1
+
+      - uses: aws-actions/amazon-ecr-login@7290e214a610b32bc0eef81748948b6d466a8783 # v2.2.0
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      # CD-01: as tasks rodam em ARM64; o runner ARM constrói nativo. ECR imutável: tag = SHA do commit.
+      - name: Imagem gateway-host
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: src/Gateway.Host/Dockerfile
+          platforms: linux/arm64
+          push: true
+          tags: ${{ vars.ECR_REGISTRY }}/gateway-host:${{ github.sha }}
+
+      - name: Imagem acquirer-simulator
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: src/Acquirer.Simulator/Dockerfile
+          platforms: linux/arm64
+          push: true
+          tags: ${{ vars.ECR_REGISTRY }}/acquirer-simulator:${{ github.sha }}
+
+      # Sem o wrapper: os scripts leem 'terraform output -json' puro.
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: 1.17.3
+          terraform_wrapper: false
+
+      - name: terraform init
+        run: terraform -chdir=infra/terraform/env init -input=false -backend-config="bucket=$TF_STATE_BUCKET"
+
+      # CD-03
+      - name: terraform apply
+        run: >-
+          terraform -chdir=infra/terraform/env apply -input=false -auto-approve
+          -var "image_tag=$IMAGE_TAG" -var "ecr_registry=$ECR_REGISTRY"
+
+      # CD-04/CD-05: migrations + tópicos antes de esperar os serviços; exit ≠ 0 do container falha o job.
+      - name: migrate
+        run: scripts/aws-migrate.sh
+
+      - name: Serviços estáveis
+        run: |
+          outputs="$(terraform -chdir=infra/terraform/env output -json)"
+          cluster="$(jq -r .cluster_name.value <<<"$outputs")"
+          mapfile -t services < <(jq -r '.service_names.value[]' <<<"$outputs")
+          aws ecs wait services-stable --cluster "$cluster" --services "${services[@]}"
+
+      # CD-06: 5 tentativas, 10 s entre elas.
+      - name: Smoke GET /health
+        run: |
+          alb_url="$(terraform -chdir=infra/terraform/env output -raw alb_url)"
+          for attempt in 1 2 3 4 5; do
+            if curl -fsS "$alb_url/health"; then
+              echo; echo "health 200 na tentativa $attempt: $alb_url"
+              exit 0
+            fi
+            if (( attempt < 5 )); then sleep 10; fi
+          done
+          echo "::error::GET $alb_url/health não respondeu 200 em 5 tentativas."
+          exit 1

@@ -90,6 +90,12 @@ if [[ "$mode" == "infra" ]]; then
   docker run --rm -v "$PWD:/repo" -w /repo "$ACTIONLINT_IMAGE" \
     || fail infra:actionlint "corrija os erros do actionlint acima em .github/workflows."
 
+  # CD-02: login na AWS só por OIDC; nenhum workflow usa access key.
+  step "workflows sem access key"
+  if grep -rnE 'AWS_ACCESS_KEY_ID|AWS_SECRET_ACCESS_KEY' .github; then
+    fail infra:access-key "remova a access key dos workflows acima; o deploy assume o papel gateway-deploy por OIDC (role-to-assume)."
+  fi
+
   # OPS-05: subcomando inválido ou ausente → uso + exit 2, sem chamar aws nem terraform (stubs no PATH denunciam).
   step "aws-env.sh com subcomando inválido"
   for tool in aws terraform; do
