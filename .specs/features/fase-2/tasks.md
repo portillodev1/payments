@@ -274,7 +274,7 @@ T18 → T19 → T20 → T21 → T22
 
 ---
 
-### T10: AcquirerClient com chave e consulta
+### T10: AcquirerClient com chave e consulta ✅
 
 **What**: Header `Idempotency-Key: <PaymentId>` no `POST`; `GetAuthorizationAsync` (200 → resultado, 404 → `null`); `FakeAcquirerClient` atualizado.
 **Where**: `src/Modules/Processing/Processing.Infrastructure/Acquirer/AcquirerClient.cs`
@@ -284,9 +284,9 @@ T18 → T19 → T20 → T21 → T22
 
 **Done when**:
 
-- [ ] Teste confere o header com o `PaymentId` (AQI-01)
-- [ ] `GetAuthorizationAsync` testado para 200 approved, 200 declined e 404
-- [ ] Gate check passes: `scripts/verify.sh full`
+- [x] Teste confere o header com o `PaymentId` (AQI-01)
+- [x] `GetAuthorizationAsync` testado para 200 approved, 200 declined e 404
+- [x] Gate check passes: `scripts/verify.sh full`
 
 **Tests**: integration
 **Gate**: full
