@@ -254,7 +254,7 @@ T18 → T19 → T20 → T21 → T22
 
 ---
 
-### T9: Simulador idempotente
+### T9: Simulador idempotente ✅
 
 **What**: `AuthorizationStore` por `Idempotency-Key`, replay com `Idempotent-Replayed: true`, 503 não guardado, `tok_flaky` (`Simulator:FlakyFailures`, padrão 2), `GET /authorizations/{paymentId}`.
 **Where**: `src/Acquirer.Simulator/Program.cs`
@@ -264,9 +264,9 @@ T18 → T19 → T20 → T21 → T22
 
 **Done when**:
 
-- [ ] Um teste por AQI-02..06 com os valores da spec
-- [ ] Testes ACQ da fase 1 continuam verdes
-- [ ] Gate check passes: `scripts/verify.sh quick`
+- [x] Um teste por AQI-02..06 com os valores da spec
+- [x] Testes ACQ da fase 1 continuam verdes
+- [x] Gate check passes: `scripts/verify.sh quick`
 
 **Tests**: integration
 **Gate**: quick

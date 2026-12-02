@@ -314,11 +314,11 @@ param numa DLQ visível. Fonte: `~/career-ops/projects/gateway-de-pagamentos/doc
 | INB-04 | P1: Inbox | T5 | Implementing |
 | INB-05 | P1: Inbox | T4 | Implementing |
 | AQI-01 | P1: Idempotência no adquirente | - | Pending |
-| AQI-02 | P1: Idempotência no adquirente | - | Pending |
-| AQI-03 | P1: Idempotência no adquirente | - | Pending |
-| AQI-04 | P1: Idempotência no adquirente | - | Pending |
-| AQI-05 | P1: Idempotência no adquirente | - | Pending |
-| AQI-06 | P1: Idempotência no adquirente | - | Pending |
+| AQI-02 | P1: Idempotência no adquirente | T9 | Implementing |
+| AQI-03 | P1: Idempotência no adquirente | T9 | Implementing |
+| AQI-04 | P1: Idempotência no adquirente | T9 | Implementing |
+| AQI-05 | P1: Idempotência no adquirente | T9 | Implementing |
+| AQI-06 | P1: Idempotência no adquirente | T9 | Implementing |
 | RSL-01 | P1: Resiliência HTTP | - | Pending |
 | RSL-02 | P1: Resiliência HTTP | - | Pending |
 | RSL-03 | P1: Resiliência HTTP | - | Pending |
