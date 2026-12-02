@@ -19,3 +19,9 @@ variable "monthly_budget_usd" {
   type        = number
   default     = 30
 }
+
+variable "github_repository" {
+  description = "Repositório GitHub (dono/nome) autorizado a assumir o papel de deploy."
+  type        = string
+  default     = "portillodev1/payments"
+}
