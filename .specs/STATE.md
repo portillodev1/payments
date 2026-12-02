@@ -16,8 +16,9 @@
 
 ## Handoff
 
-- **Feature:** fase-2 (confiabilidade) — concluída; T1–T22 + 3 fixes de teste; Verifier PASS na iteração 1 (65/65 requisitos, 179 testes, 15/17 mutantes mortos, M15 aceito)
-- **Branch:** `feat/fase-2` (a partir da `main` em `ecd4223`, tag `v0.1.0`)
-- **Próximo passo:** push + PR; depois do merge, tag `v0.2.0` na `main` e limpeza do `tasks.md`
-- **Pendências menores (validation.md):** teste INB-05 poderia afirmar zero dead letters (mataria M15); os 3 níveis de retry dividem o grupo `<módulo>.retry` (rebalance pode esperar até 120 s); varredura de presos sem lock de linha
+- **Feature:** fase-3 (nuvem) — T1–T18 concluídas, um commit por task; Verifier ainda não rodou
+- **Branch:** `feat/fase-3`
+- **Próximo passo:** Verifier independente da fase 3 (spec-anchored + sensor de discriminação); depois push + PR (com aprovação do dono)
+- **Depois do merge:** o dono faz o primeiro deploy seguindo `docs/aws-setup.md` (MFA, admin, bootstrap, variáveis do GitHub); nenhum recurso AWS foi criado nesta branch
+- **Gates:** `scripts/verify.sh quick`, `full` e `infra` verdes no fim da T18
 - **Bloqueios:** nenhum

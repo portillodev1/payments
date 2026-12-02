@@ -135,9 +135,38 @@ Processing pergunta ao adquirente (`GET /authorizations/{paymentId}`) e republic
 `PaymentAuthorized`/`PaymentDeclined`. Se o adquirente não conhece o pagamento, nada é publicado (só um warning no
 log) e ele segue `Pending`.
 
+## Na AWS (fase 3)
+
+Ambiente `demo` em `us-east-1`, descrito em Terraform e publicado pelo GitHub Actions. Sem NAT e sem MSK, para caber
+numa conta pessoal.
+
+```
+internet → ALB :80 → ECS Fargate (ARM64)
+                       Host :8080 ──→ RDS PostgreSQL 17 (db.t4g.micro, subnet privada)
+                         ├──→ simulator.gateway.local:8080 (Acquirer.Simulator)
+                         ├──→ kafka.gateway.local:9092 (um broker KRaft, efêmero)
+                         └──→ redis.gateway.local:6379
+                     task avulsa gateway-migrate (migrations + tópicos) antes de cada deploy
+```
+
+- **Rede:** VPC com 2 subnets públicas (ALB e tasks, com IP público) e 2 privadas (só o RDS, sem rota para fora). Só o
+  ALB aceita tráfego de fora; cada componente aceita só o security group de quem o usa.
+- **Segredos:** connection string e `Admin:ApiKey` gerados pelo Terraform no Secrets Manager e injetados pelo campo
+  `secrets` da task definition.
+- **Terraform:** `infra/terraform/bootstrap` (bucket do state, ECR, papel OIDC `gateway-deploy`, orçamento de
+  US$ 30), aplicada uma vez pelo dono; `infra/terraform/env` (rede, RDS, ECS, ALB), aplicada pelo CD.
+- **CI/CD:** `.github/workflows/ci.yml` roda `verify.sh full` e `verify.sh infra` e procura pacotes vulneráveis em todo
+  PR. Num push na `main`, `deploy.yml` assume o papel por OIDC, publica as imagens com a tag do SHA, aplica o
+  Terraform, roda o migrate e confere `GET /health` no ALB.
+- **Custo:** `scripts/aws-env.sh down` desliga serviços e RDS fora das demos; `up` religa; `status` mostra o estado.
+- **Decisões:** [`docs/adr/`](docs/adr/) (por que o Kafka roda no ECS e não no MSK).
+
+Primeiro deploy, passo a passo (MFA, admin, bootstrap, variáveis do GitHub, custos): [`docs/aws-setup.md`](docs/aws-setup.md).
+
 ## Verificação
 
 ```bash
 scripts/verify.sh quick   # build, formatação, testes de domínio, arquitetura e simulador
 scripts/verify.sh full    # + testes de integração com Testcontainers (exige Docker)
+scripts/verify.sh infra   # Terraform (fmt, validate, test, tflint), Dockerfiles e imagens, workflows e scripts (exige Docker)
 ```

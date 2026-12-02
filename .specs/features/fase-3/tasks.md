@@ -525,7 +525,7 @@ T14 → T15 → T16 → T17 → T18
 
 ---
 
-### T18: Harness e README da fase
+### T18: Harness e README da fase ✅
 
 **What**: `AGENTS.md` (mapa com `infra/`, comando `verify.sh infra`), `HARNESS.md` (sensores novos + steering log do appsettings), `README.md` (arquitetura na AWS e link para o guia), handoff no `STATE.md`.
 **Where**: `HARNESS.md`
@@ -540,8 +540,8 @@ T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `AGENTS.md` continua com menos de 100 linhas
-- [ ] Gate check passes: `scripts/verify.sh full && scripts/verify.sh infra`
+- [x] `AGENTS.md` continua com menos de 100 linhas
+- [x] Gate check passes: `scripts/verify.sh full && scripts/verify.sh infra`
 
 **Tests**: none
 **Gate**: quick

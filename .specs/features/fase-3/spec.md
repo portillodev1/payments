@@ -368,7 +368,7 @@ OIDC. Fonte: `~/career-ops/projects/gateway-de-pagamentos/docs/TASKS.md` (F3-01.
 | GATE-01 | P1: Gate e docs | T4, T6, T14, T15, T16 | Done |
 | GATE-02 | P1: Gate e docs | T4 | Done |
 | GATE-03 | P1: Gate e docs | T4 | Done |
-| GATE-04 | P1: Gate e docs | - | Pending |
+| GATE-04 | P1: Gate e docs | T18 | Done |
 | CFG-01 | P1: Configuração sem valores | T1 | Done |
 | CFG-02 | P1: Configuração sem valores | T1 | Done |
 | CFG-03 | P1: Configuração sem valores | T1 | Done |

@@ -17,6 +17,9 @@ executável (`Gateway.Host`) com módulos isolados que só se falam por eventos 
 | `src/BuildingBlocks/*` | Infra compartilhada sem regra de negócio (IModule, eventos, outbox, Kafka, EF) |
 | `src/Modules/<M>/<M>.{Contracts,Domain,Application,Infrastructure,Module}` | Um módulo |
 | `tests/*` | Domínio (unit), arquitetura e integração (Testcontainers) |
+| `infra/terraform/{bootstrap,env}` | AWS: `bootstrap` (state, ECR, OIDC, budget; aplicada uma vez pelo dono) e `env` (ambiente `demo`, aplicada pelo CD) |
+| `.github/workflows` | `ci.yml` (gates `full` + `infra` em todo PR) e `deploy.yml` (CD por OIDC na `main`) |
+| `docs/` | Para humanos: `aws-setup.md` (conta e primeiro deploy) e `adr/` |
 | `HARNESS.md` | Guias, sensores e eval gates deste repo |
 
 Plano do produto (fora do repo): `~/career-ops/projects/gateway-de-pagamentos/` (`ROADMAP.md`, `docs/TASKS.md`, `docs/fase-N.md`).
@@ -31,6 +34,8 @@ Plano do produto (fora do repo): `~/career-ops/projects/gateway-de-pagamentos/` 
 | Subir Postgres + Kafka + tópicos | `scripts/infra-up.sh` |
 | Gate rápido (build, format, unit, arquitetura) | `scripts/verify.sh quick` |
 | Gate completo (+ integração, exige Docker) | `scripts/verify.sh full` |
+| Gate de infra (Terraform, imagens, workflows, scripts; exige Docker) | `scripts/verify.sh infra` |
+| Ligar/desligar o ambiente AWS (só o dono, com credencial) | `scripts/aws-env.sh up\|down\|status` |
 | Corrigir formatação | `dotnet format Gateway.slnx` |
 | Nova migration | `dotnet ef migrations add <Nome> --context <Ctx> --project <Infra> --startup-project src/Gateway.Host --output-dir Persistence/Migrations` |
 
