@@ -352,7 +352,7 @@ param numa DLQ visível. Fonte: `~/career-ops/projects/gateway-de-pagamentos/doc
 | EVT-02 | P2: Linha do tempo | T15 | Implementing |
 | EVT-03 | P2: Linha do tempo | T15 | Implementing |
 | EVT-04 | P2: Linha do tempo | T15 | Implementing |
-| DUP-01 | P1: Provas | - | Pending |
+| DUP-01 | P1: Provas | T18 | Implementing |
 | CRS-01 | P1: Provas | - | Pending |
 | CRS-02 | P1: Provas | - | Pending |
 | FIX-01 | P1: Pendências e demo | T12 | Implementing |

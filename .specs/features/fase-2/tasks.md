@@ -439,7 +439,7 @@ T18 → T19 → T20 → T21 → T22
 
 ---
 
-### T18: Prova de duplicidade
+### T18: Prova de duplicidade ✅
 
 **What**: 20 `POST /payments` concorrentes com a mesma chave e payload.
 **Where**: `tests/IntegrationTests/Reliability/DuplicateRequestTests.cs`
@@ -449,8 +449,8 @@ T18 → T19 → T20 → T21 → T22
 
 **Done when**:
 
-- [ ] 1 pagamento, 1 `PaymentRequested` na outbox, respostas só 202 (mesmo id) ou 409, ≥ 1 × 202
-- [ ] Gate check passes: `scripts/verify.sh full`
+- [x] 1 pagamento, 1 `PaymentRequested` na outbox, respostas só 202 (mesmo id) ou 409, ≥ 1 × 202
+- [x] Gate check passes: `scripts/verify.sh full`
 
 **Tests**: integration
 **Gate**: full
