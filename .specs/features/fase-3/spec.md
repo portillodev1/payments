@@ -306,7 +306,7 @@ OIDC. Fonte: `~/career-ops/projects/gateway-de-pagamentos/docs/TASKS.md` (F3-01.
 | -------------- | ----- | ----- | ------ |
 | ACC-01 | P1: Conta e orçamento | T6 | Done |
 | ACC-02 | P1: Conta e orçamento | T6 | Done |
-| ACC-03 | P1: Conta e orçamento | - | Pending |
+| ACC-03 | P1: Conta e orçamento | T17 | Done |
 | ACC-04 | P1: Conta e orçamento | T6 | Done |
 | IMG-01 | P1: Imagens | T4 | Done |
 | IMG-02 | P1: Imagens | T4 | Done |
