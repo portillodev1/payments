@@ -41,29 +41,35 @@ public sealed class KafkaConsumerTests(IntegrationFixture fixture)
         }
     }
 
+    // RTY-05 (adaptado do teste de Seek da fase 1): falha do handler só segura a partição se a publicação no
+    // tópico de retry também falhar; aí a mesma mensagem volta e o offset só avança quando o roteamento dá certo.
     [Fact]
-    public async Task Handler_que_falha_recebe_a_mesma_mensagem_de_novo_e_o_offset_so_avanca_depois_do_sucesso()
+    public async Task Falha_ao_publicar_no_retry_entrega_a_mesma_mensagem_de_novo_e_o_offset_so_avanca_depois_da_publicacao()
     {
         var (topic, group, evt) = await PublishAsync();
-        var probe = new HandlerProbe { FailuresRemaining = 1 };
-        using var host = BuildHost(topic, group, probe);
+        await fixture.CreateFailureTopicsAsync(group);
+        var probe = new HandlerProbe { FailuresRemaining = int.MaxValue };
+        var (producer, control) = FlakyProducer.Create(fixture.KafkaBootstrapServers);
+        control.Failing = true;
+        using var host = BuildHost(topic, group, probe, producer);
 
         await host.StartAsync();
         try
         {
-            await Poll.UntilAsync(() => Task.FromResult(probe.Received.Count), c => c == 2, "segunda entrega da mesma mensagem");
+            await Poll.UntilAsync(() => Task.FromResult(probe.Received.Count), c => c >= 2, "segunda entrega da mesma mensagem");
             Assert.All(probe.Received, received => Assert.Equal(evt, received));
-            Assert.Null(await fixture.CommittedOffsetAsync(group, topic));   // a falha não confirmou nada
+            Assert.True(control.FailedCalls >= 1);
+            Assert.Null(await fixture.CommittedOffsetAsync(group, topic));   // o roteamento falhou: nada confirmado
 
-            probe.Release.SetResult();
+            control.Failing = false;
 
             var committed = await Poll.UntilAsync(() => fixture.CommittedOffsetAsync(group, topic), o => o is not null, "offset confirmado");
             Assert.Equal(1, committed);
-            Assert.Equal(2, probe.Received.Count);
+            var retried = fixture.ConsumeFirst(FailureTopics.Retry(group, 1), Poll.DefaultTimeout);
+            Assert.Equal(evt.EventId.ToString(), TestMessages.Header(retried.Message, "event-id"));
         }
         finally
         {
-            probe.Release.TrySetResult();
             await host.StopAsync();
         }
     }
@@ -87,7 +93,7 @@ public sealed class KafkaConsumerTests(IntegrationFixture fixture)
         return (topic, $"test-group-{Guid.NewGuid():N}", evt);
     }
 
-    private IHost BuildHost(string topic, string group, HandlerProbe probe)
+    private IHost BuildHost(string topic, string group, HandlerProbe probe, IProducer<string, string>? producer = null)
     {
         var builder = Host.CreateApplicationBuilder();
         builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?>
@@ -95,6 +101,8 @@ public sealed class KafkaConsumerTests(IntegrationFixture fixture)
             ["Kafka:BootstrapServers"] = fixture.KafkaBootstrapServers,
         });
         builder.Services.AddSingleton(probe);
+        if (producer is not null)
+            builder.Services.AddSingleton(producer);   // antes do AddKafkaMessaging, que só registra se não houver
         builder.Services.AddDbContext<TestConsumerDbContext>(o => o
             .UseNpgsql(fixture.ConnectionString(TestConsumerDbContext.DatabaseName))
             .UseSnakeCaseNamingConvention());

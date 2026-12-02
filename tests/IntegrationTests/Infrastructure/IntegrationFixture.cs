@@ -1,6 +1,7 @@
 using Confluent.Kafka;
 using Confluent.Kafka.Admin;
 using BuildingBlocks.Abstractions;
+using BuildingBlocks.Messaging.Consumer;
 using BuildingBlocks.Messaging.Outbox;
 using Npgsql;
 using Payments.Contracts;
@@ -88,6 +89,13 @@ public sealed class IntegrationFixture : IAsyncLifetime
         catch (CreateTopicsException ex) when (ex.Results.All(r => r.Error.Code == ErrorCode.TopicAlreadyExists))
         {
         }
+    }
+
+    /// <summary>Cria os tópicos de falha do módulo (retry.1..3 e dlq), como o kafka-init faz para payments/processing.</summary>
+    public async Task CreateFailureTopicsAsync(string module)
+    {
+        foreach (var topic in FailureTopics.All(module))
+            await CreateTopicAsync(topic);
     }
 
     public async Task<DeliveryResult<string, string>> ProduceAsync(string topic, Message<string, string> message)

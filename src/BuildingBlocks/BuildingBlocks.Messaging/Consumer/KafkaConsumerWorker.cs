@@ -8,19 +8,24 @@ namespace BuildingBlocks.Messaging.Consumer;
 
 /// <summary>
 /// Consumer de um módulo (um consumer group). Cada mensagem passa pelo <see cref="IMessageProcessor"/> (inbox +
-/// handler) e o offset só é confirmado depois disso; se o handler falhar, volta para a mesma mensagem (Seek) e tenta
-/// de novo após 2 s.
+/// handler). Se falhar, o <see cref="FailureRouter"/> a republica no próximo tópico de retry (ou na DLQ) e o offset é
+/// confirmado, então a partição segue. O offset só fica sem confirmar quando essa publicação falha: aí volta para a
+/// mesma mensagem (Seek) e tenta de novo após 2 s.
 /// </summary>
 internal sealed class KafkaConsumerWorker(
     string groupId,
     IReadOnlyCollection<string> topics,
     IMessageProcessor processor,
+    FailureRouter router,
     IOptions<KafkaOptions> options,
     IServiceScopeFactory scopeFactory,
     TimeProvider timeProvider,
     ILogger<KafkaConsumerWorker> logger) : BackgroundService
 {
     private static readonly TimeSpan RetryDelay = TimeSpan.FromSeconds(2);
+
+    /// <summary>0 = tópicos originais do módulo.</summary>
+    private const int Level = 0;
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
@@ -63,16 +68,28 @@ internal sealed class KafkaConsumerWorker(
             return;
         }
 
+        Exception failure;
         try
         {
             await using var scope = scopeFactory.CreateAsyncScope();
             await processor.ProcessAsync(result, scope.ServiceProvider, ct);
             consumer.Commit(result);
+            return;
         }
-        catch (Exception ex) when (ex is not OperationCanceledException)
+        catch (Exception ex) when (!ct.IsCancellationRequested)
         {
-            logger.LogError(ex, "Falha ao processar {Topic}@{Offset} no grupo {GroupId}", result.Topic, result.Offset, groupId);
-            consumer.Seek(result.TopicPartitionOffset);   // fase 1: tenta de novo (DLQ na fase 2)
+            failure = ex;
+        }
+
+        try
+        {
+            await router.RouteAsync(result, Level, failure, ct);
+            consumer.Commit(result);
+        }
+        catch (Exception ex) when (!ct.IsCancellationRequested)
+        {
+            logger.LogError(ex, "Falha ao rotear {Topic}@{Offset} no grupo {GroupId}; tentando de novo", result.Topic, result.Offset, groupId);
+            consumer.Seek(result.TopicPartitionOffset);
             await Task.Delay(RetryDelay, timeProvider, ct);
         }
     }

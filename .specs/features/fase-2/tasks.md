@@ -167,7 +167,7 @@ T18 → T19 → T20 → T21 → T22
 
 ---
 
-### T5: Roteamento de falha para retry/DLQ
+### T5: Roteamento de falha para retry/DLQ ✅
 
 **What**: `FailureRouter` + `RetryOptions`; o worker principal publica falhas em `<module>.retry.1` (ou na DLQ para `PoisonMessageException`), confirma o offset, e cai no `Seek` só se a publicação falhar; logs de roteamento.
 **Where**: `src/BuildingBlocks/BuildingBlocks.Messaging/Consumer/FailureRouter.cs`
@@ -177,12 +177,12 @@ T18 → T19 → T20 → T21 → T22
 
 **Done when**:
 
-- [ ] Falha → mensagem em `retry.1` com key/payload/`event-id`/`event-type` iguais e headers `original-topic`, `attempt=1`, `error`, `not-before` (RTY-01, RTY-08)
-- [ ] Mensagem seguinte da partição é processada sem esperar (RTY-06)
-- [ ] Sem `event-id` → DLQ sem chamar handler (INB-04)
-- [ ] Producer falhando → offset não confirmado, mensagem reprocessada (RTY-05)
-- [ ] Testes de `Seek` da fase 1 ajustados ao novo comportamento, sem perder cobertura
-- [ ] Gate check passes: `scripts/verify.sh full`
+- [x] Falha → mensagem em `retry.1` com key/payload/`event-id`/`event-type` iguais e headers `original-topic`, `attempt=1`, `error`, `not-before` (RTY-01, RTY-08)
+- [x] Mensagem seguinte da partição é processada sem esperar (RTY-06)
+- [x] Sem `event-id` → DLQ sem chamar handler (INB-04)
+- [x] Producer falhando → offset não confirmado, mensagem reprocessada (RTY-05)
+- [x] Testes de `Seek` da fase 1 ajustados ao novo comportamento, sem perder cobertura
+- [x] Gate check passes: `scripts/verify.sh full`
 
 **Tests**: integration
 **Gate**: full
