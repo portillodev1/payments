@@ -320,7 +320,7 @@ T14 → T15 → T16 → T17 → T18
 
 ---
 
-### T10: Env — Cloud Map, Kafka e Redis
+### T10: Env — Cloud Map, Kafka e Redis ✅
 
 **What**: Namespace `gateway.local`, cluster ECS, serviços Fargate ARM64 de Kafka (KRaft, listener anunciado pelo DNS) e Redis, log groups com retenção 7.
 **Where**: `infra/terraform/env/kafka.tf`
@@ -335,8 +335,8 @@ T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Asserts: imagens `apache/kafka:4.4.0` e `redis:7.4.8`; registro `kafka`/`redis` no Cloud Map; `KAFKA_ADVERTISED_LISTENERS` com `kafka.gateway.local:9092`; SGs só dos SGs consumidores; log groups com 7 dias
-- [ ] Gate check passes: `scripts/verify.sh infra`
+- [x] Asserts: imagens `apache/kafka:4.4.0` e `redis:7.4.8`; registro `kafka`/`redis` no Cloud Map; `KAFKA_ADVERTISED_LISTENERS` com `kafka.gateway.local:9092`; SGs só dos SGs consumidores; log groups com 7 dias
+- [x] Gate check passes: `scripts/verify.sh infra`
 
 **Tests**: terraform test
 **Gate**: infra
