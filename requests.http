@@ -1,12 +1,20 @@
-# Demo da fase 1. Antes: scripts/infra-up.sh, Simulator (porta 5100) e Host (porta 5167) rodando.
+# Demo das fases 1 e 2. Antes: scripts/infra-up.sh, Simulator (porta 5100) e Host (porta 5167) rodando.
 # Veja "Como rodar" no README.
+#
+# Todo POST /payments exige o header Idempotency-Key (1 a 64 caracteres de [A-Za-z0-9_.:-]), única por lojista.
+# Repetir a mesma chave devolve a primeira resposta (replay); para criar outro pagamento, troque o sufixo da chave.
 
 @host = http://localhost:5167
+@adminKey = dev-admin-key
+@approvedKey = demo-approved-1
+@declinedKey = demo-declined-1
+@flakyKey = demo-flaky-1
 
 ### 1. Aprovado: responde 202; o GET mostra Authorized em poucos segundos
 # @name approved
 POST {{host}}/payments
 Content-Type: application/json
+Idempotency-Key: {{approvedKey}}
 
 {
   "merchantId": "loja-123",
@@ -18,10 +26,49 @@ Content-Type: application/json
 ###
 GET {{host}}/payments/{{approved.response.body.id}}
 
-### 2. Recusado: o GET mostra Declined com declineReason = insufficient_funds
+### 2. Linha do tempo do pagamento aprovado: [PaymentRequested, PaymentAuthorized] com acquirerTransactionId
+GET {{host}}/payments/{{approved.response.body.id}}/events
+
+### 3. Replay: mesma chave e mesmo corpo → mesmo 202, mesmo id, header Idempotent-Replayed: true, nenhum pagamento novo
+POST {{host}}/payments
+Content-Type: application/json
+Idempotency-Key: {{approvedKey}}
+
+{
+  "merchantId": "loja-123",
+  "amountInCents": 15990,
+  "currency": "BRL",
+  "cardToken": "tok_approved"
+}
+
+### 4. Mesma chave com outro corpo (outro valor): 422 ProblemDetails, nenhum pagamento novo
+POST {{host}}/payments
+Content-Type: application/json
+Idempotency-Key: {{approvedKey}}
+
+{
+  "merchantId": "loja-123",
+  "amountInCents": 99900,
+  "currency": "BRL",
+  "cardToken": "tok_approved"
+}
+
+### 5. Sem Idempotency-Key: 400 ProblemDetails
+POST {{host}}/payments
+Content-Type: application/json
+
+{
+  "merchantId": "loja-123",
+  "amountInCents": 15990,
+  "currency": "BRL",
+  "cardToken": "tok_approved"
+}
+
+### 6. Recusado: o GET mostra Declined com declineReason = insufficient_funds
 # @name declined
 POST {{host}}/payments
 Content-Type: application/json
+Idempotency-Key: {{declinedKey}}
 
 {
   "merchantId": "loja-123",
@@ -33,9 +80,30 @@ Content-Type: application/json
 ###
 GET {{host}}/payments/{{declined.response.body.id}}
 
-### 3. Valor inválido: 400 com ValidationProblemDetails (campo amountInCents)
+### 7. Adquirente instável (tok_flaky): o simulador responde 503 nas 2 primeiras chamadas; o retry do
+###    AcquirerClient aprova na terceira, e o GET mostra Authorized sem intervenção manual
+# @name flaky
 POST {{host}}/payments
 Content-Type: application/json
+Idempotency-Key: {{flakyKey}}
+
+{
+  "merchantId": "loja-123",
+  "amountInCents": 15990,
+  "currency": "BRL",
+  "cardToken": "tok_flaky"
+}
+
+###
+GET {{host}}/payments/{{flaky.response.body.id}}
+
+###
+GET {{host}}/payments/{{flaky.response.body.id}}/events
+
+### 8. Valor inválido: 400 com ValidationProblemDetails (campo amountInCents); a chave não é gravada
+POST {{host}}/payments
+Content-Type: application/json
+Idempotency-Key: demo-invalid-1
 
 {
   "merchantId": "loja-123",
@@ -44,5 +112,22 @@ Content-Type: application/json
   "cardToken": "tok_approved"
 }
 
-### 4. Id inexistente: 404
+### 9. Id inexistente: 404 (também em /events)
 GET {{host}}/payments/0193a2b4-0000-7000-8000-000000000000
+
+### 10. Admin da DLQ sem X-Admin-Key: 401
+GET {{host}}/admin/processing/dead-letters
+
+### 11. Mensagens mortas do Processing (mais recentes primeiro, até 100). Para ver uma: um pagamento com
+###     tok_error falha em todas as tentativas, passa por processing.retry.1..3 (5 s, 30 s, 120 s) e chega à DLQ
+# @name deadLetters
+GET {{host}}/admin/processing/dead-letters
+X-Admin-Key: {{adminKey}}
+
+### 12. Reprocessar a primeira mensagem morta da lista: 202; repetir dá 409 (já Reprocessed); id inexistente dá 404
+POST {{host}}/admin/processing/dead-letters/{{deadLetters.response.body.$[0].id}}/reprocess
+X-Admin-Key: {{adminKey}}
+
+### 13. Mensagens mortas do Payments
+GET {{host}}/admin/payments/dead-letters
+X-Admin-Key: {{adminKey}}

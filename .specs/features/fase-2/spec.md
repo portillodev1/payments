@@ -356,7 +356,7 @@ param numa DLQ visível. Fonte: `~/career-ops/projects/gateway-de-pagamentos/doc
 | CRS-01 | P1: Provas | T19 | Implementing |
 | CRS-02 | P1: Provas | T19 | Implementing |
 | FIX-01 | P1: Pendências e demo | T12 | Implementing |
-| DEMO-01 | P1: Pendências e demo | - | Pending |
+| DEMO-01 | P1: Pendências e demo | T20 | Implementing |
 | DEMO-02 | P1: Pendências e demo | - | Pending |
 | DEMO-03 | P1: Pendências e demo | - | Pending |
 
