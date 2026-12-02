@@ -24,6 +24,7 @@ public sealed class GatewayFactory(IntegrationFixture fixture, string database, 
     {
         builder.UseSetting("ConnectionStrings:Gateway", fixture.ConnectionString(database));
         builder.UseSetting("Kafka:BootstrapServers", fixture.KafkaBootstrapServers);
+        builder.UseSetting("Redis:ConnectionString", fixture.RedisConnectionString);
         builder.UseSetting("Database:MigrateOnStartup", "true");
         builder.ConfigureTestServices(services =>
         {
