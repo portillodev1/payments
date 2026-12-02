@@ -358,7 +358,7 @@ param numa DLQ visível. Fonte: `~/career-ops/projects/gateway-de-pagamentos/doc
 | FIX-01 | P1: Pendências e demo | T12 | Implementing |
 | DEMO-01 | P1: Pendências e demo | T20 | Implementing |
 | DEMO-02 | P1: Pendências e demo | T21 | Implementing |
-| DEMO-03 | P1: Pendências e demo | - | Pending |
+| DEMO-03 | P1: Pendências e demo | T22 | Implementing |
 
 **Coverage:** 65 total, 0 mapped to tasks, 65 unmapped ⚠️ (mapeamento na fase Tasks).
 
