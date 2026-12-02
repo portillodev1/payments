@@ -134,7 +134,7 @@ T14 → T15 → T16 → T17 → T18
 
 ---
 
-### T3: Modo `migrate` do Host
+### T3: Modo `migrate` do Host ✅
 
 **What**: `Program` despacha `migrate` para `MigrateCommand.RunAsync` (migrations + tópicos, exit 0/1) e rejeita argumento desconhecido com exit 2; o builder recebe os args sem `migrate`.
 **Where**: `src/Gateway.Host/MigrateCommand.cs`
@@ -149,13 +149,13 @@ T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Teste roda o processo real (`dotnet <saída>/Gateway.Host.dll migrate`, config por variável de ambiente) contra Postgres e Kafka vazios: exit 0, tabelas dos schemas `payments` e `processing` existem, tópicos existem, saída sem `Now listening on`
-- [ ] Segunda execução: exit 0, nenhuma migration aplicada
-- [ ] Postgres inacessível → exit ≠ 0 com erro logado
-- [ ] Kafka inacessível → exit ≠ 0 com erro logado
-- [ ] Argumento `foo` → exit 2 e log com os modos aceitos; `--Chave=valor` sozinho não é rejeitado
-- [ ] Testes existentes de `WebApplicationFactory` seguem verdes
-- [ ] Gate check passes: `scripts/verify.sh full`
+- [x] Teste roda o processo real (`dotnet <saída>/Gateway.Host.dll migrate`, config por variável de ambiente) contra Postgres e Kafka vazios: exit 0, tabelas dos schemas `payments` e `processing` existem, tópicos existem, saída sem `Now listening on`
+- [x] Segunda execução: exit 0, nenhuma migration aplicada
+- [x] Postgres inacessível → exit ≠ 0 com erro logado
+- [x] Kafka inacessível → exit ≠ 0 com erro logado
+- [x] Argumento `foo` → exit 2 e log com os modos aceitos; `--Chave=valor` sozinho não é rejeitado
+- [x] Testes existentes de `WebApplicationFactory` seguem verdes
+- [x] Gate check passes: `scripts/verify.sh full`
 
 **Tests**: integração
 **Gate**: full
