@@ -30,9 +30,13 @@ internal sealed class IntegrationEventDispatcher(
     private readonly Dictionary<string, IntegrationEventRegistration> _byType =
         registrations.ToDictionary(r => r.EventType, StringComparer.Ordinal);
 
+    /// <summary>Indica se há handler registrado para o <c>event-type</c> da mensagem.</summary>
+    public bool CanDispatch(Message<string, string> message) =>
+        EventTypeOf(message) is { } eventType && _byType.ContainsKey(eventType);
+
     public async Task DispatchAsync(Message<string, string> message, IServiceProvider scopedServices, CancellationToken ct)
     {
-        var eventType = message.Headers.TryGetLastBytes("event-type", out var bytes) ? Encoding.UTF8.GetString(bytes) : null;
+        var eventType = EventTypeOf(message);
         if (eventType is null || !_byType.TryGetValue(eventType, out var registration))
         {
             logger.LogWarning("Mensagem sem handler para event-type {EventType}; ignorada", eventType);
@@ -41,4 +45,7 @@ internal sealed class IntegrationEventDispatcher(
 
         await registration.Dispatch(scopedServices, message.Value, ct);
     }
+
+    private static string? EventTypeOf(Message<string, string> message) =>
+        message.Headers?.TryGetLastBytes("event-type", out var bytes) == true ? Encoding.UTF8.GetString(bytes) : null;
 }

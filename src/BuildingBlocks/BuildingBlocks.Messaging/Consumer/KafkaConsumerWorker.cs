@@ -7,15 +7,16 @@ using Microsoft.Extensions.Options;
 namespace BuildingBlocks.Messaging.Consumer;
 
 /// <summary>
-/// Consumer de um módulo (um consumer group). Confirma o offset só depois que o handler termina;
-/// se o handler falhar, volta para a mesma mensagem (Seek) e tenta de novo após 2 s.
+/// Consumer de um módulo (um consumer group). Cada mensagem passa pelo <see cref="IMessageProcessor"/> (inbox +
+/// handler) e o offset só é confirmado depois disso; se o handler falhar, volta para a mesma mensagem (Seek) e tenta
+/// de novo após 2 s.
 /// </summary>
 internal sealed class KafkaConsumerWorker(
     string groupId,
     IReadOnlyCollection<string> topics,
+    IMessageProcessor processor,
     IOptions<KafkaOptions> options,
     IServiceScopeFactory scopeFactory,
-    IntegrationEventDispatcher dispatcher,
     TimeProvider timeProvider,
     ILogger<KafkaConsumerWorker> logger) : BackgroundService
 {
@@ -65,7 +66,7 @@ internal sealed class KafkaConsumerWorker(
         try
         {
             await using var scope = scopeFactory.CreateAsyncScope();
-            await dispatcher.DispatchAsync(result.Message, scope.ServiceProvider, ct);
+            await processor.ProcessAsync(result, scope.ServiceProvider, ct);
             consumer.Commit(result);
         }
         catch (Exception ex) when (ex is not OperationCanceledException)

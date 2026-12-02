@@ -20,7 +20,7 @@ public sealed class PaymentsModule : IModule
         services.AddValidation();
         services.AddPaymentsApplication();
         services.AddPaymentsInfrastructure();
-        services.AddKafkaConsumer(ConsumerGroup, ProcessingTopics.PaymentAuthorized, ProcessingTopics.PaymentDeclined);
+        services.AddPaymentsConsumer(ConsumerGroup, ProcessingTopics.PaymentAuthorized, ProcessingTopics.PaymentDeclined);
     }
 
     public void MapEndpoints(IEndpointRouteBuilder endpoints) => PaymentsEndpoints.Map(endpoints);

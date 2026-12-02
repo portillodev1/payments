@@ -41,12 +41,19 @@ public static class MessagingServiceCollectionExtensions
         return services;
     }
 
-    /// <summary>Registra um consumer (BackgroundService) para o grupo e tópicos do módulo.</summary>
-    public static IServiceCollection AddKafkaConsumer(this IServiceCollection services, string groupId, params string[] topics)
+    /// <summary>
+    /// Registra o consumer (BackgroundService) do módulo: consumer group = <paramref name="module"/>, tópicos
+    /// originais, e inbox em <c>inbox_messages</c> do <typeparamref name="TDbContext"/> do módulo.
+    /// </summary>
+    public static IServiceCollection AddKafkaConsumer<TDbContext>(this IServiceCollection services, string module, params string[] topics)
+        where TDbContext : DbContext
     {
         // AddSingleton (não AddHostedService) para não deduplicar quando há um consumer por módulo.
-        services.AddSingleton<IHostedService>(sp =>
-            ActivatorUtilities.CreateInstance<KafkaConsumerWorker>(sp, groupId, (IReadOnlyCollection<string>)topics));
+        services.AddSingleton<IHostedService>(sp => ActivatorUtilities.CreateInstance<KafkaConsumerWorker>(
+            sp,
+            module,
+            (IReadOnlyCollection<string>)topics,
+            (IMessageProcessor)ActivatorUtilities.CreateInstance<MessageProcessor<TDbContext>>(sp)));
         return services;
     }
 

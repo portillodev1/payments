@@ -5,6 +5,7 @@ using BuildingBlocks.Messaging.Consumer;
 using BuildingBlocks.Messaging.Outbox;
 using Confluent.Kafka;
 using IntegrationTests.Infrastructure;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -94,10 +95,17 @@ public sealed class KafkaConsumerTests(IntegrationFixture fixture)
             ["Kafka:BootstrapServers"] = fixture.KafkaBootstrapServers,
         });
         builder.Services.AddSingleton(probe);
+        builder.Services.AddDbContext<TestConsumerDbContext>(o => o
+            .UseNpgsql(fixture.ConnectionString(TestConsumerDbContext.DatabaseName))
+            .UseSnakeCaseNamingConvention());
         builder.Services.AddKafkaMessaging(builder.Configuration);
-        builder.Services.AddKafkaConsumer(group, topic);
+        builder.Services.AddKafkaConsumer<TestConsumerDbContext>(group, topic);
         builder.Services.AddIntegrationEventHandler<MessagingTestEvent, RecordingHandler>();
-        return builder.Build();
+        var host = builder.Build();
+
+        using var scope = host.Services.CreateScope();
+        scope.ServiceProvider.GetRequiredService<TestConsumerDbContext>().Database.EnsureCreated();
+        return host;
     }
 
     public sealed class HandlerProbe

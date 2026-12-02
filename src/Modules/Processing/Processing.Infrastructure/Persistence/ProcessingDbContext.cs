@@ -20,5 +20,6 @@ internal sealed class ProcessingDbContext(DbContextOptions<ProcessingDbContext> 
         modelBuilder.HasDefaultSchema(Schema);
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(ProcessingDbContext).Assembly);
         modelBuilder.ConfigureOutbox();
+        modelBuilder.ConfigureInbox();
     }
 }

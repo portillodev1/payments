@@ -308,11 +308,11 @@ param numa DLQ visível. Fonte: `~/career-ops/projects/gateway-de-pagamentos/doc
 | LCK-04 | P1: Lock e cache no Redis | - | Pending |
 | LCK-05 | P1: Lock e cache no Redis | - | Pending |
 | LCK-06 | P1: Lock e cache no Redis | - | Pending |
-| INB-01 | P1: Inbox | - | Pending |
-| INB-02 | P1: Inbox | - | Pending |
-| INB-03 | P1: Inbox | - | Pending |
+| INB-01 | P1: Inbox | T4 | Implementing |
+| INB-02 | P1: Inbox | T4 | Implementing |
+| INB-03 | P1: Inbox | T4 | Implementing |
 | INB-04 | P1: Inbox | - | Pending |
-| INB-05 | P1: Inbox | - | Pending |
+| INB-05 | P1: Inbox | T4 | Implementing |
 | AQI-01 | P1: Idempotência no adquirente | - | Pending |
 | AQI-02 | P1: Idempotência no adquirente | - | Pending |
 | AQI-03 | P1: Idempotência no adquirente | - | Pending |
