@@ -458,7 +458,7 @@ T18 → T19 → T20 → T21 → T22
 
 ---
 
-### T19: Provas de crash
+### T19: Provas de crash ✅
 
 **What**: CRS-01 (producer decorator que falha depois do primeiro `ProduceAsync` → outbox republica) e CRS-02 (interceptor que derruba o primeiro `SaveChanges` do Processing depois da aprovação, com o simulador real em memória).
 **Where**: `tests/IntegrationTests/Reliability/CrashRecoveryTests.cs`
@@ -468,10 +468,10 @@ T18 → T19 → T20 → T21 → T22
 
 **Done when**:
 
-- [ ] CRS-01: 1 tentativa e 1 transição do pagamento após a republicação
-- [ ] CRS-02: 1 tentativa com o mesmo `transactionId` da primeira aprovação
-- [ ] Ganchos de falha só no projeto de testes
-- [ ] Gate check passes: `scripts/verify.sh full`
+- [x] CRS-01: 1 tentativa e 1 transição do pagamento após a republicação
+- [x] CRS-02: 1 tentativa com o mesmo `transactionId` da primeira aprovação
+- [x] Ganchos de falha só no projeto de testes
+- [x] Gate check passes: `scripts/verify.sh full`
 
 **Tests**: integration
 **Gate**: full

@@ -353,8 +353,8 @@ param numa DLQ visível. Fonte: `~/career-ops/projects/gateway-de-pagamentos/doc
 | EVT-03 | P2: Linha do tempo | T15 | Implementing |
 | EVT-04 | P2: Linha do tempo | T15 | Implementing |
 | DUP-01 | P1: Provas | T18 | Implementing |
-| CRS-01 | P1: Provas | - | Pending |
-| CRS-02 | P1: Provas | - | Pending |
+| CRS-01 | P1: Provas | T19 | Implementing |
+| CRS-02 | P1: Provas | T19 | Implementing |
 | FIX-01 | P1: Pendências e demo | T12 | Implementing |
 | DEMO-01 | P1: Pendências e demo | - | Pending |
 | DEMO-02 | P1: Pendências e demo | - | Pending |
