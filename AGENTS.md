@@ -45,6 +45,8 @@ O agente não declara "pronto" por inspeção: o sensor decide.
 
 ## Git
 - Conventional Commits (`feat(payments): ...`), um commit por tarefa.
+- Uma branch e um PR por task (AD-010). Task que depende de outra ainda não mergeada espera a aprovação do dono;
+  tasks independentes podem andar em paralelo, cada uma a partir da `main`.
 - **Nunca** colocar o Claude como autor nem adicionar `Co-Authored-By` ou qualquer atribuição a IA.
   O hook `scripts/hooks/commit-msg` rejeita (instale com `scripts/install-hooks.sh`).
 - Push, PR e merge só com pedido explícito.
